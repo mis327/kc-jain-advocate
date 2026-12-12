@@ -2214,7 +2214,7 @@ footer::after {
                 <a href="#books"><i class="fas fa-book"></i> Books</a>
                 <a href="#contact-form"><i class="fas fa-calendar-check"></i> Appointments</a>
                 <a href="#admin" id="openAdminMenu"><i class="fas fa-cog"></i> Admin</a>
-                <a href="#qr-system-section" id="openQRFormMenu"><i class="fas fa-qrcode"></i> Tree QR</a>
+                <a href="#trees" id="openQRFormMenu"><i class="fas fa-tree"></i> Trees</a>
                 <a href="#contact"><i class="fas fa-envelope"></i> Contact</a>
             </nav>
         </div>
@@ -2224,7 +2224,7 @@ footer::after {
     <section class="hero-section" id="home">
         <div class="hero-content">
             <div class="profile-image-wrapper">
-                <img id="profile-image" src="/uploads/profile/default-profile.jpg" alt="KC Jain - Supreme Court Advocate">
+                <img id="profile-image" src="/uploads/profile/default-profile.jpg" onerror="this.onerror=null;this.src='/uploads/profile/default-profile.jpg'" alt="KC Jain - Supreme Court Advocate">
                 <button id="admin-photo-btn">
                     <i class="fas fa-camera"></i> Update Photo
                 </button>
@@ -2542,6 +2542,16 @@ footer::after {
             <div id="books-container"></div>
         </section>
 
+        <!-- Trees Section (public: no login needed) -->
+        <section class="content-section" id="trees">
+            <div class="section-header">
+                <h2 class="section-title"><i class="fas fa-tree"></i> Tree Plantation Initiative</h2>
+                <input type="text" id="trees-search" class="search-box" placeholder="Search trees...">
+            </div>
+            <p style="margin: -10px 0 25px; color: var(--gray-600, #64748b);">Every tree carries a QR code. Open any tree to see its photos, video and full details.</p>
+            <div id="trees-container" class="content-grid"></div>
+        </section>
+
         <!-- Contact/Appointment Form Section -->
         <section class="content-section" id="contact-form">
             <div class="section-header">
@@ -2708,7 +2718,7 @@ footer::after {
                 </div>
 
                 <div class="btn-group">
-                    <button type="submit" class="btn btn-success">
+                    <button type="submit" id="submit-qr" class="btn btn-success">
                         <i class="fas fa-qrcode"></i> Generate QR
                     </button>
                     <button type="button" id="clear-qr-form" class="btn btn-primary">
@@ -3034,6 +3044,7 @@ footer::after {
             
             this.qrFilteredData = [...this.qrData];
             this.displayQRHistory();
+            this.displayPublicTrees();
             this.updateStats();
         }
     } catch (error) {
@@ -3314,7 +3325,7 @@ footer::after {
                     card.className = 'newspaper-card';
                     card.innerHTML = `
                         <div class="card-media">
-                            <img src="${imageUrl}" class="card-image" onclick="app.openImageModal('${imageUrl}')" onerror="this.src='/uploads/newspapers/default-newspaper.jpg'">
+                            <img src="${imageUrl}" class="card-image" onclick="app.openImageModal('${imageUrl}')" onerror="this.onerror=null;this.src='/uploads/newspapers/default-newspaper.jpg'">
                         </div>
                         <div class="card-header">
                             <span class="card-category">${this.escapeHTML(item.name)}</span>
@@ -3765,63 +3776,6 @@ downloadSingleQR(qrUrl, treeName) {
     this.showToast(`QR code for "${treeName}" downloaded!`, 'success');
 },
 
-// Share QR
-async shareQR(qrId, treeName) {
-    const shareUrl = `${window.location.origin}/tree-viewer.html?id=${qrId}`;
-    
-    if (navigator.share) {
-        try {
-            await navigator.share({
-                title: `${treeName} - Tree Information`,
-                text: `Check out this tree: ${treeName}`,
-                url: shareUrl
-            });
-            this.showToast('Shared successfully!', 'success');
-        } catch (err) {
-            this.copyToClipboard(shareUrl);
-        }
-    } else {
-        this.copyToClipboard(shareUrl);
-    }
-},
-
-// View tree details
-async viewTreeDetails(qrId) {
-    try {
-        const response = await fetch(`/api/qr/${qrId}`);
-        const data = await response.json();
-        
-        if (data && !data.error) {
-            const modalBody = document.getElementById('content-modal-body');
-            
-            let imagesHtml = '';
-            if (data.tree_image_urls) {
-                try {
-                    const images = JSON.parse(data.tree_image_urls);
-                    images.forEach(img => {
-                        imagesHtml += `<img src="${img.url}" style="max-width: 150px; margin: 8px; border-radius: 12px; cursor: pointer;" onclick="app.openImageModal('${img.url}')">`;
-                    });
-                } catch(e) {}
-            }
-            
-            modalBody.innerHTML = `
-                <div style="max-height: 70vh; overflow-y: auto; padding: 10px;">
-                    <h2 style="color: #c9a959;">🌳 ${this.escapeHTML(data.tree_name)}</h2>
-                    <p><strong><i class="fas fa-barcode"></i> Tree ID:</strong> ${this.escapeHTML(data.tree_id)}</p>
-                    ${data.scientific_name ? `<p><strong><i class="fas fa-leaf"></i> Scientific Name:</strong> ${this.escapeHTML(data.scientific_name)}</p>` : ''}
-                    ${data.tree_height ? `<p><strong><i class="fas fa-ruler-vertical"></i> Height:</strong> ${data.tree_height} ft</p>` : ''}
-                    ${data.description ? `<div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin: 15px 0;"><strong>📝 Description:</strong><br>${data.description}</div>` : ''}
-                    ${imagesHtml ? `<div style="margin: 15px 0;"><strong>📸 Images:</strong><br>${imagesHtml}</div>` : ''}
-                    ${data.tree_video_url ? `<video controls src="${data.tree_video_url}" style="max-width: 100%; border-radius: 12px;"></video>` : ''}
-                </div>
-            `;
-            document.getElementById('content-modal').style.display = 'flex';
-        }
-    } catch(error) {
-        console.error('Error:', error);
-        this.showToast('Failed to load tree details', 'error');
-    }
-},
 
 // Download QR code
 downloadQR(qrUrl, treeName) {
@@ -3916,45 +3870,19 @@ printQRCode(qrUrl, treeName) {
     // You can add API call here to track prints
 },
 
-// View tree details
-async viewTreeDetails(qrId) {
-    try {
-        const response = await fetch(`/api/qr/${qrId}`);
-        const data = await response.json();
-        
-        if (data && !data.error) {
-            const modalBody = document.getElementById('content-modal-body');
-            
-            let imagesHtml = '';
-            if (data.tree_image_urls) {
-                try {
-                    const images = JSON.parse(data.tree_image_urls);
-                    images.forEach(img => {
-                        imagesHtml += `<img src="${img.url}" style="max-width: 200px; margin: 10px; border-radius: 12px; cursor: pointer;" onclick="app.openImageModal('${img.url}')">`;
-                    });
-                } catch(e) {}
-            }
-            
-            modalBody.innerHTML = `
-                <div style="max-height: 70vh; overflow-y: auto; padding: 10px;">
-                    <h2 style="color: #c9a959;">🌳 ${this.escapeHTML(data.tree_name)}</h2>
-                    <p><strong><i class="fas fa-barcode"></i> Tree ID:</strong> ${this.escapeHTML(data.tree_id)}</p>
-                    ${data.scientific_name ? `<p><strong><i class="fas fa-leaf"></i> Scientific Name:</strong> ${this.escapeHTML(data.scientific_name)}</p>` : ''}
-                    ${data.tree_height ? `<p><strong><i class="fas fa-ruler-vertical"></i> Height:</strong> ${data.tree_height} ft</p>` : ''}
-                    ${data.girth_size ? `<p><strong><i class="fas fa-arrows-alt-h"></i> Girth Size:</strong> ${data.girth_size}</p>` : ''}
-                    ${data.canopy_size ? `<p><strong><i class="fas fa-circle"></i> Canopy Size:</strong> ${data.canopy_size}</p>` : ''}
-                    ${data.description ? `<div style="background: #f8fafc; padding: 15px; border-radius: 12px; margin: 15px 0;"><strong>📝 Description:</strong><br>${data.description}</div>` : ''}
-                    ${imagesHtml ? `<div style="margin: 15px 0;"><strong>📸 Images:</strong><br>${imagesHtml}</div>` : ''}
-                    ${data.tree_video_url ? `<video controls src="${data.tree_video_url}" style="max-width: 100%; border-radius: 12px; margin: 15px 0;"></video>` : ''}
-                    ${data.special_notes ? `<div style="background: #fef3c7; padding: 15px; border-radius: 12px;"><strong>📌 Special Notes:</strong><br>${data.special_notes}</div>` : ''}
-                </div>
-            `;
-            document.getElementById('content-modal').style.display = 'flex';
-        }
-    } catch(error) {
-        console.error('Error:', error);
-        this.showToast('Failed to load tree details', 'error');
-    }
+// View tree details: show exactly what visitors see after scanning (no scan counted)
+viewTreeDetails(qrId) {
+    const url = `/tree-viewer.html?id=${encodeURIComponent(qrId)}&preview=1`;
+    const modalBody = document.getElementById('content-modal-body');
+    modalBody.innerHTML = `
+        <div style="display:flex; justify-content:flex-end; margin-bottom:8px;">
+            <a href="${url}" target="_blank" rel="noopener" class="btn btn-primary" style="text-decoration:none;">
+                <i class="fas fa-external-link-alt"></i> Open in new tab
+            </a>
+        </div>
+        <iframe src="${url}" title="Tree details" style="width:100%; height:70vh; border:0; border-radius:12px; background:#0a1a2f;"></iframe>
+    `;
+    document.getElementById('content-modal').style.display = 'flex';
 },
             // Load appointments (consultations) for admin
 async loadAppointments() {
@@ -4482,7 +4410,7 @@ async deleteInquiry(inquiryId) {
                         const previewDiv = document.createElement('div');
                         previewDiv.className = 'image-preview-item';
                         previewDiv.innerHTML = `
-                            <img src="${imageUrl}" onerror="this.src='/uploads/newspapers/default-newspaper.jpg'">
+                            <img src="${imageUrl}" onerror="this.onerror=null;this.src='/uploads/newspapers/default-newspaper.jpg'">
                             <button class="remove-image" onclick="this.parentElement.remove()">×</button>
                         `;
                         previewContainer.appendChild(previewDiv);
@@ -4715,11 +4643,13 @@ async deleteInquiry(inquiryId) {
             document.getElementById('qr-code-img').src = result.qrCodeUrl;
             
             let qrDataHTML = `
-                <div class="qr-data-row"><strong>Tree ID:</strong> ${treeId}</div>
-                <div class="qr-data-row"><strong>Tree Name:</strong> ${treeName}</div>
-                ${scientificName ? `<div class="qr-data-row"><strong>Scientific:</strong> ${scientificName}</div>` : ''}
-                ${treeHeight ? `<div class="qr-data-row"><strong>Height:</strong> ${treeHeight} ft</div>` : ''}
-                ${description ? `<div class="qr-data-row"><strong>Description:</strong> ${description.substring(0, 100)}${description.length > 100 ? '...' : ''}</div>` : ''}
+                <div class="qr-data-row"><strong>Tree ID:</strong> ${this.escapeHTML(treeId)}</div>
+                <div class="qr-data-row"><strong>Tree Name:</strong> ${this.escapeHTML(treeName)}</div>
+                ${scientificName ? `<div class="qr-data-row"><strong>Scientific:</strong> ${this.escapeHTML(scientificName)}</div>` : ''}
+                ${treeHeight ? `<div class="qr-data-row"><strong>Height:</strong> ${this.escapeHTML(treeHeight)} ft</div>` : ''}
+                ${description ? `<div class="qr-data-row"><strong>Description:</strong> ${this.escapeHTML(description.substring(0, 100))}${description.length > 100 ? '...' : ''}</div>` : ''}
+                <div class="qr-data-row"><strong>Photos saved:</strong> ${(result.treeImages || []).length}</div>
+                <div class="qr-data-row"><a href="${result.scanUrl}" target="_blank" rel="noopener" style="color: var(--secondary);">Open the page this QR shows &rarr;</a></div>
             `;
 
             document.getElementById('qr-data-display').innerHTML = qrDataHTML;
@@ -4754,7 +4684,11 @@ async deleteInquiry(inquiryId) {
             await this.loadStats();
             
             document.getElementById('qr-preview-section').classList.add('visible');
-            this.showToast('QR Code generated successfully!', 'success');
+            if (result.failedFiles && result.failedFiles.length) {
+                this.showToast(`QR created, but ${result.failedFiles.length} file(s) could not be saved (too large or not a valid image)`, 'warning');
+            } else {
+                this.showToast('QR Code generated successfully!', 'success');
+            }
             
             setTimeout(() => {
                 document.getElementById('qr-preview-section').scrollIntoView({ behavior: 'smooth' });
@@ -4789,13 +4723,15 @@ async deleteInquiry(inquiryId) {
             qr.treeImages.forEach(img => {
                 const previewDiv = document.createElement('div');
                 previewDiv.className = 'image-preview-item';
+                previewDiv.setAttribute('data-existing-url', img.url);
                 previewDiv.innerHTML = `
-                    <img src="${img.url}">
-                    <button class="remove-image" onclick="this.parentElement.remove()">×</button>
+                    <img src="${String(img.url).replace(/\\/g, '/')}">
+                    <button class="remove-image" type="button" onclick="this.parentElement.remove()">×</button>
                 `;
                 previewContainer.appendChild(previewDiv);
             });
         }
+        document.getElementById('tree-video-preview').innerHTML = '';
         
         this.editingQRId = qrId;
         this.showAdminSection();
@@ -4835,6 +4771,103 @@ async deleteQR(qrId) {
             console.error('Delete error:', error);
             this.showToast('Failed to delete QR code', 'error');
         }
+    }
+},
+
+// Public tree cards (visible to everyone)
+displayPublicTrees() {
+    const container = document.getElementById('trees-container');
+    if (!container) return;
+    const term = ((document.getElementById('trees-search') || {}).value || '').toLowerCase().trim();
+    const trees = (this.qrData || []).filter(t => !term ||
+        [t.treeName, t.scientificName, t.treeId, t.description].join(' ').toLowerCase().includes(term));
+    if (!trees.length) {
+        container.innerHTML = `<div class="empty-state"><i class="fas fa-tree"></i><h3>${term ? 'No trees match your search' : 'No trees added yet'}</h3></div>`;
+        return;
+    }
+    container.innerHTML = trees.map(t => {
+        const img = t.treeImages && t.treeImages[0] ? String(t.treeImages[0].url || t.treeImages[0]).replace(/\\/g, '/') : '';
+        const link = `/tree-viewer.html?id=${encodeURIComponent(t.id)}`;
+        const photos = (t.treeImages || []).length;
+        return `<div class="content-card">
+            ${img ? `<div class="card-media"><a href="${link}" target="_blank" rel="noopener"><img src="${this.escapeHTML(img)}" class="card-image" alt="" loading="lazy"></a></div>` : ''}
+            <div class="card-header">
+                <span class="card-category">${this.escapeHTML(t.treeId || '')}</span>
+                <div class="card-date"><i class="fas fa-images"></i> ${photos} photo${photos === 1 ? '' : 's'}</div>
+            </div>
+            <div class="card-body">
+                <h3 class="card-title">${this.escapeHTML(t.treeName || 'Tree')}</h3>
+                ${t.scientificName ? `<div class="card-text"><i>${this.escapeHTML(t.scientificName)}</i></div>` : ''}
+                ${t.description ? `<div class="card-text">${this.escapeHTML(t.description.substring(0, 120))}${t.description.length > 120 ? '...' : ''}</div>` : ''}
+                <a class="read-more-btn" href="${link}" target="_blank" rel="noopener" style="text-decoration:none;">
+                    View Tree <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>`;
+    }).join('');
+},
+
+async updateQRCode() {
+    const qrId = this.editingQRId;
+    if (!qrId) return this.generateQRCode();
+
+    const qrData = {
+        treeId: document.getElementById('tree-id').value.trim(),
+        treeName: document.getElementById('tree-name').value.trim(),
+        scientificName: document.getElementById('scientific-name').value.trim(),
+        treeHeight: document.getElementById('tree-height').value,
+        description: document.getElementById('tree-description').value.trim(),
+        keepImages: []
+    };
+    if (!qrData.treeId || !qrData.treeName) {
+        this.showToast('Please fill Tree ID and Tree Name', 'error');
+        return;
+    }
+
+    const files = [];
+    document.querySelectorAll('#tree-images-preview .image-preview-item').forEach(item => {
+        const existing = item.getAttribute('data-existing-url');
+        const img = item.querySelector('img');
+        if (existing) {
+            qrData.keepImages.push(existing);
+        } else if (img && img.src.startsWith('data:')) {
+            files.push({ name: `tree_image_${Date.now()}_${files.length}.jpg`, type: 'image', data: img.src });
+        }
+    });
+    const videoItem = document.querySelector('#tree-video-preview .video-preview-item');
+    if (videoItem && videoItem.getAttribute('data-video-data')) {
+        files.push({
+            name: videoItem.getAttribute('data-video-name') || 'tree_video.mp4',
+            type: 'video',
+            data: videoItem.getAttribute('data-video-data')
+        });
+    }
+
+    this.showToast('Updating tree details...', 'info');
+    try {
+        const response = await fetch(`/api/qr/${encodeURIComponent(qrId)}`, {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${this.sessionToken || ''}`
+            },
+            body: JSON.stringify({ data: qrData, files })
+        });
+        const result = await response.json();
+        if (result.success) {
+            this.editingQRId = null;
+            document.getElementById('qr-form').reset();
+            document.getElementById('tree-images-preview').innerHTML = '';
+            document.getElementById('tree-video-preview').innerHTML = '';
+            document.getElementById('submit-qr').innerHTML = '<i class="fas fa-qrcode"></i> Generate QR';
+            await this.loadQRFromServer();
+            this.showToast('Tree details updated. The printed QR code stays the same.', 'success');
+        } else {
+            this.showToast('Error: ' + (result.error || 'Update failed'), 'error');
+        }
+    } catch (error) {
+        console.error('QR update error:', error);
+        this.showToast('Failed to update tree details', 'error');
     }
 },
 
@@ -5167,7 +5200,8 @@ async deleteQR(qrId) {
                 document.getElementById('tree-images-upload').addEventListener('change', (e) => {
                     const files = Array.from(e.target.files);
                     const previewContainer = document.getElementById('tree-images-preview');
-                    previewContainer.innerHTML = '';
+                    // Keep photos already in the list; new picks are added after them
+                    e.target.value = '';
                     
                     files.forEach((file) => {
                         if (file.type.startsWith('image/')) {
@@ -5421,7 +5455,7 @@ async deleteQR(qrId) {
                     card.className = 'newspaper-card';
                     card.innerHTML = `
                         <div class="card-media">
-                            <img src="${imageUrl}" class="card-image" onclick="app.openImageModal('${imageUrl}')" onerror="this.src='/uploads/newspapers/default-newspaper.jpg'">
+                            <img src="${imageUrl}" class="card-image" onclick="app.openImageModal('${imageUrl}')" onerror="this.onerror=null;this.src='/uploads/newspapers/default-newspaper.jpg'">
                         </div>
                         <div class="card-header">
                             <span class="card-category">${this.escapeHTML(item.name)}</span>
@@ -5598,12 +5632,16 @@ async deleteQR(qrId) {
                     e.stopPropagation();
                     
                     if (!this.isAdminLoggedIn) {
-                        document.getElementById('loginModal').style.display = 'flex';
+                        // Visitors don't need to log in to see trees
+                        document.getElementById('trees').scrollIntoView({ behavior: 'smooth' });
                     } else {
                         this.showQRSection();
                     }
                     document.getElementById('navMenu').classList.remove('active');
                 });
+
+                const treesSearch = document.getElementById('trees-search');
+                if (treesSearch) treesSearch.addEventListener('input', () => this.displayPublicTrees());
 
                 document.getElementById('login-btn').addEventListener('click', async () => {
                     const email = document.getElementById('admin-email').value.trim();
@@ -5797,9 +5835,10 @@ document.getElementById('qr-form').addEventListener('submit', (e) => {
                     document.getElementById('qr-form').reset();
                     document.getElementById('tree-images-preview').innerHTML = '';
                     document.getElementById('tree-video-preview').innerHTML = '';
-                    const today = new Date().toISOString().split('T')[0];
-                    document.getElementById('planted-date').value = today;
+                    const plantedInput = document.getElementById('planted-date');
+                    if (plantedInput) plantedInput.value = new Date().toISOString().split('T')[0];
                     this.editingQRId = null;
+                    document.getElementById('submit-qr') && (document.getElementById('submit-qr').innerHTML = '<i class="fas fa-qrcode"></i> Generate QR');
                     this.showToast('QR form cleared', 'info');
                 });
 
@@ -5810,9 +5849,10 @@ document.getElementById('qr-form').addEventListener('submit', (e) => {
                     document.getElementById('qr-form').reset();
                     document.getElementById('tree-images-preview').innerHTML = '';
                     document.getElementById('tree-video-preview').innerHTML = '';
-                    const today = new Date().toISOString().split('T')[0];
-                    document.getElementById('planted-date').value = today;
+                    const plantedInput = document.getElementById('planted-date');
+                    if (plantedInput) plantedInput.value = new Date().toISOString().split('T')[0];
                     this.editingQRId = null;
+                    document.getElementById('submit-qr') && (document.getElementById('submit-qr').innerHTML = '<i class="fas fa-qrcode"></i> Generate QR');
                 });
 
                 ['cases', 'posts', 'blogs', 'announcements', 'newspapers', 'books', 'qr'].forEach(type => {

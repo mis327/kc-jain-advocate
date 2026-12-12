@@ -2,307 +2,528 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0a1a2f">
     <title>Tree Information - KC Jain</title>
+    <link rel="icon" href="/favicon.ico">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --navy: #0a1a2f;
+            --navy-2: #1e3a5f;
+            --gold: #c9a959;
+            --gold-soft: #f4ecd8;
+            --ink: #1f2937;
+            --muted: #64748b;
+            --paper: #fffdf8;
+            --line: #ece6d6;
+            --leaf: #2f6b3f;
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: linear-gradient(135deg, #0a1a2f 0%, #1e3a5f 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--navy);
+            color: var(--ink);
             min-height: 100vh;
-            padding: 20px;
+            line-height: 1.7;
         }
-        .container {
-            max-width: 900px;
+        .page {
+            max-width: 760px;
             margin: 0 auto;
-            background: white;
-            border-radius: 32px;
+            background: var(--paper);
+            min-height: 100vh;
+            box-shadow: 0 0 60px rgba(0,0,0,0.35);
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            min-height: 260px;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+            color: #fff;
+            display: flex;
+            align-items: flex-end;
             overflow: hidden;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
         }
-        .header {
-            background: linear-gradient(135deg, #0a1a2f 0%, #1e3a5f 100%);
-            color: white;
-            padding: 30px;
-            text-align: center;
+        .hero img {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            cursor: zoom-in;
         }
-        .header h1 {
-            font-size: 2rem;
-            margin-bottom: 10px;
+        .hero.has-photo { min-height: min(72vh, 520px); }
+        .hero::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg, rgba(10,26,47,0.05) 30%, rgba(10,26,47,0.88) 100%);
+            pointer-events: none;
         }
-        .header .subtitle {
-            color: #c9a959;
+        .hero-text {
+            position: relative; z-index: 1;
+            padding: 28px 24px 26px;
+            width: 100%;
         }
-        .content {
-            padding: 30px;
+        .eyebrow {
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
         }
-        .detail-card {
-            background: #f8fafc;
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 20px;
+        .hero h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 7vw, 3rem);
+            line-height: 1.1;
+            margin: 6px 0 4px;
+            text-transform: capitalize;
         }
-        .detail-row {
+        .hero .sci {
+            font-style: italic;
+            opacity: 0.85;
+        }
+
+        /* ---------- Body ---------- */
+        .body { padding: 8px 22px 40px; }
+
+        .facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin: 22px 0 6px;
+        }
+        .fact {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 12px 14px;
+        }
+        .fact .k {
+            display: block;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .fact .v {
+            display: block;
+            font-weight: 600;
+            color: var(--navy);
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        h2.section {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: var(--navy);
+            font-size: 1.45rem;
+            margin: 30px 0 10px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        h2.section::after {
+            content: ''; flex: 1; height: 1px; background: var(--line);
+        }
+
+        .story p {
+            font-size: 1.04rem;
+            margin: 0 0 16px;
+            color: #2b3340;
+        }
+        .story p:first-of-type::first-letter {
+            font-family: 'Playfair Display', Georgia, serif;
+            float: left;
+            font-size: 3.1rem;
+            line-height: 0.9;
+            padding: 6px 8px 0 0;
+            color: var(--gold);
+        }
+
+        /* Photos that sit between paragraphs */
+        figure.inline-photo {
+            margin: 22px -22px;
+            cursor: zoom-in;
+        }
+        figure.inline-photo img {
+            display: block;
+            width: 100%;
+            max-height: 70vh;
+            object-fit: cover;
+            background: #eee;
+        }
+        figure.inline-photo figcaption {
+            font-size: 0.8rem;
+            color: var(--muted);
+            padding: 6px 22px 0;
+        }
+        /* On wider screens alternate photos left/right so text wraps around them */
+        @media (min-width: 640px) {
+            figure.inline-photo { margin: 26px 0; }
+            figure.inline-photo img { border-radius: 16px; }
+            figure.inline-photo figcaption { padding: 6px 2px 0; }
+            figure.inline-photo img { aspect-ratio: 16 / 10; max-height: 460px; }
+            figure.inline-photo.side {
+                width: 40%;
+                margin: 6px 0 12px;
+            }
+            figure.inline-photo.side img { aspect-ratio: 4 / 3; max-height: none; }
+            figure.inline-photo.side.left  { float: left;  margin-right: 22px; }
+            figure.inline-photo.side.right { float: right; margin-left: 22px; }
+        }
+        .clear { clear: both; }
+
+        .note {
+            background: var(--gold-soft);
+            border-left: 4px solid var(--gold);
+            border-radius: 12px;
+            padding: 16px 18px;
+            margin: 24px 0;
+            white-space: pre-wrap;
+        }
+        .note strong { color: var(--navy); display: block; margin-bottom: 4px; }
+
+        .care {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 4px 18px;
+        }
+        .care-row {
+            display: flex; justify-content: space-between; gap: 16px;
             padding: 12px 0;
-            border-bottom: 1px solid #e2e8f0;
-            display: flex;
-            flex-wrap: wrap;
+            border-bottom: 1px solid var(--line);
         }
-        .detail-label {
-            font-weight: 700;
-            color: #0a1a2f;
-            width: 140px;
-            display: flex;
-            align-items: center;
+        .care-row:last-child { border-bottom: none; }
+        .care-row span:first-child { color: var(--muted); }
+        .care-row span:last-child { font-weight: 600; color: var(--navy); text-align: right; }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 8px;
         }
-        .detail-value {
-            flex: 1;
-            color: #334155;
+        @media (min-width: 640px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
+        .gallery img {
+            width: 100%; aspect-ratio: 1; object-fit: cover;
+            border-radius: 12px; cursor: zoom-in; display: block;
         }
-        .image-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-            margin-top: 15px;
-        }
-        .image-grid img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-            border-radius: 16px;
-            cursor: pointer;
-            transition: transform 0.3s ease;
-            border: 2px solid #e2e8f0;
-        }
-        .image-grid img:hover {
-            transform: scale(1.05);
-            border-color: #c9a959;
-        }
+
         video {
             width: 100%;
             border-radius: 16px;
-            margin-top: 15px;
+            background: #000;
+            display: block;
         }
-        .description-box {
-            background: #f1f5f9;
-            padding: 20px;
-            border-radius: 16px;
-            margin: 20px 0;
-            line-height: 1.8;
-            white-space: pre-wrap;
-        }
-        .back-btn {
-            background: #c9a959;
-            color: #0a1a2f;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 50px;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        .back-btn:hover {
-            background: #b38f3f;
-            transform: translateY(-2px);
-        }
-        .loading {
+
+        footer {
             text-align: center;
-            padding: 60px;
-            color: #64748b;
+            padding: 28px 20px 40px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--line);
         }
-        .error {
-            text-align: center;
-            padding: 60px;
-            color: #ef4444;
+        footer b { color: var(--navy); }
+        footer .scans { font-size: 0.75rem; margin-top: 6px; }
+
+        /* ---------- States ---------- */
+        .state { text-align: center; padding: 90px 24px; color: #fff; }
+        .state h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; margin-bottom: 8px; }
+        .state p { opacity: 0.8; }
+        .spinner {
+            width: 46px; height: 46px; margin: 0 auto 18px;
+            border: 4px solid rgba(255,255,255,0.2); border-top-color: var(--gold);
+            border-radius: 50%; animation: spin 1s linear infinite;
         }
-        @media (max-width: 640px) {
-            .detail-row {
-                flex-direction: column;
-            }
-            .detail-label {
-                width: 100%;
-                margin-bottom: 5px;
-            }
-            .image-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            }
-            .content {
-                padding: 20px;
-            }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ---------- Lightbox ---------- */
+        .lightbox {
+            position: fixed; inset: 0; z-index: 50;
+            background: rgba(5,12,22,0.96);
+            display: none; align-items: center; justify-content: center;
+            touch-action: pan-y;
+        }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 100vw; max-height: 86vh; object-fit: contain; }
+        .lb-btn {
+            position: absolute; background: rgba(255,255,255,0.12); color: #fff;
+            border: none; width: 46px; height: 46px; border-radius: 50%;
+            font-size: 1.4rem; cursor: pointer;
+        }
+        .lb-close { top: 16px; right: 16px; }
+        .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
+        .lb-count { position: absolute; bottom: 18px; color: #fff; opacity: 0.7; font-size: 0.85rem; }
+
+        @media print {
+            body { background: #fff; }
+            .page { box-shadow: none; }
+            .lightbox { display: none !important; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🌳 Tree Plantation Initiative</h1>
-            <div class="subtitle">Planting a greener tomorrow</div>
-        </div>
-        <div class="content" id="tree-content">
-            <div class="loading">
-                <div style="width: 50px; height: 50px; border: 4px solid #e2e8f0; border-top-color: #c9a959; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 20px;"></div>
-                Loading tree information...
-            </div>
-        </div>
-        <div style="padding: 0 30px 30px;">
+    <div class="page" id="page">
+        <div class="state" style="background: var(--navy); min-height: 100vh;">
+            <div class="spinner"></div>
+            Loading tree information...
         </div>
     </div>
 
-    <style>
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-    </style>
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lb-btn lb-close" aria-label="Close">&times;</button>
+        <button class="lb-btn lb-prev" aria-label="Previous">&#8249;</button>
+        <img id="lb-img" alt="">
+        <button class="lb-btn lb-next" aria-label="Next">&#8250;</button>
+        <div class="lb-count" id="lb-count"></div>
+    </div>
 
     <script>
-        // Get tree ID from URL
-        const urlParams = new URLSearchParams(window.location.search);
-        const treeId = urlParams.get('id');
-        
-        async function loadTreeData() {
-            if (!treeId) {
-                document.getElementById('tree-content').innerHTML = `
-                    <div class="error">
-                        <h3>❌ No Tree ID Found</h3>
-                        <p>This QR code appears to be invalid.</p>
-                    </div>
-                `;
-                return;
+    (function () {
+        const page = document.getElementById('page');
+        const treeId = new URLSearchParams(window.location.search).get('id');
+        let photos = [];
+
+        // ---------- helpers ----------
+        function esc(text) {
+            if (text === null || text === undefined) return '';
+            const d = document.createElement('div');
+            d.textContent = String(text);
+            return d.innerHTML;
+        }
+        // Normalise stored file URLs (older rows contain Windows backslashes) and only allow
+        // our own /uploads files or http(s) links.
+        function cleanUrl(url) {
+            if (!url || typeof url !== 'string') return '';
+            url = url.replace(/\\/g, '/').trim();
+            if (url.startsWith('/uploads/') || /^https?:\/\//i.test(url)) return url;
+            return '';
+        }
+        function formatDate(value) {
+            if (!value) return '';
+            const d = new Date(value);
+            if (isNaN(d)) return value;
+            return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        function withUnit(value, unit) {
+            if (!value) return '';
+            return /[a-z]/i.test(String(value)) ? value : `${value} ${unit}`;
+        }
+        // Break the description into readable paragraphs. Uses the line breaks the admin typed;
+        // a single long block is split every 2-3 sentences so photos can sit between them.
+        function toParagraphs(text) {
+            if (!text) return [];
+            let parts = String(text).split(/\n\s*\n|\n/).map(s => s.trim()).filter(Boolean);
+            if (parts.length === 1 && parts[0].length > 320) {
+                const sentences = parts[0].match(/[^.!?।]+[.!?।]+["')\]]*\s*|[^.!?।]+$/g) || [parts[0]];
+                parts = [];
+                let chunk = '';
+                sentences.forEach(s => {
+                    chunk += s;
+                    if (chunk.length > 260) { parts.push(chunk.trim()); chunk = ''; }
+                });
+                if (chunk.trim()) parts.push(chunk.trim());
             }
-            
+            return parts;
+        }
+
+        function photoFigure(index, variant) {
+            const p = photos[index];
+            const cls = variant ? `inline-photo side ${variant}` : 'inline-photo';
+            return `<figure class="${cls}" data-photo="${index}">
+                        <img src="${esc(p.url)}" alt="Photo ${index + 1} of the tree" loading="lazy">
+                    </figure>`;
+        }
+
+        function showState(title, message) {
+            page.innerHTML = `<div class="state" style="background: var(--navy); min-height: 100vh;">
+                <h3>${esc(title)}</h3><p>${esc(message)}</p></div>`;
+        }
+
+        // ---------- render ----------
+        function render(data) {
+            photos = [];
             try {
-                const response = await fetch(`/api/qr/${treeId}`);
-                const data = await response.json();
-                
-                if (data.error) {
-                    document.getElementById('tree-content').innerHTML = `
-                        <div class="error">
-                            <h3>❌ Tree Not Found</h3>
-                            <p>This tree information could not be found.</p>
-                        </div>
-                    `;
-                    return;
-                }
-                
-                // Build HTML with all tree details (Health Status Removed)
-                let html = '';
-                
-                // Tree Name and Basic Info
-                html += `<div class="detail-card">`;
-                html += `<h2 style="color: #c9a959; margin-bottom: 15px;">${escapeHtml(data.tree_name || 'Unnamed Tree')}</h2>`;
-                html += `<div class="detail-row"><span class="detail-label"><i class="fas fa-barcode"></i> Tree ID:</span><span class="detail-value">${escapeHtml(data.tree_id)}</span></div>`;
-                if (data.scientific_name) {
-                    html += `<div class="detail-row"><span class="detail-label"><i class="fas fa-leaf"></i> Scientific Name:</span><span class="detail-value">${escapeHtml(data.scientific_name)}</span></div>`;
-                }
-                if (data.tree_height) {
-                    html += `<div class="detail-row"><span class="detail-label"><i class="fas fa-ruler-vertical"></i> Height:</span><span class="detail-value">${escapeHtml(data.tree_height)} ft</span></div>`;
-                }
-                if (data.girth_size) {
-                    html += `<div class="detail-row"><span class="detail-label"><i class="fas fa-arrows-alt-h"></i> Girth Size:</span><span class="detail-value">${escapeHtml(data.girth_size)}</span></div>`;
-                }
-                if (data.canopy_size) {
-                    html += `<div class="detail-row"><span class="detail-label"><i class="fas fa-circle"></i> Canopy Size:</span><span class="detail-value">${escapeHtml(data.canopy_size)}</span></div>`;
-                }
-                if (data.watering_frequency) {
-                    html += `<div class="detail-row"><span class="detail-label"><i class="fas fa-tint"></i> Watering Frequency:</span><span class="detail-value">${escapeHtml(data.watering_frequency)}</span></div>`;
-                }
-                if (data.last_maintenance) {
-                    html += `<div class="detail-row"><span class="detail-label"><i class="fas fa-calendar-alt"></i> Last Maintenance:</span><span class="detail-value">${formatDate(data.last_maintenance)}</span></div>`;
-                }
-                if (data.next_maintenance) {
-                    html += `<div class="detail-row"><span class="detail-label"><i class="fas fa-calendar-check"></i> Next Maintenance:</span><span class="detail-value">${formatDate(data.next_maintenance)}</span></div>`;
+                const list = Array.isArray(data.treeImages) ? data.treeImages
+                    : (data.tree_image_urls ? JSON.parse(data.tree_image_urls) : []);
+                list.forEach(img => {
+                    const url = cleanUrl(typeof img === 'string' ? img : img.url);
+                    if (url) photos.push({ url });
+                });
+            } catch (e) { /* bad JSON: show the page without photos */ }
+
+            const name = data.tree_name || 'Tree';
+            document.title = `${name} - KC Jain Tree Plantation`;
+            let next = 0;                       // next photo still to place
+            let side = 'right';                 // alternate side for wrapped photos
+            const take = (variant) => next < photos.length ? photoFigure(next++, variant) : '';
+
+            let html = '';
+
+            // 1. Hero: first photo behind the title
+            const hero = photos.length ? photos[next++] : null;
+            html += `<header class="hero ${hero ? 'has-photo' : ''}">
+                ${hero ? `<img src="${esc(hero.url)}" alt="${esc(name)}" data-photo="0">` : ''}
+                <div class="hero-text">
+                    <div class="eyebrow">KC Jain &middot; Tree Plantation Initiative</div>
+                    <h1>${esc(name)}</h1>
+                    ${data.scientific_name ? `<div class="sci">${esc(data.scientific_name)}</div>` : ''}
+                </div>
+            </header>`;
+
+            html += `<main class="body">`;
+
+            // 2. Quick facts
+            const facts = [
+                ['Tree ID', data.tree_id],
+                ['Height', withUnit(data.tree_height, 'ft')],
+                ['Girth', data.girth_size],
+                ['Canopy', data.canopy_size],
+                ['Age', data.tree_age],
+                ['Planted', formatDate(data.planted_date)],
+            ].filter(([, v]) => v);
+            if (facts.length) {
+                html += `<div class="facts">${facts.map(([k, v]) =>
+                    `<div class="fact"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>`;
+            }
+
+            // 3. Description with photos woven between paragraphs
+            const paras = toParagraphs(data.description);
+            if (paras.length) {
+                html += `<h2 class="section">About this tree</h2><div class="story">`;
+                paras.forEach((p, i) => {
+                    // A wrapped (side) photo goes just before a paragraph so the text flows around it
+                    if (i > 0 && i % 2 === 1 && next < photos.length) {
+                        html += take(side);
+                        side = side === 'right' ? 'left' : 'right';
+                    }
+                    html += `<p>${esc(p)}</p>`;
+                    // After every second paragraph, a full-width photo as a break
+                    if (i % 2 === 1 && i < paras.length - 1 && next < photos.length) {
+                        html += `<div class="clear"></div>${take('')}`;
+                    }
+                });
+                html += `<div class="clear"></div></div>`;
+            }
+
+            // A photo between the story and the care section
+            if (next < photos.length) html += take('');
+
+            // 4. Care / maintenance
+            const care = [
+                ['Watering', data.watering_frequency || data.watering_schedule],
+                ['Soil', data.soil_type],
+                ['Last maintenance', formatDate(data.last_maintenance)],
+                ['Next maintenance', formatDate(data.next_maintenance)],
+                ['Looked after by', data.maintenance_by],
+                ['Location', data.location],
+            ].filter(([, v]) => v);
+            if (care.length) {
+                html += `<h2 class="section">Care</h2><div class="care">${care.map(([k, v]) =>
+                    `<div class="care-row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>`;
+            }
+
+            // 5. Special notes, with a photo after them
+            if (data.special_notes) {
+                html += `<div class="note"><strong>Special notes</strong>${esc(data.special_notes)}</div>`;
+                if (next < photos.length) html += take('');
+            }
+
+            // 6. Any photos left over
+            if (next < photos.length) {
+                html += `<h2 class="section">More photos</h2><div class="gallery">`;
+                for (; next < photos.length; next++) {
+                    html += `<img src="${esc(photos[next].url)}" alt="Photo ${next + 1}" loading="lazy" data-photo="${next}">`;
                 }
                 html += `</div>`;
-                
-                // Description
-                if (data.description) {
-                    html += `<div class="description-box">`;
-                    html += `<strong><i class="fas fa-file-alt"></i> Description:</strong><br>`;
-                    html += `<p style="margin-top: 10px; line-height: 1.8;">${escapeHtml(data.description)}</p>`;
-                    html += `</div>`;
-                }
-                
-                // Special Notes
-                if (data.special_notes) {
-                    html += `<div class="description-box" style="background: #fef3c7;">`;
-                    html += `<strong><i class="fas fa-sticky-note"></i> Special Notes:</strong><br>`;
-                    html += `<p style="margin-top: 10px;">${escapeHtml(data.special_notes)}</p>`;
-                    html += `</div>`;
-                }
-                
-                // Tree Images
-                if (data.tree_image_urls) {
-                    try {
-                        const images = JSON.parse(data.tree_image_urls);
-                        if (images && images.length > 0) {
-                            html += `<div class="detail-card">`;
-                            html += `<h3><i class="fas fa-images"></i> Tree Images</h3>`;
-                            html += `<div class="image-grid">`;
-                            images.forEach(img => {
-                                html += `<img src="${img.url}" onclick="window.open('${img.url}')" loading="lazy">`;
-                            });
-                            html += `</div></div>`;
-                        }
-                    } catch(e) {}
-                }
-                
-                // Tree Video
-                if (data.tree_video_url && data.tree_video_url !== 'undefined') {
-                    html += `<div class="detail-card">`;
-                    html += `<h3><i class="fas fa-video"></i> Tree Video</h3>`;
-                    html += `<video controls src="${data.tree_video_url}"></video>`;
-                    html += `</div>`;
-                }
-                
-                document.getElementById('tree-content').innerHTML = html;
-                
-            } catch (error) {
-                console.error('Error loading tree data:', error);
-                document.getElementById('tree-content').innerHTML = `
-                    <div class="error">
-                        <h3>❌ Error Loading Data</h3>
-                        <p>Please check your internet connection and try again.</p>
-                    </div>
-                `;
             }
+
+            // 7. Video
+            const video = cleanUrl(data.tree_video_url);
+            if (video) {
+                html += `<h2 class="section">Video</h2>
+                         <video controls playsinline preload="metadata" src="${esc(video)}"></video>`;
+            }
+
+            html += `</main>
+                <footer>
+                    <b>KC Jain</b> &middot; Supreme Court Advocate<br>
+                    Planting a greener tomorrow
+                    ${data.qr_scan_count ? `<div class="scans">Viewed ${esc(data.qr_scan_count)} time${data.qr_scan_count == 1 ? '' : 's'}</div>` : ''}
+                </footer>`;
+
+            page.innerHTML = html;
+
+            page.querySelectorAll('[data-photo]').forEach(el => {
+                el.addEventListener('click', () => openLightbox(parseInt(el.getAttribute('data-photo'), 10)));
+            });
         }
-        
-        function escapeHtml(text) {
-            if (!text) return '';
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
+
+        // ---------- lightbox ----------
+        const lb = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const lbCount = document.getElementById('lb-count');
+        let current = 0;
+        function openLightbox(i) {
+            if (!photos.length) return;
+            current = (i + photos.length) % photos.length;
+            lbImg.src = photos[current].url;
+            lbCount.textContent = photos.length > 1 ? `${current + 1} / ${photos.length}` : '';
+            lb.classList.add('open');
+            lb.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
         }
-        
-        function formatDate(dateStr) {
-            if (!dateStr) return '';
+        function closeLightbox() {
+            lb.classList.remove('open');
+            lb.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+        lb.querySelector('.lb-close').onclick = closeLightbox;
+        lb.querySelector('.lb-prev').onclick = (e) => { e.stopPropagation(); openLightbox(current - 1); };
+        lb.querySelector('.lb-next').onclick = (e) => { e.stopPropagation(); openLightbox(current + 1); };
+        lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
+        document.addEventListener('keydown', (e) => {
+            if (!lb.classList.contains('open')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') openLightbox(current - 1);
+            if (e.key === 'ArrowRight') openLightbox(current + 1);
+        });
+        let touchX = null;
+        lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+        lb.addEventListener('touchend', (e) => {
+            if (touchX === null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 50) openLightbox(current + (dx < 0 ? 1 : -1));
+            touchX = null;
+        });
+        if (photos.length < 2) { /* arrows hidden below once data loads */ }
+
+        // ---------- load ----------
+        async function load() {
+            if (!treeId) {
+                showState('No tree ID found', 'This QR code appears to be invalid.');
+                return;
+            }
             try {
-                const date = new Date(dateStr);
-                return date.toLocaleDateString('en-IN', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
-                });
-            } catch {
-                return dateStr;
+                // Admin previews (?preview=1) don't add to the scan counter
+                const preview = new URLSearchParams(window.location.search).get('preview') === '1';
+                const res = await fetch(`/api/qr/${encodeURIComponent(treeId)}${preview ? '?count=0' : ''}`);
+                const data = await res.json();
+                if (!res.ok || data.error) {
+                    showState('Tree not found', 'This tree information could not be found. It may have been removed.');
+                    return;
+                }
+                render(data);
+                const many = photos.length > 1;
+                lb.querySelector('.lb-prev').style.display = many ? '' : 'none';
+                lb.querySelector('.lb-next').style.display = many ? '' : 'none';
+            } catch (err) {
+                console.error('Error loading tree data:', err);
+                showState('Could not load', 'Please check your internet connection and try again.');
             }
         }
-        
-        function goBack() {
-            window.location.href = '/index.html';
-        }
-        
-        // Load the tree data
-        loadTreeData();
+        load();
+    })();
     </script>
-    
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </body>
 </html>

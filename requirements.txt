@@ -4,4 +4,4 @@ qrcode[pil]==7.4.2
 Pillow==11.1.0
 gunicorn==23.0.0
 python-dotenv==1.0.0
-werkzeug==2.3.7
+Werkzeug>=3.0.3,<3.1

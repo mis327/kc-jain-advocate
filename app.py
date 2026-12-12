@@ -7,6 +7,7 @@ import os
 import uuid
 import base64
 from werkzeug.utils import secure_filename
+from werkzeug.security import generate_password_hash, check_password_hash
 import qrcode
 from io import BytesIO
 import re
@@ -22,23 +23,48 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
-app = Flask(__name__, static_folder='.', static_url_path='')
-CORS(app, resources={r"/api/*": {"origins": "*"}})
+# Load settings from a .env file next to app.py (never commit .env; it is in .gitignore)
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+try:
+    from dotenv import load_dotenv
+    load_dotenv(os.path.join(BASE_DIR, '.env'))
+except ImportError:
+    pass
 
-# Configuration
-DATABASE = 'kc_jain_advocate.db'
-UPLOAD_FOLDER = 'uploads'
+# SECURITY FIX: static_folder was '.', which made Flask serve EVERY file in the project
+# folder to anyone — including kc_jain_advocate.db (client appointments, password hashes),
+# app.py (SMTP password) and app.log. Only the two HTML pages and /uploads are public now.
+app = Flask(__name__, static_folder=None)
+CORS(app, resources={r"/api/*": {"origins": os.environ.get('CORS_ORIGINS', '*')}})
+
+# Configuration (absolute paths so the app works no matter which folder it is started from)
+DATABASE = os.path.join(BASE_DIR, 'kc_jain_advocate.db')
+UPLOAD_FOLDER = os.path.join(BASE_DIR, 'uploads')
 ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp', 'mp4', 'mov', 'avi', 'pdf', 'doc', 'docx'}
 MAX_CONTENT_LENGTH = 100 * 1024 * 1024  # 100MB max file size
 MAX_IMAGE_SIZE = 10 * 1024 * 1024  # 10MB max image size
 MAX_VIDEO_SIZE = 100 * 1024 * 1024  # 100MB max video size
 
-EMAIL_ENABLED = True  # Set to False to disable emails
-SMTP_SERVER = "smtp.gmail.com"  # or your email provider's SMTP server
-SMTP_PORT = 587
-SMTP_USERNAME = "princeb744@gmail.com"  # Replace with your email
-SMTP_PASSWORD = "Shivam@5697"  # Replace with your app password
-ADMIN_EMAIL = "kcjain@gmail.com"
+# Public address printed inside QR codes. Keep this the same as before so QR codes that are
+# already printed and stuck on trees keep working.
+PUBLIC_BASE_URL = os.environ.get('PUBLIC_BASE_URL', 'https://annainframis.pythonanywhere.com').rstrip('/')
+
+# SECURITY FIX: the Gmail password used to be written here in plain text. It now comes from
+# .env. Gmail only accepts a 16-character "App Password" (Google Account > Security >
+# 2-Step Verification > App passwords) — a normal password gives the 534/535 errors in app.log.
+SMTP_SERVER = os.environ.get('SMTP_SERVER', 'smtp.gmail.com')
+SMTP_PORT = int(os.environ.get('SMTP_PORT', '587'))
+SMTP_USERNAME = os.environ.get('SMTP_USERNAME', '')
+SMTP_PASSWORD = os.environ.get('SMTP_PASSWORD', '')
+ADMIN_EMAIL = os.environ.get('ADMIN_EMAIL', 'kcjain@gmail.com')
+EMAIL_ENABLED = bool(SMTP_USERNAME and SMTP_PASSWORD)
+
+
+def to_url_path(*parts):
+    """Join path parts with '/' for URLs. os.path.join uses '\\' on Windows, which produced
+    broken URLs like /uploads/images\\abc.jpg (the cause of the 'File not found:
+    imageseac709...' errors in app.log)."""
+    return '/'.join(str(p).replace('\\', '/').strip('/') for p in parts if p)
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['MAX_CONTENT_LENGTH'] = MAX_CONTENT_LENGTH
@@ -59,9 +85,10 @@ os.makedirs(os.path.join(UPLOAD_FOLDER, 'thumbnails'), exist_ok=True)
 os.makedirs(os.path.join(UPLOAD_FOLDER, 'profile'), exist_ok=True)
 os.makedirs(os.path.join(UPLOAD_FOLDER, 'temp'), exist_ok=True)
 os.makedirs(os.path.join(UPLOAD_FOLDER, 'newspapers'), exist_ok=True)  # Added for newspapers
+os.makedirs(os.path.join(UPLOAD_FOLDER, 'others'), exist_ok=True)
 
 # Setup logging
-log_handler = RotatingFileHandler('app.log', maxBytes=10485760, backupCount=10)
+log_handler = RotatingFileHandler(os.path.join(BASE_DIR, 'app.log'), maxBytes=10485760, backupCount=10)
 log_handler.setFormatter(logging.Formatter(
     '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]'
 ))
@@ -323,7 +350,7 @@ def init_db():
         # Insert default admin user if not exists (password: admin123)
         cursor.execute("SELECT * FROM admin_users WHERE email = 'kcjain@gmail.com'")
         if not cursor.fetchone():
-            password_hash = hashlib.sha256('admin123'.encode()).hexdigest()
+            password_hash = generate_password_hash(os.environ.get('ADMIN_DEFAULT_PASSWORD', 'admin123'))
             cursor.execute('''
                 INSERT INTO admin_users (email, password_hash, name, role, created_date, status, permissions)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -340,7 +367,7 @@ def init_db():
         
         cursor.execute("SELECT * FROM admin_users WHERE email = 'shivamsharmaanna@gmail.com'")
         if not cursor.fetchone():
-            password_hash = hashlib.sha256('admin123'.encode()).hexdigest()
+            password_hash = generate_password_hash(os.environ.get('ADMIN_DEFAULT_PASSWORD', 'admin123'))
             cursor.execute('''
                 INSERT INTO admin_users (email, password_hash, name, role, created_date, status, permissions)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -426,6 +453,7 @@ def init_db():
                 ''', (key, value, now, description, type_val, group))
         
         conn.commit()
+        repair_windows_paths(conn)
         conn.close()
         app.logger.info("Database initialized successfully")
         
@@ -433,8 +461,69 @@ def init_db():
         app.logger.error(f"Database initialization error: {e}")
         app.logger.error(traceback.format_exc())
 
+def _fix_path_text(value):
+    """Turn '/uploads/images\\abc.jpg' (and the JSON-escaped form) into '/uploads/images/abc.jpg'."""
+    if not value or '\\' not in value:
+        return value
+    return value.replace('\\\\', '/').replace('\\', '/')
+
+
+def repair_windows_paths(conn):
+    """One-time repair: rows saved while the site ran on Windows contain backslashes in their
+    file URLs. On Linux (PythonAnywhere) those files can't be found and click-to-zoom breaks."""
+    targets = {
+        'content': ['image_urls', 'video_url'],
+        'newspapers': ['image_url'],
+        'qr_data': ['tree_image_urls', 'tree_video_url', 'qr_code_url'],
+        'profile_config': ['value', 'thumbnail'],
+    }
+    fixed = 0
+    cursor = conn.cursor()
+    for table, columns in targets.items():
+        key = 'key' if table == 'profile_config' else 'id'
+        for column in columns:
+            rows = cursor.execute(f"SELECT {key}, {column} FROM {table} WHERE {column} LIKE '%\\%'").fetchall()
+            for row_id, value in rows:
+                cursor.execute(f"UPDATE {table} SET {column} = ? WHERE {key} = ?", (_fix_path_text(value), row_id))
+                fixed += 1
+    conn.commit()
+    if fixed:
+        app.logger.info(f"Repaired {fixed} file path(s) that contained Windows backslashes")
+
+
+def _make_placeholder(path, size, lines):
+    """Create a simple branded placeholder image if it is missing."""
+    if os.path.exists(path):
+        return
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        img = Image.new('RGB', size, color='#0a1929')
+        draw = ImageDraw.Draw(img)
+        try:
+            font = ImageFont.truetype("arial.ttf", 40)
+        except Exception:
+            font = ImageFont.load_default()
+        step = size[1] // (len(lines) + 1)
+        for i, (text, colour) in enumerate(lines, start=1):
+            draw.text((size[0] // 2, step * i), text, fill=colour, anchor='mm', font=font)
+        img.save(path, quality=90)
+        app.logger.info(f"Created placeholder image: {path}")
+    except Exception as e:
+        app.logger.error(f"Could not create placeholder {path}: {e}")
+
+
+def ensure_placeholder_images():
+    """The pages fall back to these two files. When they were missing, every broken image
+    retried forever (the ~350 'default-profile.jpg' errors per page load in app.log)."""
+    _make_placeholder(os.path.join(UPLOAD_FOLDER, 'profile', 'default-profile.jpg'), (400, 400),
+                      [("KC JAIN", '#c9a959'), ("Supreme Court", '#ffffff')])
+    _make_placeholder(os.path.join(UPLOAD_FOLDER, 'newspapers', 'default-newspaper.jpg'), (600, 400),
+                      [("Newspaper", '#c9a959'), ("image unavailable", '#ffffff')])
+
+
 # Initialize database on startup
 init_db()
+ensure_placeholder_images()
 
 # ==================== HELPER FUNCTIONS ====================
 def allowed_file(filename):
@@ -566,8 +655,8 @@ def save_base64_file(base64_data, filename, subfolder=''):
                     os.remove(temp_path)
                 
                 return {
-                    'url': f'/uploads/{save_path}',
-                    'thumbnail': f'/uploads/{thumbnail_path}',
+                    'url': '/' + to_url_path('uploads', save_path),
+                    'thumbnail': '/' + to_url_path('uploads', thumbnail_path),
                     'type': 'image',
                     'size': os.path.getsize(full_path),
                     'originalSize': file_size,
@@ -583,7 +672,7 @@ def save_base64_file(base64_data, filename, subfolder=''):
             shutil.move(temp_path, full_path)
             
             return {
-                'url': f'/uploads/{save_path}',
+                'url': '/' + to_url_path('uploads', save_path),
                 'type': file_type,
                 'size': file_size
             }
@@ -692,14 +781,20 @@ def verify_admin(email, password):
         conn = sqlite3.connect(DATABASE)
         cursor = conn.cursor()
         
-        password_hash = hashlib.sha256(password.encode()).hexdigest()
-        
-        cursor.execute('''
-            SELECT * FROM admin_users 
-            WHERE email = ? AND password_hash = ? AND status = 'Active'
-        ''', (email, password_hash))
-        
-        user = cursor.fetchone()
+        cursor.execute("SELECT password_hash FROM admin_users WHERE email = ? AND status = 'Active'", (email,))
+        row = cursor.fetchone()
+        user = None
+        if row:
+            stored = row[0] or ''
+            legacy = hashlib.sha256(password.encode()).hexdigest()
+            if stored == legacy:
+                # Old unsalted SHA-256 hash: accept once, then upgrade to a salted hash
+                user = True
+                cursor.execute('UPDATE admin_users SET password_hash = ? WHERE email = ?',
+                               (generate_password_hash(password), email))
+                conn.commit()
+            elif stored and not re.fullmatch(r'[0-9a-f]{64}', stored) and check_password_hash(stored, password):
+                user = True
         conn.close()
         
         if user:
@@ -759,6 +854,10 @@ def send_consultation_notification(appointment_data):
         msg['To'] = ADMIN_EMAIL
         msg['Subject'] = f"New Consultation Request - {appointment_data.get('name')}"
         
+        # Escape visitor-typed text so it can't inject HTML/links into the email
+        from html import escape as _esc
+        appointment_data = {k: _esc(str(v)) if v is not None else '' for k, v in appointment_data.items()}
+
         # Email body
         body = f"""
         <html>
@@ -775,7 +874,7 @@ def send_consultation_notification(appointment_data):
                 <p><strong>Submitted on:</strong> {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}</p>
             </div>
             <p style="margin-top: 20px;">
-                <a href="https://mis327.pythonanywhere.com/admin" style="background: #c9a959; color: #0a1a2f; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+                <a href="{PUBLIC_BASE_URL}/" style="background: #c9a959; color: #0a1a2f; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
                     View in Admin Panel
                 </a>
             </p>
@@ -823,7 +922,21 @@ cleanup_temp_files()
 @app.route('/index.html')
 def serve_frontend():
     """Serve the main HTML file"""
-    return send_from_directory('.', 'index.html')
+    return send_from_directory(BASE_DIR, 'index.html')
+
+@app.route('/tree-viewer.html')
+def serve_tree_viewer():
+    """Public page opened when a tree QR code is scanned"""
+    return send_from_directory(BASE_DIR, 'tree-viewer.html')
+
+@app.route('/favicon.ico')
+def favicon():
+    """Stops the favicon 404 on every page load"""
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+           '<rect width="64" height="64" rx="14" fill="#0a1a2f"/>'
+           '<text x="32" y="42" font-size="26" text-anchor="middle" fill="#c9a959" '
+           'font-family="Georgia,serif" font-weight="bold">KC</text></svg>')
+    return app.response_class(svg, mimetype='image/svg+xml')
 
 @app.route('/tree/<tree_id>')
 def get_tree_data(tree_id):
@@ -839,8 +952,7 @@ def get_tree_data(tree_id):
     conn.close()
     
     if tree:
-        # Return as JSON for app to display
-        return jsonify(dict(tree))
+        return redirect(f'/tree-viewer.html?id={tree_id}')
     else:
         return jsonify({'error': 'Tree not found'}), 404
     
@@ -1018,6 +1130,37 @@ def verify_token():
             
     except Exception as e:
         return jsonify({'valid': False, 'error': str(e)}), 500
+
+@app.route('/api/auth/change-password', methods=['POST'])
+def change_password():
+    """Change the logged-in admin's password. Body: {currentPassword, newPassword}"""
+    try:
+        token = request.headers.get('Authorization', '').replace('Bearer ', '')
+        data = request.json or {}
+        current = data.get('currentPassword', '')
+        new = data.get('newPassword', '')
+        if len(new) < 8:
+            return jsonify({'success': False, 'error': 'New password must be at least 8 characters'}), 400
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
+        cursor.execute('''SELECT u.email FROM sessions s JOIN admin_users u ON s.user_id = u.id
+                          WHERE s.token = ? AND s.expires_at > ?''', (token, time.time()))
+        row = cursor.fetchone()
+        conn.close()
+        if not row:
+            return jsonify({'success': False, 'error': 'Invalid or expired token'}), 401
+        email = row[0]
+        if not verify_admin(email, current):
+            return jsonify({'success': False, 'error': 'Current password is wrong'}), 403
+        conn = sqlite3.connect(DATABASE)
+        conn.execute('UPDATE admin_users SET password_hash = ? WHERE email = ?', (generate_password_hash(new), email))
+        conn.commit()
+        conn.close()
+        app.logger.info(f"Password changed: {email}")
+        return jsonify({'success': True, 'message': 'Password changed'})
+    except Exception as e:
+        app.logger.error(f"Change password error: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
 
 # ============ CONTENT ENDPOINTS ============
 @app.route('/api/content', methods=['GET'])
@@ -2691,9 +2834,10 @@ def get_qr(qr_id):
         if not row:
             return jsonify({'error': 'QR data not found'}), 404
         
-        # Increment scan count
-        cursor.execute('UPDATE qr_data SET qr_scan_count = qr_scan_count + 1 WHERE id = ?', (qr_id,))
-        conn.commit()
+        # Count a scan only when the public tree page asks (admin previews pass ?count=0)
+        if request.args.get('count', '1') != '0':
+            cursor.execute('UPDATE qr_data SET qr_scan_count = qr_scan_count + 1 WHERE id = ?', (qr_id,))
+            conn.commit()
         
         item = dict(row)
         item['displayPlantedDate'] = format_date(item['planted_date'])
@@ -2768,6 +2912,7 @@ def generate_qr():
         
         tree_images = []
         tree_video_url = ''
+        failed_files = []
         
         # Process uploaded files
         for file_data in files:
@@ -2776,6 +2921,8 @@ def generate_qr():
             base64_data = file_data.get('data', '')
             
             saved_file = save_base64_file(base64_data, filename)
+            if not saved_file:
+                failed_files.append(filename)
             if saved_file:
                 if saved_file.get('type') == 'image':
                     tree_images.append({
@@ -2789,7 +2936,7 @@ def generate_qr():
         
         # ========== FIXED: Store URL in QR code that points to tree viewer page ==========
         # This makes QR code smaller and allows displaying images/videos properly
-        tree_scan_url = f"https://annainframis.pythonanywhere.com/tree-viewer.html?id={qr_id}"
+        tree_scan_url = f"{PUBLIC_BASE_URL}/tree-viewer.html?id={qr_id}"
         
         app.logger.info(f"QR will redirect to: {tree_scan_url}")
         
@@ -2854,10 +3001,10 @@ def generate_qr():
             qr_data.get('treeId', ''),
             qr_data.get('treeName', ''),
             qr_data.get('scientificName', ''),
-            datetime.now().isoformat(),
-            '',  # location (removed)
-            '',  # coordinates (removed)
-            '',  # planted_by (removed)
+            qr_data.get('plantedDate') or datetime.now().isoformat(),
+            qr_data.get('location', ''),
+            qr_data.get('coordinates', ''),
+            qr_data.get('plantedBy', ''),
             qr_data.get('maintenanceBy', ''),
             qr_data.get('treeAge', ''),
             qr_data.get('treeHeight', ''),
@@ -2903,6 +3050,7 @@ def generate_qr():
             'treeImages': tree_images,
             'treeVideoUrl': tree_video_url,
             'scanUrl': tree_scan_url,
+            'failedFiles': failed_files,
             'timestamp': now
         })
         
@@ -2971,14 +3119,25 @@ def update_qr(qr_id):
                 elif saved_file.get('type') == 'video':
                     tree_video_url = saved_file['url']
         
-        # If no new images, keep existing ones
-        if not tree_images and existing and existing['tree_image_urls']:
+        # Existing photos: if the admin form sends 'keepImages' (list of URLs still shown in the
+        # edit preview) keep exactly those, in that order, before the new uploads. Otherwise
+        # keep all existing photos when nothing new was uploaded (old behaviour).
+        existing_images = []
+        if existing and existing['tree_image_urls']:
             try:
-                existing_images = json.loads(existing['tree_image_urls'])
-                if isinstance(existing_images, list):
-                    tree_images = existing_images
-            except:
+                parsed = json.loads(existing['tree_image_urls'])
+                if isinstance(parsed, list):
+                    existing_images = parsed
+            except Exception:
                 pass
+        keep = qr_data.get('keepImages')
+        if isinstance(keep, list):
+            by_url = {img.get('url'): img for img in existing_images if isinstance(img, dict)}
+            tree_images = [by_url[u] for u in keep if u in by_url] + tree_images
+        elif not tree_images:
+            tree_images = existing_images
+        if qr_data.get('removeVideo'):
+            tree_video_url = ''
         
         # Convert tree images to JSON
         tree_images_json = json.dumps(tree_images) if tree_images else ''
@@ -3810,11 +3969,7 @@ if __name__ == '__main__':
     print("  ✓ Activity Logging")
     print("  ✓ Settings Management")
     print("=" * 70)
-    print(" Default Admin Credentials:")
-    print("   Email: kcjain@gmail.com")
-    print("   Password: admin123")
-    print("   Email: shivamsharmaanna@gmail.com")
-    print("   Password: admin123")
+    print(" Log in with an admin account. Change the default password from the admin panel.")
     print("=" * 70)
     print(" Starting server at http://localhost:5000")
     print(" Press Ctrl+C to stop")
@@ -3824,6 +3979,8 @@ if __name__ == '__main__':
     app.run(
         host='0.0.0.0',
         port=5000,
-        debug=True,
+        # The Werkzeug debugger lets anyone on the network run code on this computer, so it is
+        # off unless FLASK_DEBUG=1 is set in .env
+        debug=os.environ.get('FLASK_DEBUG') == '1',
         threaded=True
     )
