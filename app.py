@@ -603,6 +603,8 @@ def save_base64_file(base64_data, filename, subfolder=''):
             save_path = os.path.join('profile', unique_name)
         elif 'newspaper' in filename.lower() or subfolder == 'newspapers':
             save_path = os.path.join('newspapers', unique_name)
+        elif subfolder == 'site':
+            save_path = os.path.join('site', unique_name)
         elif file_type == 'image':
             save_path = os.path.join('images', unique_name)
         elif file_type == 'video':
@@ -3144,6 +3146,7 @@ def update_qr(qr_id):
         
         cursor.execute('''
             UPDATE qr_data SET
+                tree_id = ?,
                 tree_name = ?,
                 scientific_name = ?,
                 planted_date = ?,
@@ -3169,6 +3172,7 @@ def update_qr(qr_id):
                 special_notes = ?
             WHERE id = ?
         ''', (
+            qr_data.get('treeId') or existing['tree_id'],
             qr_data.get('treeName', existing['tree_name']),
             qr_data.get('scientificName', existing['scientific_name']),
             qr_data.get('plantedDate', existing['planted_date']),
@@ -3602,7 +3606,8 @@ def get_settings():
         settings = {}
         for row in rows:
             try:
-                value = json.loads(row['value']) if row['value'].startswith('{') or row['value'].startswith('[') else row['value']
+                raw = row['value'] or ''
+                value = json.loads(raw) if raw.startswith('{') or raw.startswith('[') else raw
             except:
                 value = row['value']
             
@@ -3802,6 +3807,47 @@ def ping():
         ]
     })
 
+# ============ SITE IMAGES (e.g. home page background wallpaper) ============
+SITE_IMAGE_KEYS = {'hero_background'}
+
+@app.route('/api/site-image', methods=['POST'])
+def upload_site_image():
+    """Upload or remove a site-wide image. Body: {key, imageData} or {key, remove: true}"""
+    try:
+        token = request.headers.get('Authorization', '').replace('Bearer ', '')
+        conn = sqlite3.connect(DATABASE)
+        cursor = conn.cursor()
+        cursor.execute('SELECT user_id FROM sessions WHERE token = ? AND expires_at > ?', (token, time.time()))
+        if not cursor.fetchone():
+            conn.close()
+            return jsonify({'success': False, 'error': 'Invalid or expired token'}), 401
+        data = request.json or {}
+        key = data.get('key')
+        if key not in SITE_IMAGE_KEYS:
+            conn.close()
+            return jsonify({'success': False, 'error': 'Unknown image key'}), 400
+        url = ''
+        if not data.get('remove'):
+            saved = save_base64_file(data.get('imageData', ''), f'{key}.jpg', subfolder='site')
+            if not saved or saved.get('type') != 'image':
+                conn.close()
+                return jsonify({'success': False, 'error': 'Not a valid image (max 10MB)'}), 400
+            url = saved['url']
+        now = datetime.now().isoformat()
+        cursor.execute("SELECT key FROM settings WHERE key = ?", (key,))
+        if cursor.fetchone():
+            cursor.execute("UPDATE settings SET value = ?, updated_at = ? WHERE key = ?", (url, now, key))
+        else:
+            cursor.execute("INSERT INTO settings (key, value, updated_at, description, type, group_name) VALUES (?, ?, ?, ?, ?, ?)",
+                           (key, url, now, 'Home page background image', 'image', 'appearance'))
+        conn.commit()
+        conn.close()
+        app.logger.info(f"Site image {'removed' if not url else 'updated'}: {key}")
+        return jsonify({'success': True, 'key': key, 'url': url})
+    except Exception as e:
+        app.logger.error(f"Site image error: {e}")
+        return jsonify({'success': False, 'error': str(e)}), 500
+
 # ============ PROFILE IMAGE UPLOAD ENDPOINT ============
 @app.route('/api/profile/upload', methods=['POST'])
 def upload_profile_image():
@@ -3927,6 +3973,13 @@ def upload_profile_image():
         app.logger.error(traceback.format_exc())
         return jsonify({'success': False, 'error': str(e)}), 500
     
+
+@app.after_request
+def no_cache_for_api(response):
+    """Always serve fresh data from the API, so a QR scan shows the latest edit immediately."""
+    if request.path.startswith('/api/'):
+        response.headers['Cache-Control'] = 'no-store'
+    return response
 
 # ============ ERROR HANDLERS ============
 @app.errorhandler(404)
