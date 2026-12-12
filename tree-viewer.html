@@ -1,529 +1,332 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0a1a2f">
-    <title>Tree Information - KC Jain</title>
-    <link rel="icon" href="/favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy: #0a1a2f;
-            --navy-2: #1e3a5f;
-            --gold: #c9a959;
-            --gold-soft: #f4ecd8;
-            --ink: #1f2937;
-            --muted: #64748b;
-            --paper: #fffdf8;
-            --line: #ece6d6;
-            --leaf: #2f6b3f;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { -webkit-text-size-adjust: 100%; }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: var(--navy);
-            color: var(--ink);
-            min-height: 100vh;
-            line-height: 1.7;
-        }
-        .page {
-            max-width: 760px;
-            margin: 0 auto;
-            background: var(--paper);
-            min-height: 100vh;
-            box-shadow: 0 0 60px rgba(0,0,0,0.35);
-        }
-
-        /* ---------- Hero ---------- */
-        .hero {
-            position: relative;
-            min-height: 260px;
-            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
-            color: #fff;
-            display: flex;
-            align-items: flex-end;
-            overflow: hidden;
-        }
-        .hero img {
-            position: absolute; inset: 0;
-            width: 100%; height: 100%;
-            object-fit: cover;
-            cursor: zoom-in;
-        }
-        .hero.has-photo { min-height: min(72vh, 520px); }
-        .hero::after {
-            content: '';
-            position: absolute; inset: 0;
-            background: linear-gradient(180deg, rgba(10,26,47,0.05) 30%, rgba(10,26,47,0.88) 100%);
-            pointer-events: none;
-        }
-        .hero-text {
-            position: relative; z-index: 1;
-            padding: 28px 24px 26px;
-            width: 100%;
-        }
-        .eyebrow {
-            font-size: 0.72rem;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--gold);
-            font-weight: 600;
-        }
-        .hero h1 {
-            font-family: 'Playfair Display', Georgia, serif;
-            font-size: clamp(2rem, 7vw, 3rem);
-            line-height: 1.1;
-            margin: 6px 0 4px;
-            text-transform: capitalize;
-        }
-        .hero .sci {
-            font-style: italic;
-            opacity: 0.85;
-        }
-
-        /* ---------- Body ---------- */
-        .body { padding: 8px 22px 40px; }
-
-        .facts {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 10px;
-            margin: 22px 0 6px;
-        }
-        .fact {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            padding: 12px 14px;
-        }
-        .fact .k {
-            display: block;
-            font-size: 0.7rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--muted);
-        }
-        .fact .v {
-            display: block;
-            font-weight: 600;
-            color: var(--navy);
-            margin-top: 2px;
-            word-break: break-word;
-        }
-
-        h2.section {
-            font-family: 'Playfair Display', Georgia, serif;
-            color: var(--navy);
-            font-size: 1.45rem;
-            margin: 30px 0 10px;
-            display: flex; align-items: center; gap: 10px;
-        }
-        h2.section::after {
-            content: ''; flex: 1; height: 1px; background: var(--line);
-        }
-
-        .story p {
-            font-size: 1.04rem;
-            margin: 0 0 16px;
-            color: #2b3340;
-        }
-        .story p:first-of-type::first-letter {
-            font-family: 'Playfair Display', Georgia, serif;
-            float: left;
-            font-size: 3.1rem;
-            line-height: 0.9;
-            padding: 6px 8px 0 0;
-            color: var(--gold);
-        }
-
-        /* Photos that sit between paragraphs */
-        figure.inline-photo {
-            margin: 22px -22px;
-            cursor: zoom-in;
-        }
-        figure.inline-photo img {
-            display: block;
-            width: 100%;
-            max-height: 70vh;
-            object-fit: cover;
-            background: #eee;
-        }
-        figure.inline-photo figcaption {
-            font-size: 0.8rem;
-            color: var(--muted);
-            padding: 6px 22px 0;
-        }
-        /* On wider screens alternate photos left/right so text wraps around them */
-        @media (min-width: 640px) {
-            figure.inline-photo { margin: 26px 0; }
-            figure.inline-photo img { border-radius: 16px; }
-            figure.inline-photo figcaption { padding: 6px 2px 0; }
-            figure.inline-photo img { aspect-ratio: 16 / 10; max-height: 460px; }
-            figure.inline-photo.side {
-                width: 40%;
-                margin: 6px 0 12px;
-            }
-            figure.inline-photo.side img { aspect-ratio: 4 / 3; max-height: none; }
-            figure.inline-photo.side.left  { float: left;  margin-right: 22px; }
-            figure.inline-photo.side.right { float: right; margin-left: 22px; }
-        }
-        .clear { clear: both; }
-
-        .note {
-            background: var(--gold-soft);
-            border-left: 4px solid var(--gold);
-            border-radius: 12px;
-            padding: 16px 18px;
-            margin: 24px 0;
-            white-space: pre-wrap;
-        }
-        .note strong { color: var(--navy); display: block; margin-bottom: 4px; }
-
-        .care {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 4px 18px;
-        }
-        .care-row {
-            display: flex; justify-content: space-between; gap: 16px;
-            padding: 12px 0;
-            border-bottom: 1px solid var(--line);
-        }
-        .care-row:last-child { border-bottom: none; }
-        .care-row span:first-child { color: var(--muted); }
-        .care-row span:last-child { font-weight: 600; color: var(--navy); text-align: right; }
-
-        .gallery {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
-        }
-        @media (min-width: 640px) { .gallery { grid-template-columns: repeat(3, 1fr); } }
-        .gallery img {
-            width: 100%; aspect-ratio: 1; object-fit: cover;
-            border-radius: 12px; cursor: zoom-in; display: block;
-        }
-
-        video {
-            width: 100%;
-            border-radius: 16px;
-            background: #000;
-            display: block;
-        }
-
-        footer {
-            text-align: center;
-            padding: 28px 20px 40px;
-            color: var(--muted);
-            font-size: 0.85rem;
-            border-top: 1px solid var(--line);
-        }
-        footer b { color: var(--navy); }
-        footer .scans { font-size: 0.75rem; margin-top: 6px; }
-
-        /* ---------- States ---------- */
-        .state { text-align: center; padding: 90px 24px; color: #fff; }
-        .state h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.6rem; margin-bottom: 8px; }
-        .state p { opacity: 0.8; }
-        .spinner {
-            width: 46px; height: 46px; margin: 0 auto 18px;
-            border: 4px solid rgba(255,255,255,0.2); border-top-color: var(--gold);
-            border-radius: 50%; animation: spin 1s linear infinite;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
-
-        /* ---------- Lightbox ---------- */
-        .lightbox {
-            position: fixed; inset: 0; z-index: 50;
-            background: rgba(5,12,22,0.96);
-            display: none; align-items: center; justify-content: center;
-            touch-action: pan-y;
-        }
-        .lightbox.open { display: flex; }
-        .lightbox img { max-width: 100vw; max-height: 86vh; object-fit: contain; }
-        .lb-btn {
-            position: absolute; background: rgba(255,255,255,0.12); color: #fff;
-            border: none; width: 46px; height: 46px; border-radius: 50%;
-            font-size: 1.4rem; cursor: pointer;
-        }
-        .lb-close { top: 16px; right: 16px; }
-        .lb-prev { left: 12px; top: 50%; transform: translateY(-50%); }
-        .lb-next { right: 12px; top: 50%; transform: translateY(-50%); }
-        .lb-count { position: absolute; bottom: 18px; color: #fff; opacity: 0.7; font-size: 0.85rem; }
-
-        @media print {
-            body { background: #fff; }
-            .page { box-shadow: none; }
-            .lightbox { display: none !important; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e0809">
+<title>Tree - KC Jain Tree Plantation</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--night:#0e0809;--wine:#7A1E2C;--gold:#C8A464;--gold2:#e6cf9a;--ivory:#F7F2EA;--ink:#1d1215;--muted:#55474b;--line:#e5dacb;--dline:rgba(200,164,100,.25)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:17.5px/1.8 Manrope,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+.page{max-width:900px;margin:0 auto;background:var(--ivory);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.5)}
+.hero{position:relative;min-height:300px;background:linear-gradient(150deg,#2a0d14,#0e0809);color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.hero.ph{min-height:min(78vh,600px);cursor:zoom-in}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}
+@keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,8,9,.15) 25%,rgba(14,8,9,.92));pointer-events:none}
+.hero .tx{position:relative;z-index:1;padding:30px clamp(20px,5vw,48px) 34px;width:100%;animation:up 1s .2s ease both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.kick{display:inline-flex;gap:10px;align-items:center;color:var(--gold2);font-weight:600;font-size:14px}.kick::before{content:'';width:28px;height:1px;background:currentColor}
+.hero h1{font-size:clamp(46px,9vw,84px);font-weight:500;margin:10px 0 4px;text-transform:capitalize}
+.hero .sci{font:italic 500 24px 'Cormorant Garamond',serif;color:#eadbc6}
+.body{padding:26px clamp(20px,5vw,48px) 50px}
+.actions{display:flex;gap:10px;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid transparent;font:700 15px Manrope,sans-serif;cursor:pointer;background:var(--wine);color:#fff;flex:1 1 0;white-space:nowrap;text-decoration:none;transition:.25s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.btn.line{background:#fff;color:var(--ink);border-color:var(--line)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 30px}
+.fact{background:#fff;padding:14px 16px;font-size:13.5px;color:var(--muted)}.fact b{display:block;font:600 24px 'Cormorant Garamond',serif;color:var(--ink);margin-top:2px;word-break:break-word}
+h2.sec{font-size:36px;color:var(--ink);margin:34px 0 14px;display:flex;align-items:center;gap:16px}h2.sec::after{content:'';flex:1;height:1px;background:var(--line)}
+.story{color:#2b2023}.story p{margin:0 0 18px}
+.story .sh{font-size:26px;color:var(--wine);margin:24px 0 10px}
+.pts{margin:0 0 20px;padding:0;list-style:none}.pts li{position:relative;padding:0 0 0 30px;margin:0 0 10px}
+ul.pts li::before{content:'';position:absolute;left:4px;top:.72em;width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+ol.pts{counter-reset:n}ol.pts li{counter-increment:n}ol.pts li::before{content:counter(n);position:absolute;left:0;top:.15em;width:22px;height:22px;border-radius:50%;background:var(--wine);color:#fff;font:700 12px/22px Manrope;text-align:center}
+figure{margin:28px 0;cursor:zoom-in;overflow:hidden}figure img{width:100%;display:block;transition:transform .8s}figure:hover img{transform:scale(1.04)}
+.ph-w img{max-height:520px;object-fit:cover}
+@media(min-width:680px){.ph-s{width:44%;margin:6px 0 16px}.ph-s.r{float:right;margin-left:28px}.ph-s.l{float:left;margin-right:28px}.ph-s img{aspect-ratio:4/5;object-fit:cover}}
+.clr{clear:both}
+.care{background:#fff;border:1px solid var(--line)}.care div{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;border-bottom:1px solid var(--line)}.care div:last-child{border:0}.care span:first-child{color:var(--muted)}.care span:last-child{font-weight:700;text-align:right}
+.note{background:#fff;border-left:3px solid var(--gold);padding:18px 22px;margin:26px 0;white-space:pre-wrap}.note b{display:block;color:var(--wine);margin-bottom:4px}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;transition:transform .5s}.gal img:hover{transform:scale(1.03)}.gal.g2 img{aspect-ratio:4/5}.gal img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/9}
+video{width:100%;background:#000;display:block}
+.qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--night);color:#efe6da;padding:22px;margin-top:34px}.qr img{width:110px;background:#fff;padding:6px}
+footer{text-align:center;padding:30px 20px 44px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}footer b{color:var(--ink)}
+.state{text-align:center;padding:120px 24px;color:#efe6da}.state h3{font-size:40px;margin-bottom:8px}
+.spin{width:46px;height:46px;margin:0 auto 18px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--night);color:#fff;border:1px solid var(--dline);padding:13px 20px;z-index:300;display:none}.toast.on{display:block}
+.rvjs .rv{opacity:0;transform:scale(.94) translateY(22px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.rvjs .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-    <div class="page" id="page">
-        <div class="state" style="background: var(--navy); min-height: 100vh;">
-            <div class="spinner"></div>
-            Loading tree information...
-        </div>
-    </div>
+<div class="page" id="page"><div class="state"><div class="spin"></div>Loading tree information…</div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+/* ===== Shared by index.html and tree-viewer.html: story layout, zoomable lightbox, tree PDF/print ===== */
+const KJ = (() => {
+  const esc = v => v == null ? '' : String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const plainLen = html => { const d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').trim().length; };
+  const BULLET = /^\s*(?:[-*•●▪◦➤►→✓✔☑]|\(?[a-z]\)|\(?[ivx]+\))\s+/i;
+  const NUMBER = /^\s*\d{1,3}[.)]\s+/;
 
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <button class="lb-btn lb-close" aria-label="Close">&times;</button>
-        <button class="lb-btn lb-prev" aria-label="Previous">&#8249;</button>
-        <img id="lb-img" alt="">
-        <button class="lb-btn lb-next" aria-label="Next">&#8250;</button>
-        <div class="lb-count" id="lb-count"></div>
-    </div>
+  /* Plain text (from the tree form) -> blocks. Lines that start with -, *, •, 1. etc. become one
+     list; a short line ending in ':' becomes a sub-heading; other lines are paragraphs. */
+  function textToBlocks(text) {
+    const lines = String(text || '').replace(/\r/g, '').split('\n');
+    const blocks = []; let list = null, para = [];
+    const flushPara = () => { if (para.length) { blocks.push({ html: `<p>${para.map(esc).join('<br>')}</p>`, kind: 'p' }); para = []; } };
+    const flushList = () => { if (list) { blocks.push({ html: `<${list.tag} class="pts">${list.items.map(i => `<li>${esc(i)}</li>`).join('')}</${list.tag}>`, kind: 'list' }); list = null; } };
+    lines.forEach(raw => {
+      const line = raw.trim();
+      if (!line) { flushPara(); flushList(); return; }
+      const isNum = NUMBER.test(line), isBul = !isNum && BULLET.test(line);
+      if (isNum || isBul) {
+        flushPara();
+        const tag = isNum ? 'ol' : 'ul';
+        if (list && list.tag !== tag) flushList();
+        if (!list) list = { tag, items: [] };
+        list.items.push(line.replace(isNum ? NUMBER : BULLET, ''));
+        return;
+      }
+      flushList();
+      if (line.length <= 70 && /:\s*$/.test(line)) { flushPara(); blocks.push({ html: `<h4 class="sh">${esc(line.replace(/:\s*$/, ''))}</h4>`, kind: 'h' }); return; }
+      // each typed line is its own paragraph, but very short consecutive lines stay together
+      if (para.length && para[para.length - 1].length < 60 && line.length < 60) para.push(line);
+      else { flushPara(); para.push(line); }
+    });
+    flushPara(); flushList();
+    return blocks.map(b => ({ ...b, len: plainLen(b.html) }));
+  }
 
-    <script>
-    (function () {
-        const page = document.getElementById('page');
-        const treeId = new URLSearchParams(window.location.search).get('id');
-        let photos = [];
+  /* Editor HTML (articles) -> blocks */
+  function htmlToBlocks(html) {
+    const d = document.createElement('div'); d.innerHTML = html || '';
+    const out = []; let loose = '';
+    const push = h => { const len = plainLen(h); if (len) out.push({ html: h, len, kind: /^<(ul|ol)/i.test(h) ? 'list' : /^<h/i.test(h) ? 'h' : 'p' }); };
+    [...d.childNodes].forEach(n => {
+      if (n.nodeType === 1 && /^(P|DIV|UL|OL|H1|H2|H3|H4|BLOCKQUOTE)$/.test(n.tagName)) { if (loose.trim()) { push('<p>' + loose + '</p>'); loose = ''; } push(n.outerHTML); }
+      else loose += n.nodeType === 1 ? n.outerHTML : esc(n.textContent);
+    });
+    if (loose.trim()) loose.split(/(?:<br\s*\/?>\s*){2,}/i).forEach(p => p.trim() && push('<p>' + p + '</p>'));
+    return out;
+  }
 
-        // ---------- helpers ----------
-        function esc(text) {
-            if (text === null || text === undefined) return '';
-            const d = document.createElement('div');
-            d.textContent = String(text);
-            return d.innerHTML;
-        }
-        // Normalise stored file URLs (older rows contain Windows backslashes) and only allow
-        // our own /uploads files or http(s) links.
-        function cleanUrl(url) {
-            if (!url || typeof url !== 'string') return '';
-            url = url.replace(/\\/g, '/').trim();
-            if (url.startsWith('/uploads/') || /^https?:\/\//i.test(url)) return url;
-            return '';
-        }
-        function formatDate(value) {
-            if (!value) return '';
-            const d = new Date(value);
-            if (isNaN(d)) return value;
-            return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-        }
-        function withUnit(value, unit) {
-            if (!value) return '';
-            return /[a-z]/i.test(String(value)) ? value : `${value} ${unit}`;
-        }
-        // Break the description into readable paragraphs. Uses the line breaks the admin typed;
-        // a single long block is split every 2-3 sentences so photos can sit between them.
-        function toParagraphs(text) {
-            if (!text) return [];
-            let parts = String(text).split(/\n\s*\n|\n/).map(s => s.trim()).filter(Boolean);
-            if (parts.length === 1 && parts[0].length > 320) {
-                const sentences = parts[0].match(/[^.!?।]+[.!?।]+["')\]]*\s*|[^.!?।]+$/g) || [parts[0]];
-                parts = [];
-                let chunk = '';
-                sentences.forEach(s => {
-                    chunk += s;
-                    if (chunk.length > 260) { parts.push(chunk.trim()); chunk = ''; }
-                });
-                if (chunk.trim()) parts.push(chunk.trim());
-            }
-            return parts;
-        }
+  /* Spread photos evenly through the story. How many go inside depends on how much text there is
+     (about one per 220 characters, at least one when there are 2+ blocks), never right after a
+     heading and never inside a list. Whatever doesn't fit goes to rest(). */
+  function weave(blocks, photos, start) {
+    const avail = photos.length - start;
+    const total = blocks.reduce((a, b) => a + b.len, 0);
+    const breaks = []; let cum = 0;
+    blocks.forEach((b, i) => { cum += b.len; if (i < blocks.length - 1 && b.kind !== 'h') breaks.push({ i, cum }); });
+    const k = Math.min(avail, breaks.length, total < 120 ? 0 : Math.max(1, Math.floor(total / 220)));
+    const chosen = new Set(); let from = 0;
+    for (let j = 1; j <= k; j++) {
+      const target = total * j / (k + 1);
+      let pick = -1;
+      for (let x = from; x < breaks.length; x++) { if (breaks[x].cum >= target) { pick = x; break; } }
+      if (pick < 0) pick = Math.max(from, breaks.length - (k - j) - 1);
+      if (pick >= breaks.length || pick < from) break;
+      chosen.add(breaks[pick].i); from = pick + 1;
+    }
+    let next = start, out = '', side = 'r', count = 0;
+    blocks.forEach((b, i) => {
+      out += b.html;
+      if (chosen.has(i) && next < photos.length) {
+        const wide = count % 2 === 1 || b.kind === 'list' || (blocks[i + 1] && blocks[i + 1].kind === 'list');
+        out += wide ? `<div class="clr"></div><figure class="ph-w rv" data-g="${next}"><img src="${esc(photos[next])}" alt="" loading="lazy"></figure>`
+                    : `<figure class="ph-s ${side} rv" data-g="${next}"><img src="${esc(photos[next])}" alt="" loading="lazy"></figure>`;
+        if (!wide) side = side === 'r' ? 'l' : 'r';
+        next++; count++;
+      }
+    });
+    return { html: out + '<div class="clr"></div>', next };
+  }
 
-        function photoFigure(index, variant) {
-            const p = photos[index];
-            const cls = variant ? `inline-photo side ${variant}` : 'inline-photo';
-            return `<figure class="${cls}" data-photo="${index}">
-                        <img src="${esc(p.url)}" alt="Photo ${index + 1} of the tree" loading="lazy">
-                    </figure>`;
-        }
+  /* Photos left after the story: 1 = full width, 2 = side by side, 3+ = grid */
+  function rest(photos, from, title = 'More photos', titleTag = 'h2', titleClass = 'sec') {
+    const n = photos.length - from; if (n <= 0) return '';
+    const head = title ? `<${titleTag} class="${titleClass}">${esc(title)}</${titleTag}>` : '';
+    if (n === 1) return head + `<figure class="ph-w rv" data-g="${from}"><img src="${esc(photos[from])}" alt="" loading="lazy"></figure>`;
+    return head + `<div class="gal g${Math.min(n, 3)}">${photos.slice(from).map((p, k) => `<img class="rv" src="${esc(p)}" data-g="${from + k}" alt="" loading="lazy">`).join('')}</div>`;
+  }
 
-        function showState(title, message) {
-            page.innerHTML = `<div class="state" style="background: var(--navy); min-height: 100vh;">
-                <h3>${esc(title)}</h3><p>${esc(message)}</p></div>`;
-        }
+  /* ---------- Zoomable lightbox (buttons, wheel, pinch, drag, double-click) ---------- */
+  let box, img, list = [], idx = 0, z = 1, px = 0, py = 0;
+  function build() {
+    if (box) return;
+    const st = document.createElement('style');
+    st.textContent = `.kjlb{position:fixed;inset:0;z-index:200;background:rgba(6,2,3,.96);display:none;touch-action:none;user-select:none}
+.kjlb.on{display:block;animation:kjin .3s ease}.kjlb .stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.kjlb img{max-width:94vw;max-height:84vh;object-fit:contain;transition:transform .18s ease;cursor:zoom-in;will-change:transform}
+.kjlb.zoomed img{cursor:grab;transition:none}.kjlb button{position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,10,12,.7);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.kjlb button:hover{border-color:#C8A464;color:#e6cf9a}.kjlb .x{top:16px;right:16px}.kjlb .p{left:14px;top:50%;transform:translateY(-50%)}.kjlb .n{right:14px;top:50%;transform:translateY(-50%)}
+.kjlb .bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(20,10,12,.75);border:1px solid rgba(200,164,100,.3);padding:6px 10px;border-radius:999px}
+.kjlb .bar button{position:static;width:42px;height:42px;font-size:17px}.kjlb .bar span{color:#e6cf9a;font:600 13px Manrope,sans-serif;min-width:64px;text-align:center}
+@keyframes kjin{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.kjlb,.kjlb img{animation:none;transition:none}}`;
+    document.head.appendChild(st);
+    box = document.createElement('div'); box.className = 'kjlb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Photo viewer');
+    box.innerHTML = `<div class="stage"><img alt=""></div><button class="x" aria-label="Close">&times;</button><button class="p" aria-label="Previous photo">&#8249;</button><button class="n" aria-label="Next photo">&#8250;</button>
+      <div class="bar"><button data-z="-1" aria-label="Zoom out">&minus;</button><span id="kjzl">100%</span><button data-z="1" aria-label="Zoom in">+</button><button data-z="0" aria-label="Reset zoom" style="font-size:13px">1:1</button></div>`;
+    document.body.appendChild(box); img = box.querySelector('img');
+    box.querySelector('.x').onclick = close;
+    box.querySelector('.p').onclick = () => go(-1); box.querySelector('.n').onclick = () => go(1);
+    box.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; d === 0 ? setZ(1) : setZ(z * (d > 0 ? 1.4 : 1 / 1.4)); });
+    box.querySelector('.stage').addEventListener('click', e => { if (e.target === e.currentTarget && z === 1) close(); });
+    img.addEventListener('dblclick', e => { z > 1 ? setZ(1) : setZ(2.5, e); });
+    box.addEventListener('wheel', e => { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e); }, { passive: false });
+    let drag = null, pinch = null, swipeX = null;
+    box.addEventListener('pointerdown', e => { if (e.target === img && z > 1) { drag = { x: e.clientX - px, y: e.clientY - py }; img.setPointerCapture(e.pointerId); } });
+    box.addEventListener('pointermove', e => { if (drag) { px = e.clientX - drag.x; py = e.clientY - drag.y; apply(); } });
+    box.addEventListener('pointerup', () => drag = null);
+    box.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) pinch = { d: dist(e.touches), z };
+      else if (z === 1) swipeX = e.touches[0].clientX;
+    }, { passive: true });
+    box.addEventListener('touchmove', e => { if (pinch && e.touches.length === 2) setZ(pinch.z * dist(e.touches) / pinch.d); }, { passive: true });
+    box.addEventListener('touchend', e => {
+      if (pinch && e.touches.length < 2) pinch = null;
+      if (swipeX != null && z === 1) { const dx = e.changedTouches[0].clientX - swipeX; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); swipeX = null; }
+    });
+    document.addEventListener('keydown', e => {
+      if (!box.classList.contains('on')) return;
+      if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1);
+      if (e.key === '+' || e.key === '=') setZ(z * 1.4); if (e.key === '-') setZ(z / 1.4); if (e.key === '0') setZ(1);
+    });
+  }
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  function apply() { img.style.transform = `translate(${px}px,${py}px) scale(${z})`; box.classList.toggle('zoomed', z > 1); box.querySelector('#kjzl').textContent = Math.round(z * 100) + '%'; }
+  function setZ(nz, e) {
+    nz = Math.max(1, Math.min(5, nz));
+    if (nz === 1) { px = py = 0; } else if (e && e.clientX != null) {
+      const r = img.getBoundingClientRect(), cx = e.clientX - (r.left + r.width / 2), cy = e.clientY - (r.top + r.height / 2);
+      px -= cx * (nz / z - 1); py -= cy * (nz / z - 1);
+    }
+    z = nz; apply();
+  }
+  function show() { img.src = list[idx]; z = 1; px = py = 0; apply(); const many = list.length > 1; box.querySelector('.p').style.display = box.querySelector('.n').style.display = many ? '' : 'none'; }
+  function go(d) { if (list.length < 2) return; idx = (idx + d + list.length) % list.length; show(); }
+  function open(l, i = 0) { build(); list = l; idx = i; show(); box.classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function close() { box.classList.remove('on'); if (!document.querySelector('.ov.on')) document.body.style.overflow = ''; }
 
-        // ---------- render ----------
-        function render(data) {
-            photos = [];
-            try {
-                const list = Array.isArray(data.treeImages) ? data.treeImages
-                    : (data.tree_image_urls ? JSON.parse(data.tree_image_urls) : []);
-                list.forEach(img => {
-                    const url = cleanUrl(typeof img === 'string' ? img : img.url);
-                    if (url) photos.push({ url });
-                });
-            } catch (e) { /* bad JSON: show the page without photos */ }
+  /* ---------- Scroll reveal (zoom + fade). Content is visible without JS. ---------- */
+  let io;
+  function reveal(root = document) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { root.querySelectorAll('.rv').forEach(e => e.classList.add('in')); return; }
+    document.documentElement.classList.add('rvjs');
+    io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .08 });
+    root.querySelectorAll('.rv:not(.in)').forEach(e => io.observe(e));
+  }
 
-            const name = data.tree_name || 'Tree';
-            document.title = `${name} - KC Jain Tree Plantation`;
-            let next = 0;                       // next photo still to place
-            let side = 'right';                 // alternate side for wrapped photos
-            const take = (variant) => next < photos.length ? photoFigure(next++, variant) : '';
+  /* ---------- Tree document for PDF and print (no video) ---------- */
+  const fmt = v => { if (!v) return ''; const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + 'T00:00:00' : v); return isNaN(d) ? String(v) : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  function treeDoc(t, photos, qrUrl, pageUrl) {
+    const facts = [['Tree ID', t.tree_id], ['Scientific name', t.scientific_name], ['Height', t.tree_height ? (/[a-z]/i.test(t.tree_height) ? t.tree_height : t.tree_height + ' ft') : ''], ['Girth', t.girth_size], ['Canopy', t.canopy_size], ['Planted', fmt(t.planted_date)], ['Watering', t.watering_frequency || t.watering_schedule], ['Soil', t.soil_type], ['Last care', fmt(t.last_maintenance)], ['Next care', fmt(t.next_maintenance)], ['Cared for by', t.maintenance_by], ['Location', t.location]].filter(f => f[1]);
+    const story = textToBlocks(t.description).map(b => b.html).join('');
+    return `<div class="kjdoc">
+      <style>.kjdoc{width:760px;padding:40px 46px;background:#fff;color:#1d1215;font:15px/1.65 Manrope,Arial,sans-serif}
+      .kjdoc p,.kjdoc li,.kjdoc tr,.kjdoc h2,.kjdoc .sh,.kjdoc img,.kjdoc .kjnote{page-break-inside:avoid;break-inside:avoid}
+      .kjdoc .pts{list-style:none;padding:0;margin:0 0 12px}.kjdoc .pts li{position:relative;padding-left:24px}.kjdoc ul.pts li::before{content:'';position:absolute;left:4px;top:.65em;width:7px;height:7px;transform:rotate(45deg);background:#C8A464}
+      .kjdoc ol.pts{counter-reset:n}.kjdoc ol.pts li{counter-increment:n}.kjdoc ol.pts li::before{content:counter(n) '.';position:absolute;left:0;top:0;font-weight:700;color:#7A1E2C;background:none;width:auto;height:auto}
+      .kjdoc .kjhd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #7A1E2C;padding-bottom:12px;margin-bottom:22px}
+      .kjdoc .kjhd b{font:600 22px Georgia,serif;color:#7A1E2C}.kjdoc .kjhd span{font-size:12px;color:#6b5c5f}
+      .kjdoc h1{font:600 38px/1.1 Georgia,serif;margin:0 0 4px;text-transform:capitalize}.kjdoc .kjsci{font-style:italic;color:#5a4b4f;margin-bottom:18px}
+      .kjdoc .kjcover{width:100%;max-height:340px;object-fit:cover;display:block;margin-bottom:20px}
+      .kjdoc table{width:100%;border-collapse:collapse;margin-bottom:22px}.kjdoc td{border:1px solid #e3d8ca;padding:8px 12px;vertical-align:top}.kjdoc td:first-child{width:34%;background:#f7f2ea;font-weight:600}
+      .kjdoc h2{font:600 22px Georgia,serif;color:#7A1E2C;margin:22px 0 8px}.kjdoc p{margin:0 0 10px}.kjdoc ul,.kjdoc ol{margin:0 0 12px 20px;padding:0}.kjdoc li{margin:0 0 5px}
+      .kjdoc .sh{font-size:15px;margin:14px 0 6px}.kjdoc .kjnote{background:#f7f2ea;border-left:3px solid #C8A464;padding:10px 14px;white-space:pre-wrap}
+      .kjdoc .kjpics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kjdoc .kjpics img{width:100%;height:230px;object-fit:cover;display:block;page-break-inside:avoid;break-inside:avoid}.kjdoc .kjpics img:last-child:nth-child(odd){grid-column:1/-1;height:330px}
+      .kjdoc .kjqr{display:flex;gap:18px;align-items:center;margin-top:26px;border-top:1px solid #e3d8ca;padding-top:16px;page-break-inside:avoid;break-inside:avoid}.kjdoc .kjqr img{width:110px}
+      .kjdoc .kjft{margin-top:20px;font-size:11px;color:#8a7b7e;text-align:center}</style>
+      <div class="kjhd"><b>KC Jain</b><span>Tree plantation initiative · Advocate, Supreme Court of India</span></div>
+      <h1>${esc((t.tree_name || 'Tree').toLowerCase())}</h1>${t.scientific_name ? `<div class="kjsci">${esc(t.scientific_name)}</div>` : ''}
+      ${photos[0] ? `<img class="kjcover" src="${esc(photos[0])}" alt="">` : ''}
+      ${facts.length ? `<table>${facts.map(f => `<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td></tr>`).join('')}</table>` : ''}
+      ${story ? `<h2>About this tree</h2>${story}` : ''}
+      ${t.special_notes ? `<h2>Special notes</h2><div class="kjnote">${esc(t.special_notes)}</div>` : ''}
+      ${photos.length > 1 ? `<h2>Photos</h2><div class="kjpics">${photos.slice(1).map(p => `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
+      <div class="kjqr">${qrUrl ? `<img src="${esc(qrUrl)}" alt="QR code">` : ''}<div><b>Scan for photos, video and updates</b><br><span style="color:#5a4b4f;word-break:break-all">${esc(pageUrl)}</span></div></div>
+      <div class="kjft">Generated ${esc(fmt(new Date().toISOString()))} · KC Jain Tree plantation initiative</div></div>`;
+  }
+  function loadScript(src) { return new Promise((ok, bad) => { if (window.html2pdf) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+  const waitImgs = el => Promise.all([...el.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  async function treePdf(t, photos, qrUrl, pageUrl, note) {
+    note && note('Preparing PDF…');
+    await loadScript('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js');
+    const holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:0;top:0;z-index:-1;opacity:0;pointer-events:none';
+    holder.innerHTML = treeDoc(t, photos, qrUrl, pageUrl); document.body.appendChild(holder);
+    await waitImgs(holder);
+    const name = `${(t.tree_name || 'tree').replace(/[^a-z0-9]+/gi, '_')}_${(t.tree_id || '').replace(/[^a-z0-9]+/gi, '')}.pdf`.replace(/_\.pdf$/, '.pdf');
+    try {
+      const blob = await window.html2pdf().set({ margin: [8, 0, 8, 0], filename: name, image: { type: 'jpeg', quality: .92 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'mm', format: 'a4' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['p', 'li', 'tr', 'h2', '.sh', 'img', '.kjnote', '.kjqr'] } }).from(holder.firstElementChild).outputPdf('blob');
+      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+      if (dl) { await dl.save({ filename: name, data: blob }); }
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+      note && note('PDF downloaded');
+    } catch (e) { note && note(e && e.code === 'declined' ? 'Download cancelled' : 'Could not create the PDF', true); }
+    finally { holder.remove(); }
+  }
+  async function treePrint(t, photos, qrUrl, pageUrl, note) {
+    let pr = document.getElementById('kjprint');
+    if (!pr) { pr = document.createElement('div'); pr.id = 'kjprint'; document.body.appendChild(pr);
+      const st = document.createElement('style'); st.textContent = '#kjprint{display:none}@media print{@page{size:A4;margin:10mm}body>*{display:none!important}body>#kjprint{display:block!important}#kjprint .kjdoc{width:auto;padding:0}}'; document.head.appendChild(st); }
+    pr.innerHTML = treeDoc(t, photos, qrUrl, pageUrl);
+    await waitImgs(pr);
+    try { window.print(); } catch (e) { note && note('Printing is blocked here — use Download PDF instead', true); }
+  }
+  return { esc, textToBlocks, htmlToBlocks, weave, rest, open, close, reveal, treeDoc, treePdf, treePrint };
+})();
 
-            let html = '';
+</script>
+<script>
+{
+  const page = document.getElementById('page');
+  const q = new URLSearchParams(location.search);
+  const treeId = q.get('id'), preview = q.get('preview') === '1';
+  const esc = KJ.esc;
+  const clean = u => { if (!u || typeof u !== 'string') return ''; u = u.replace(/\\/g, '/').trim(); return (u.startsWith('/uploads/') || /^(https?:|data:image\/|data:video\/)/i.test(u)) ? u : ''; };
+  const fmt = v => { if (!v) return ''; const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + 'T00:00:00' : v); return isNaN(d) ? v : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  let tt; const toast = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3500); };
+  const state = (h, p) => page.innerHTML = `<div class="state"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
 
-            // 1. Hero: first photo behind the title
-            const hero = photos.length ? photos[next++] : null;
-            html += `<header class="hero ${hero ? 'has-photo' : ''}">
-                ${hero ? `<img src="${esc(hero.url)}" alt="${esc(name)}" data-photo="0">` : ''}
-                <div class="hero-text">
-                    <div class="eyebrow">KC Jain &middot; Tree Plantation Initiative</div>
-                    <h1>${esc(name)}</h1>
-                    ${data.scientific_name ? `<div class="sci">${esc(data.scientific_name)}</div>` : ''}
-                </div>
-            </header>`;
+  function render(t) {
+    const photos = (Array.isArray(t.treeImages) ? t.treeImages : (() => { try { return JSON.parse(t.tree_image_urls || '[]'); } catch (e) { return []; } })())
+      .map(i => clean(typeof i === 'string' ? i : i.url)).filter(Boolean);
+    const name = t.tree_name || 'Tree';
+    document.title = `${name} - KC Jain Tree Plantation`;
+    const facts = [['Tree ID', t.tree_id], ['Height', t.tree_height ? (/[a-z]/i.test(t.tree_height) ? t.tree_height : t.tree_height + ' ft') : ''], ['Girth', t.girth_size], ['Canopy', t.canopy_size], ['Age', t.tree_age], ['Planted', fmt(t.planted_date)]].filter(f => f[1]);
+    const care = [['Watering', t.watering_frequency || t.watering_schedule], ['Soil', t.soil_type], ['Last care', fmt(t.last_maintenance)], ['Next care', fmt(t.next_maintenance)], ['Cared for by', t.maintenance_by], ['Location', t.location]].filter(f => f[1]);
+    const w = KJ.weave(KJ.textToBlocks(t.description), photos, photos.length ? 1 : 0);
+    let next = w.next;
+    const pageUrl = location.origin + location.pathname + '?id=' + encodeURIComponent(t.id);
+    let h = `<header class="hero ${photos[0] ? 'ph' : ''}" ${photos[0] ? 'data-g="0"' : ''}>${photos[0] ? `<img src="${esc(photos[0])}" alt="${esc(name)}">` : ''}
+      <div class="tx"><span class="kick">KC Jain · Tree plantation initiative</span><h1>${esc(name.toLowerCase())}</h1>${t.scientific_name ? `<div class="sci">${esc(t.scientific_name)}</div>` : ''}</div></header>
+      <main class="body">
+      <div class="actions"><button class="btn" id="pdfBtn"><i class="fas fa-file-pdf"></i> Download PDF</button><button class="btn line" id="printBtn"><i class="fas fa-print"></i> Print</button></div>
+      ${facts.length ? `<div class="facts rv">${facts.map(f => `<div class="fact">${esc(f[0])}<b>${esc(f[1])}</b></div>`).join('')}</div>` : ''}
+      ${w.html.length > 30 ? `<h2 class="sec">About this tree</h2><div class="story">${w.html}</div>` : ''}`;
+    if (next < photos.length && care.length) h += `<figure class="ph-w rv" data-g="${next}"><img src="${esc(photos[next++])}" alt="" loading="lazy"></figure>`;
+    if (care.length) h += `<h2 class="sec">Care</h2><div class="care rv">${care.map(c => `<div><span>${esc(c[0])}</span><span>${esc(c[1])}</span></div>`).join('')}</div>`;
+    if (t.special_notes) h += `<div class="note rv"><b>Special notes</b>${esc(t.special_notes)}</div>`;
+    h += KJ.rest(photos, next);
+    const video = clean(t.tree_video_url);
+    if (video) h += `<h2 class="sec">Video</h2><video controls playsinline preload="metadata" src="${esc(video)}"></video>`;
+    if (t.qr_code_url) h += `<div class="qr rv"><img src="${esc(clean(t.qr_code_url))}" alt="QR code"><div><b>Share this tree</b><br><span style="color:#d2c4b5">Scan the QR code on the tree tag, or download the PDF above.</span></div></div>`;
+    h += `</main><footer><b>KC Jain</b> · Advocate, Supreme Court of India<br>Planting a greener tomorrow${t.qr_scan_count ? `<br><small>Viewed ${esc(t.qr_scan_count)} times</small>` : ''}</footer>`;
+    page.innerHTML = h;
+    page.querySelectorAll('[data-g]').forEach(el => el.addEventListener('click', () => KJ.open(photos, +el.dataset.g)));
+    const qr = clean(t.qr_code_url);
+    document.getElementById('pdfBtn').onclick = () => KJ.treePdf(t, photos, qr, pageUrl, toast);
+    document.getElementById('printBtn').onclick = () => KJ.treePrint(t, photos, qr, pageUrl, toast);
+    KJ.reveal(page);
+  }
 
-            html += `<main class="body">`;
-
-            // 2. Quick facts
-            const facts = [
-                ['Tree ID', data.tree_id],
-                ['Height', withUnit(data.tree_height, 'ft')],
-                ['Girth', data.girth_size],
-                ['Canopy', data.canopy_size],
-                ['Age', data.tree_age],
-                ['Planted', formatDate(data.planted_date)],
-            ].filter(([, v]) => v);
-            if (facts.length) {
-                html += `<div class="facts">${facts.map(([k, v]) =>
-                    `<div class="fact"><span class="k">${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}</div>`;
-            }
-
-            // 3. Description with photos woven between paragraphs
-            const paras = toParagraphs(data.description);
-            if (paras.length) {
-                html += `<h2 class="section">About this tree</h2><div class="story">`;
-                paras.forEach((p, i) => {
-                    // A wrapped (side) photo goes just before a paragraph so the text flows around it
-                    if (i > 0 && i % 2 === 1 && next < photos.length) {
-                        html += take(side);
-                        side = side === 'right' ? 'left' : 'right';
-                    }
-                    html += `<p>${esc(p)}</p>`;
-                    // After every second paragraph, a full-width photo as a break
-                    if (i % 2 === 1 && i < paras.length - 1 && next < photos.length) {
-                        html += `<div class="clear"></div>${take('')}`;
-                    }
-                });
-                html += `<div class="clear"></div></div>`;
-            }
-
-            // A photo between the story and the care section
-            if (next < photos.length) html += take('');
-
-            // 4. Care / maintenance
-            const care = [
-                ['Watering', data.watering_frequency || data.watering_schedule],
-                ['Soil', data.soil_type],
-                ['Last maintenance', formatDate(data.last_maintenance)],
-                ['Next maintenance', formatDate(data.next_maintenance)],
-                ['Looked after by', data.maintenance_by],
-                ['Location', data.location],
-            ].filter(([, v]) => v);
-            if (care.length) {
-                html += `<h2 class="section">Care</h2><div class="care">${care.map(([k, v]) =>
-                    `<div class="care-row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}</div>`;
-            }
-
-            // 5. Special notes, with a photo after them
-            if (data.special_notes) {
-                html += `<div class="note"><strong>Special notes</strong>${esc(data.special_notes)}</div>`;
-                if (next < photos.length) html += take('');
-            }
-
-            // 6. Any photos left over
-            if (next < photos.length) {
-                html += `<h2 class="section">More photos</h2><div class="gallery">`;
-                for (; next < photos.length; next++) {
-                    html += `<img src="${esc(photos[next].url)}" alt="Photo ${next + 1}" loading="lazy" data-photo="${next}">`;
-                }
-                html += `</div>`;
-            }
-
-            // 7. Video
-            const video = cleanUrl(data.tree_video_url);
-            if (video) {
-                html += `<h2 class="section">Video</h2>
-                         <video controls playsinline preload="metadata" src="${esc(video)}"></video>`;
-            }
-
-            html += `</main>
-                <footer>
-                    <b>KC Jain</b> &middot; Supreme Court Advocate<br>
-                    Planting a greener tomorrow
-                    ${data.qr_scan_count ? `<div class="scans">Viewed ${esc(data.qr_scan_count)} time${data.qr_scan_count == 1 ? '' : 's'}</div>` : ''}
-                </footer>`;
-
-            page.innerHTML = html;
-
-            page.querySelectorAll('[data-photo]').forEach(el => {
-                el.addEventListener('click', () => openLightbox(parseInt(el.getAttribute('data-photo'), 10)));
-            });
-        }
-
-        // ---------- lightbox ----------
-        const lb = document.getElementById('lightbox');
-        const lbImg = document.getElementById('lb-img');
-        const lbCount = document.getElementById('lb-count');
-        let current = 0;
-        function openLightbox(i) {
-            if (!photos.length) return;
-            current = (i + photos.length) % photos.length;
-            lbImg.src = photos[current].url;
-            lbCount.textContent = photos.length > 1 ? `${current + 1} / ${photos.length}` : '';
-            lb.classList.add('open');
-            lb.setAttribute('aria-hidden', 'false');
-            document.body.style.overflow = 'hidden';
-        }
-        function closeLightbox() {
-            lb.classList.remove('open');
-            lb.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
-        }
-        lb.querySelector('.lb-close').onclick = closeLightbox;
-        lb.querySelector('.lb-prev').onclick = (e) => { e.stopPropagation(); openLightbox(current - 1); };
-        lb.querySelector('.lb-next').onclick = (e) => { e.stopPropagation(); openLightbox(current + 1); };
-        lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
-        document.addEventListener('keydown', (e) => {
-            if (!lb.classList.contains('open')) return;
-            if (e.key === 'Escape') closeLightbox();
-            if (e.key === 'ArrowLeft') openLightbox(current - 1);
-            if (e.key === 'ArrowRight') openLightbox(current + 1);
-        });
-        let touchX = null;
-        lb.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-        lb.addEventListener('touchend', (e) => {
-            if (touchX === null) return;
-            const dx = e.changedTouches[0].clientX - touchX;
-            if (Math.abs(dx) > 50) openLightbox(current + (dx < 0 ? 1 : -1));
-            touchX = null;
-        });
-        if (photos.length < 2) { /* arrows hidden below once data loads */ }
-
-        // ---------- load ----------
-        async function load() {
-            if (!treeId) {
-                showState('No tree ID found', 'This QR code appears to be invalid.');
-                return;
-            }
-            try {
-                // Admin previews (?preview=1) don't add to the scan counter
-                const preview = new URLSearchParams(window.location.search).get('preview') === '1';
-                const res = await fetch(`/api/qr/${encodeURIComponent(treeId)}${preview ? '?count=0' : ''}`);
-                const data = await res.json();
-                if (!res.ok || data.error) {
-                    showState('Tree not found', 'This tree information could not be found. It may have been removed.');
-                    return;
-                }
-                render(data);
-                const many = photos.length > 1;
-                lb.querySelector('.lb-prev').style.display = many ? '' : 'none';
-                lb.querySelector('.lb-next').style.display = many ? '' : 'none';
-            } catch (err) {
-                console.error('Error loading tree data:', err);
-                showState('Could not load', 'Please check your internet connection and try again.');
-            }
-        }
-        load();
-    })();
-    </script>
+  (async () => {
+    if (!treeId) return state('No tree ID found', 'This QR code appears to be invalid.');
+    try {
+      const r = await fetch(`/api/qr/${encodeURIComponent(treeId)}${preview ? '?count=0' : ''}`);
+      const d = await r.json();
+      if (!r.ok || d.error) return state('Tree not found', 'This tree could not be found. It may have been removed.');
+      render(d);
+    } catch (e) { state('Could not load', 'Please check your internet connection and try again.'); }
+  })();
+}
+</script>
 </body>
 </html>

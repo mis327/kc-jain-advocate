@@ -12,16 +12,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{color-scheme:light;--night:#0e0809;--night2:#170d10;--wine:#7A1E2C;--wine2:#a3283b;--gold:#C8A464;--gold2:#e6cf9a;--ivory:#F7F2EA;--paper:#fff;--ink:#1d1215;--muted:#6f6064;--line:#e7ddd0;--dline:rgba(200,164,100,.22);--hero-img:none}
+:root{color-scheme:light;--night:#0e0809;--night2:#170d10;--wine:#7A1E2C;--wine2:#a3283b;--gold:#C8A464;--gold2:#e6cf9a;--ivory:#F7F2EA;--paper:#fff;--ink:#1d1215;--muted:#55474b;--line:#e7ddd0;--dline:rgba(200,164,100,.22);--hero-img:none}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px;scroll-behavior:smooth}
-body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+body{margin:0;background:var(--ivory);color:var(--ink);font:17px/1.75 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.05;margin:0}
 a{color:var(--wine)}img{max-width:100%}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:max(4vw,18px)}
 .band{padding-block:clamp(56px,8vw,120px)}
 .dark{background:var(--night);color:#efe6da}.dark a{color:var(--gold2)}
-.kick{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:600;font-size:14px;letter-spacing:.04em}
+.kick{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:700;font-size:15px;letter-spacing:.04em}
 .kick::before{content:'';width:34px;height:1px;background:currentColor}
 .h2{font-size:clamp(40px,5vw,68px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 26px;border-radius:2px;border:1px solid transparent;font:600 15px Manrope,sans-serif;letter-spacing:.02em;cursor:pointer;text-decoration:none;background:var(--gold);color:#1d1215;transition:.25s}
@@ -35,7 +35,21 @@ textarea{resize:vertical;min-height:120px}label{display:block;font-weight:600;fo
 .view{display:none}.view.on{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .muted{color:var(--muted)}.empty{padding:56px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);grid-column:1/-1}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.rvjs .rv{opacity:0;transform:scale(.93) translateY(28px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rvjs .rv.in{opacity:1;transform:none}
+.rvjs .card.rv .ph img,.rvjs .feat.rv .im img{transform:scale(1.22);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.rvjs .card.rv.in .ph img,.rvjs .feat.rv.in .im img{transform:scale(1)}
+.rvjs .card.rv.in:hover .ph img,.rvjs .feat.rv.in:hover .im img{transform:scale(1.08)}
+.zin{animation:zin 1.4s cubic-bezier(.2,.7,.2,1) both}@keyframes zin{from{opacity:0;transform:scale(1.14);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.pts{margin:0 0 20px;padding:0;list-style:none}.pts li{position:relative;padding:0 0 0 30px;margin:0 0 10px}
+ul.pts li::before{content:'';position:absolute;left:4px;top:.75em;width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
+ol.pts{counter-reset:n}ol.pts li{counter-increment:n}ol.pts li::before{content:counter(n);position:absolute;left:0;top:.2em;width:22px;height:22px;border-radius:50%;background:var(--wine);color:#fff;font:700 12px/22px Manrope;text-align:center}
+.rd-body .sh{font-size:28px;color:var(--wine);margin:26px 0 10px}
+.rd-body ul:not(.pts),.rd-body ol:not(.pts){padding-left:22px;margin:0 0 18px}.rd-body li{margin-bottom:6px}
+.rd-body .ph-w img{max-height:520px;object-fit:cover}
+@media(min-width:720px){.rd-body .ph-s{width:44%;margin:6px 0 16px}.rd-body .ph-s.r{float:right;margin-left:28px}.rd-body .ph-s.l{float:left;margin-right:28px}.rd-body .ph-s img{aspect-ratio:4/5;object-fit:cover}}
+.tacts{display:flex;gap:10px;margin:0 0 26px}.tacts .btn{flex:1 1 0;padding:0 12px;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rvjs .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -47,7 +61,7 @@ header.top.solid{background:rgba(14,8,9,.92);backdrop-filter:blur(14px);border-c
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:84px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;flex:none}
 .brand .mk{width:46px;height:46px;border:1px solid var(--gold);display:grid;place-items:center;font:600 20px 'Cormorant Garamond',serif;color:var(--gold)}
-.brand b{font:600 26px/1 'Cormorant Garamond',serif;display:block;letter-spacing:.02em}.brand small{font-size:12px;color:#bfae9b;letter-spacing:.06em}
+.brand b{font:600 26px/1 'Cormorant Garamond',serif;display:block;letter-spacing:.02em}.brand small{font-size:12px;color:#d6c9bb;letter-spacing:.06em}
 nav.menu{display:flex;gap:2px;margin-left:auto}
 nav.menu a{position:relative;padding:10px 13px;text-decoration:none;color:#e9ddcf;font-weight:500;font-size:14.5px}
 nav.menu a::after{content:'';position:absolute;left:13px;right:13px;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s;transform-origin:left}
@@ -84,19 +98,19 @@ body.has-wall .hero-bg svg.court{display:none}
 .hero .wrap{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,80px);align-items:center;padding-top:120px;padding-bottom:40px}
 .hero h1{font-size:clamp(64px,9vw,132px);font-weight:500;letter-spacing:-.01em;color:#fff;margin:22px 0 8px;line-height:.92}
 .hero .sub{font:italic 500 clamp(24px,2.6vw,34px)/1.25 'Cormorant Garamond',serif;color:var(--gold2);margin:0 0 22px;max-width:24ch}
-.hero .lead{font-size:17.5px;color:#cdbfb1;max-width:56ch;margin:0 0 34px}
+.hero .lead{font-size:17.5px;color:#e3d8cb;max-width:56ch;margin:0 0 34px}
 .hero .ctas{display:flex;gap:14px;flex-wrap:wrap}
 .glass{background:rgba(255,255,255,.05);border:1px solid var(--dline);backdrop-filter:blur(12px)}
 .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:44px;max-width:560px}
-.chips div{padding:16px 18px}.chips b{display:block;font:600 40px/1 'Cormorant Garamond',serif;color:var(--gold2)}.chips span{font-size:13px;color:#bfae9b}
-.arch{position:relative;justify-self:center;width:min(420px,100%);aspect-ratio:4/5.4}
+.chips div{padding:16px 18px}.chips b{display:block;font:600 40px/1 'Cormorant Garamond',serif;color:var(--gold2)}.chips span{font-size:13px;color:#d6c9bb}
+.arch{position:relative;justify-self:center;width:min(420px,100%);aspect-ratio:4/5.4;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .arch .ring{position:absolute;inset:-18px;border:1px solid var(--dline);border-radius:999px 999px 6px 6px}
 .arch .ring2{position:absolute;inset:-36px;border:1px solid rgba(200,164,100,.1);border-radius:999px 999px 6px 6px}
 .arch .frame{position:absolute;inset:0;border-radius:999px 999px 4px 4px;overflow:hidden;border:2px solid var(--gold);box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 120px rgba(163,40,59,.35);background:linear-gradient(160deg,#3a1018,#160a0d)}
 .arch .frame img{width:100%;height:100%;object-fit:cover;display:block}
 .arch .frame::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(14,8,9,.55))}
 .arch .badge{position:absolute;left:-14%;bottom:12%;padding:16px 20px;max-width:230px}
-.arch .badge b{font:600 22px 'Cormorant Garamond',serif;color:#fff;display:block}.arch .badge span{font-size:13px;color:#cdbfb1}
+.arch .badge b{font:600 22px 'Cormorant Garamond',serif;color:#fff;display:block}.arch .badge span{font-size:13px;color:#e3d8cb}
 .arch .seal{position:absolute;right:-8%;top:8%;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;font:600 13px/1.2 Manrope;color:var(--gold2);animation:spin 40s linear infinite}
 .arch .seal svg{position:absolute;inset:0}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -104,12 +118,12 @@ body.has-wall .hero-bg svg.court{display:none}
 body.admin #photoBtn{display:inline-flex}
 .marq{position:relative;border-top:1px solid var(--dline);overflow:hidden;white-space:nowrap;padding:20px 0}
 .marq div{display:inline-flex;gap:56px;animation:marq 38s linear infinite;padding-left:56px}
-.marq span{font:500 22px 'Cormorant Garamond',serif;color:#cdbfb1}.marq i{color:var(--gold);font-size:10px;margin-right:56px;vertical-align:middle}
+.marq span{font:500 22px 'Cormorant Garamond',serif;color:#e3d8cb}.marq i{color:var(--gold);font-size:10px;margin-right:56px;vertical-align:middle}
 @keyframes marq{to{transform:translateX(-50%)}}
 @media(max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:110px}.arch{max-width:330px;margin:30px auto 10px}.arch .badge{left:-6%}.arch .seal{right:-4%}.chips b{font-size:32px}}
 /* intro */
 .intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,100px);align-items:start}
-.intro p{font-size:19px;color:#4b3c40;margin:0 0 18px}
+.intro p{font-size:20px;color:#3a2d31;margin:0 0 18px}
 .intro .quote{font:italic 500 clamp(28px,3vw,40px)/1.2 'Cormorant Garamond',serif;color:var(--wine);border-left:2px solid var(--gold);padding-left:24px;margin-top:30px}
 @media(max-width:900px){.intro{grid-template-columns:1fr}}
 /* practice */
@@ -117,7 +131,7 @@ body.admin #photoBtn{display:inline-flex}
 .area{position:relative;padding:38px 30px 34px;border-right:1px solid var(--dline);border-bottom:1px solid var(--dline);overflow:hidden;transition:background .35s}
 .area::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(122,30,44,.55),transparent 70%);opacity:0;transition:opacity .35s}
 .area:hover::before{opacity:1}.area>*{position:relative}
-.area i{font-size:26px;color:var(--gold)}.area h3{font-size:30px;color:#fff;margin:26px 0 10px}.area p{margin:0;color:#bcae9f;font-size:15px}
+.area i{font-size:28px;color:var(--gold)}.area h3{font-size:31px;color:#fff;margin:26px 0 10px}.area p{margin:0;color:#ddd1c3;font-size:16.5px}
 .hd{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
 .hd .more{font-weight:600;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
 /* featured */
@@ -145,13 +159,13 @@ body.admin #photoBtn{display:inline-flex}
     <div class="wrap">
       <div>
         <span class="kick">Advocate · Supreme Court of India · Since 1990</span>
-        <h1>KC Jain</h1>
+        <h1 class="zin">KC Jain</h1>
         <p class="sub">Three decades before the highest court in the land.</p>
         <p class="lead">Constitutional law, public interest litigation and environmental jurisprudence, argued with conviction from chambers in New Delhi and Agra.</p>
         <div class="ctas"><a class="btn" href="#contact"><i class="fas fa-calendar-check"></i> Schedule a consultation</a><a class="btn line" href="#cases">Explore cases</a></div>
         <div class="chips" id="statsRow"></div>
       </div>
-      <div class="arch">
+      <div class="arch zin" id="arch" style="animation-delay:.25s">
         <div class="ring2"></div><div class="ring"></div>
         <div class="frame"><img id="profileImg" alt="KC Jain" src="/uploads/profile/default-profile.jpg" onerror="this.onerror=null;this.style.visibility='hidden'"></div>
         <div class="seal glass"><svg viewBox="0 0 112 112"><defs><path id="cp" d="M56 56m-42 0a42 42 0 1 1 84 0a42 42 0 1 1-84 0"/></defs><text font-size="10.5" fill="#e6cf9a" letter-spacing="2.6"><textPath href="#cp">JUSTICE · INTEGRITY · EXCELLENCE ·</textPath></text></svg><i class="fas fa-scale-balanced" style="font-size:24px"></i></div>
@@ -163,7 +177,7 @@ body.admin #photoBtn{display:inline-flex}
     <div class="marq" aria-hidden="true"><div id="marq"></div></div>
   </div>
 
-  <div class="band"><div class="wrap intro">
+  <div class="band"><div class="wrap intro rv">
     <div><span class="kick" style="color:var(--wine)">The practice</span><h2 class="h2" style="margin-top:18px">Advocacy shaped by public purpose.</h2></div>
     <div>
       <p>With over three decades of practice in the Supreme Court of India, KC Jain is known for constitutional law, public interest litigation and environmental jurisprudence.</p>
@@ -173,36 +187,36 @@ body.admin #photoBtn{display:inline-flex}
   </div></div>
 
   <div class="band dark"><div class="wrap">
-    <div class="hd"><div><span class="kick">Areas of practice</span><h2 class="h2" style="color:#fff;margin-top:16px">Where we appear</h2></div></div>
+    <div class="hd rv"><div><span class="kick">Areas of practice</span><h2 class="h2" style="color:#fff;margin-top:16px">Where we appear</h2></div></div>
     <div class="areas">
-      <div class="area"><i class="fas fa-landmark"></i><h3>Constitutional law</h3><p>Writ petitions and fundamental-rights matters before the Supreme Court.</p></div>
-      <div class="area"><i class="fas fa-leaf"></i><h3>Environmental law</h3><p>Pollution, forest, water and heritage protection matters.</p></div>
-      <div class="area"><i class="fas fa-people-group"></i><h3>Public interest litigation</h3><p>Petitions raising questions that affect communities and the public.</p></div>
-      <div class="area"><i class="fas fa-scale-balanced"></i><h3>Civil litigation</h3><p>Appeals, property and contractual disputes at every stage.</p></div>
-      <div class="area"><i class="fas fa-file-shield"></i><h3>RTI matters</h3><p>Right to Information applications, appeals and enforcement.</p></div>
+      <div class="area rv"><i class="fas fa-landmark"></i><h3>Constitutional law</h3><p>Writ petitions and fundamental-rights matters before the Supreme Court.</p></div>
+      <div class="area rv"><i class="fas fa-leaf"></i><h3>Environmental law</h3><p>Pollution, forest, water and heritage protection matters.</p></div>
+      <div class="area rv"><i class="fas fa-people-group"></i><h3>Public interest litigation</h3><p>Petitions raising questions that affect communities and the public.</p></div>
+      <div class="area rv"><i class="fas fa-scale-balanced"></i><h3>Civil litigation</h3><p>Appeals, property and contractual disputes at every stage.</p></div>
+      <div class="area rv"><i class="fas fa-file-shield"></i><h3>RTI matters</h3><p>Right to Information applications, appeals and enforcement.</p></div>
     </div>
   </div></div>
 
   <div class="band"><div class="wrap">
-    <div class="hd"><div><span class="kick" style="color:var(--wine)">Selected work</span><h2 class="h2" style="margin-top:16px">Recent cases</h2></div><a class="more" href="#cases">All cases <i class="fas fa-arrow-right"></i></a></div>
+    <div class="hd rv"><div><span class="kick" style="color:var(--wine)">Selected work</span><h2 class="h2" style="margin-top:16px">Recent cases</h2></div><a class="more" href="#cases">All cases <i class="fas fa-arrow-right"></i></a></div>
     <div id="homeFeat"></div>
     <div class="grid" id="homeCases"></div>
   </div></div>
 
   <div class="band dark" style="background:#120a0c"><div class="wrap">
-    <div class="hd"><div><span class="kick">Tree plantation initiative</span><h2 class="h2" style="color:#fff;margin-top:16px">A living legacy</h2><p style="color:#bcae9f;max-width:58ch;margin:14px 0 0">Every tree planted carries a QR code. Scan it, or open it here, to see its photos, story and care record.</p></div><a class="more" href="#trees">All trees <i class="fas fa-arrow-right"></i></a></div>
+    <div class="hd rv"><div><span class="kick">Tree plantation initiative</span><h2 class="h2" style="color:#fff;margin-top:16px">A living legacy</h2><p style="color:#d6c9bb;max-width:58ch;margin:14px 0 0">Every tree planted carries a QR code. Scan it, or open it here, to see its photos, story and care record.</p></div><a class="more" href="#trees">All trees <i class="fas fa-arrow-right"></i></a></div>
     <div class="rail" id="homeTrees"></div>
   </div></div>
 
   <div class="band"><div class="wrap">
-    <div class="hd"><div><span class="kick" style="color:var(--wine)">Insights</span><h2 class="h2" style="margin-top:16px">Latest writing</h2></div><a class="more" href="#articles">All articles <i class="fas fa-arrow-right"></i></a></div>
+    <div class="hd rv"><div><span class="kick" style="color:var(--wine)">Insights</span><h2 class="h2" style="margin-top:16px">Latest writing</h2></div><a class="more" href="#articles">All articles <i class="fas fa-arrow-right"></i></a></div>
     <div class="grid" id="homeArticles"></div>
   </div></div>
 
   <div class="band dark ctaband"><div class="wrap">
     <span class="kick">Consultation</span>
     <h2 class="h2">Discuss your matter</h2>
-    <p style="max-width:56ch;margin:0 auto 30px;color:#cdbfb1">In person at the Agra office or Supreme Court chambers, by video call, or by phone.</p>
+    <p style="max-width:56ch;margin:0 auto 30px;color:#e3d8cb">In person at the Agra office or Supreme Court chambers, by video call, or by phone.</p>
     <a class="btn" href="#contact">Book a consultation</a>
   </div></div>
 </section>
@@ -215,22 +229,22 @@ body.admin #photoBtn{display:inline-flex}
 .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .card:hover .ph img{transform:scale(1.06)}
 .card .bd{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
-.card h3{font-size:29px}.card p{margin:0;color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card h3{font-size:30px}.card p{margin:0;color:var(--muted);font-size:16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .card .go{margin-top:auto;padding-top:8px;font-weight:600;font-size:14px;color:var(--wine);display:flex;gap:8px;align-items:center}
-.meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--muted)}
+.meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14.5px;color:var(--muted)}
 .tag{color:var(--wine);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
 .adm{position:absolute;top:12px;right:12px;z-index:2;display:none}
 body.admin .adm{display:inline-flex}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,30%);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:var(--gold) transparent}
 .rail>*{scroll-snap-align:start}
 @media(max-width:700px){.rail{grid-auto-columns:82%}}
-.rail .card{background:#1b1013;border-color:var(--dline);color:#efe6da}.rail .card p,.rail .card .meta{color:#bcae9f}.rail .card .tag,.rail .card .go{color:var(--gold2)}
+.rail .card{background:#1b1013;border-color:var(--dline);color:#efe6da}.rail .card p,.rail .card .meta{color:#d6c9bb}.rail .card .tag,.rail .card .go{color:var(--gold2)}
 .rail .card .ph{aspect-ratio:4/5}
 .pagehead{position:relative;background:var(--night);color:#efe6da;overflow:hidden}
 .pagehead::before{content:'';position:absolute;inset:0;background-image:var(--hero-img);background-size:cover;background-position:center;filter:brightness(.3);opacity:.9}
 .pagehead::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 90% at 80% 20%,rgba(122,30,44,.6),transparent 70%),linear-gradient(90deg,rgba(14,8,9,.92),rgba(14,8,9,.5))}
 .pagehead .wrap{position:relative;z-index:1;padding-top:170px;padding-bottom:clamp(56px,7vw,96px)}
-.pagehead h1{font-size:clamp(56px,7vw,104px);color:#fff;font-weight:500;margin-top:18px}.pagehead p{max-width:60ch;color:#cdbfb1;margin:16px 0 0;font-size:18px}
+.pagehead h1{font-size:clamp(56px,7vw,104px);color:#fff;font-weight:500;margin-top:18px}.pagehead p{max-width:60ch;color:#e3d8cb;margin:16px 0 0;font-size:18px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:34px}
 .chip{min-height:42px;padding:0 18px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px Manrope,sans-serif;cursor:pointer;border-radius:2px}
 .chip.on{background:var(--night);border-color:var(--night);color:var(--gold2)}
@@ -239,20 +253,20 @@ body.admin .adm{display:inline-flex}
 
 <!-- ============ CASES ============ -->
 <section class="view" id="v-cases">
-  <div class="pagehead"><div class="wrap"><span class="kick">Selected work</span><h1>Cases</h1><p>Matters argued and case studies — the questions raised and how the court answered them.</p></div></div>
+  <div class="pagehead"><div class="wrap zin"><span class="kick">Selected work</span><h1>Cases</h1><p>Matters argued and case studies — the questions raised and how the court answered them.</p></div></div>
   <div class="band"><div class="wrap"><div class="tools" id="caseTools"></div><div class="grid" id="caseGrid"></div></div></div>
 </section>
 
 <!-- ============ ARTICLES ============ -->
 <section class="view" id="v-articles">
-  <div class="pagehead"><div class="wrap"><span class="kick">Insights</span><h1>Articles</h1><p>Legal posts, essays and announcements from the chambers.</p></div></div>
+  <div class="pagehead"><div class="wrap zin"><span class="kick">Insights</span><h1>Articles</h1><p>Legal posts, essays and announcements from the chambers.</p></div></div>
   <div class="band"><div class="wrap"><div class="tools" id="artTools"></div><div class="grid" id="artGrid"></div></div></div>
 </section>
 
 <!-- ============ PRESS ============ -->
 <section class="view" id="v-press">
 <style>#pressGrid{columns:3 300px;column-gap:28px;display:block}#pressGrid .card{break-inside:avoid;margin-bottom:28px;width:100%}#pressGrid .card .ph{aspect-ratio:auto;min-height:200px}#pressGrid .card .ph img{position:static;height:auto}</style>
-  <div class="pagehead"><div class="wrap"><span class="kick">In the news</span><h1>Press</h1><p>Newspaper coverage of matters and public work.</p></div></div>
+  <div class="pagehead"><div class="wrap zin"><span class="kick">In the news</span><h1>Press</h1><p>Newspaper coverage of matters and public work.</p></div></div>
   <div class="band"><div class="wrap"><div id="pressGrid"></div></div></div>
 </section>
 
@@ -264,13 +278,13 @@ body.admin .adm{display:inline-flex}
 .book .sp{width:88px;height:120px;background:linear-gradient(90deg,#3a0f17 0 9%,#7A1E2C 9% 12%,#5b1520 12%);display:grid;place-items:center;color:var(--gold);font-size:26px;box-shadow:8px 10px 20px -8px rgba(0,0,0,.4)}
 .book h3{font-size:26px}.book p{margin:6px 0 0;color:var(--muted);font-size:15px}.book .btn{margin-top:14px}
 </style>
-  <div class="pagehead"><div class="wrap"><span class="kick">Resources</span><h1>Library</h1><p>Books, judgments and reading recommended by the chambers.</p></div></div>
+  <div class="pagehead"><div class="wrap zin"><span class="kick">Resources</span><h1>Library</h1><p>Books, judgments and reading recommended by the chambers.</p></div></div>
   <div class="band"><div class="wrap"><div class="tools" id="bookTools"></div><div class="books" id="bookList"></div></div></div>
 </section>
 
 <!-- ============ TREES ============ -->
 <section class="view" id="v-trees">
-  <div class="pagehead"><div class="wrap"><span class="kick">A living legacy</span><h1>Tree plantation initiative</h1><p>Each tree carries a QR code linking to its own page. Open any tree to see its photos, video and story — no login needed.</p></div></div>
+  <div class="pagehead"><div class="wrap zin"><span class="kick">A living legacy</span><h1>Tree plantation initiative</h1><p>Each tree carries a QR code linking to its own page. Open any tree to see its photos, video and story — no login needed.</p></div></div>
   <div class="band"><div class="wrap">
     <div class="tools"><input id="treeSearch" type="search" placeholder="Search trees" aria-label="Search trees" style="margin-left:0"><button class="btn wine sm adm" data-new="tree" style="position:static"><i class="fas fa-plus"></i> Add tree</button></div>
     <div class="grid" id="treeGrid"></div>
@@ -288,11 +302,11 @@ body.admin .adm{display:inline-flex}
 .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.fields .full{grid-column:1/-1}
 @media(max-width:600px){.fields{grid-template-columns:1fr}}
 .chambers{background:var(--night);color:#efe6da;border-color:var(--night)}.chambers h3{font-size:32px;color:#fff;margin-bottom:6px}
-.chambers .item{padding:20px 0;border-bottom:1px solid var(--dline);display:flex;gap:16px}.chambers .item:last-child{border:0}.chambers i{color:var(--gold);margin-top:5px;width:18px}.chambers .muted{color:#bcae9f}
+.chambers .item{padding:20px 0;border-bottom:1px solid var(--dline);display:flex;gap:16px}.chambers .item:last-child{border:0}.chambers i{color:var(--gold);margin-top:5px;width:18px}.chambers .muted{color:#d6c9bb}
 @media(max-width:900px){.contact{grid-template-columns:1fr}}
 .done{text-align:center;padding:34px 10px}.done i{font-size:44px;color:var(--gold)}
 </style>
-  <div class="pagehead"><div class="wrap"><span class="kick">Consultation</span><h1>Contact</h1><p>Request a consultation or send a question. The chambers usually reply within two working days.</p></div></div>
+  <div class="pagehead"><div class="wrap zin"><span class="kick">Consultation</span><h1>Contact</h1><p>Request a consultation or send a question. The chambers usually reply within two working days.</p></div></div>
   <div class="band"><div class="wrap contact">
     <div class="panel">
       <div class="tabs" role="tablist"><button class="on" data-f="appt">Book a consultation</button><button data-f="msg">Send a message</button></div>
@@ -385,7 +399,7 @@ body.admin .adm{display:inline-flex}
 
 <!-- ============ FOOTER ============ -->
 <style>
-footer.foot{background:var(--night);color:#cdbfb1;padding-top:80px;border-top:1px solid var(--dline)}
+footer.foot{background:var(--night);color:#e3d8cb;padding-top:80px;border-top:1px solid var(--dline)}
 .foot .big{font:500 clamp(48px,7vw,96px)/1 'Cormorant Garamond',serif;color:#fff;margin-bottom:50px}
 .foot .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:30px}
 .foot h4{font:600 13px Manrope;letter-spacing:.12em;color:var(--gold);margin:0 0 16px;text-transform:uppercase}
@@ -417,7 +431,7 @@ footer.foot{background:var(--night);color:#cdbfb1;padding-top:80px;border-top:1p
 .rd-hero.ph{min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover;background-position:center;cursor:zoom-in}
 .rd-hero.ph::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,8,9,.1) 30%,rgba(14,8,9,.92))}
 .rd-hero>*{position:relative}.rd-hero h2{font-size:clamp(38px,5vw,60px);color:#fff;font-weight:500}.rd-hero .meta{color:#d9c9b8;margin-top:12px}.rd-hero .tag{color:var(--gold2)}
-.rd-body{padding:30px clamp(22px,5vw,56px) 48px;font-size:17.5px;line-height:1.8}
+.rd-body{padding:30px clamp(22px,5vw,56px) 48px;font-size:18px;line-height:1.85;color:#2b2023}
 .rd-body p{margin:0 0 18px}.rd-body h1,.rd-body h2,.rd-body h3{margin:28px 0 12px;font-size:32px}
 .rd-body blockquote{font:italic 500 26px/1.3 'Cormorant Garamond',serif;color:var(--wine);border-left:2px solid var(--gold);margin:24px 0;padding-left:22px}
 .rd-body figure{margin:26px 0;cursor:zoom-in;overflow:hidden}.rd-body figure img{width:100%;display:block;max-height:520px;object-fit:cover;transition:transform .6s}.rd-body figure:hover img{transform:scale(1.03)}
@@ -426,7 +440,7 @@ footer.foot{background:var(--night);color:#cdbfb1;padding-top:80px;border-top:1p
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 28px}
 .fact{background:#fff;padding:14px 16px;font-size:13px;color:var(--muted)}.fact b{display:block;font:600 22px 'Cormorant Garamond',serif;color:var(--ink);margin-top:2px}
 .note{background:#fff;border-left:2px solid var(--gold);padding:16px 20px;margin:22px 0;white-space:pre-wrap}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;transition:transform .5s}.gal img:hover{transform:scale(1.03)}.gal.g2 img{aspect-ratio:4/5}.gal img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/9}
 .qrbox{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--night);color:#efe6da;padding:20px;margin-top:28px}.qrbox img{width:120px;background:#fff;padding:6px}.qrbox a{color:var(--gold2)}
 #lb{background:rgba(6,2,3,.96);align-items:center;padding:0}#lb img{max-width:96vw;max-height:88vh;object-fit:contain}
 #lb .x,#lb .nv{position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;cursor:pointer}
@@ -453,6 +467,223 @@ footer.foot{background:var(--night);color:#cdbfb1;padding-top:80px;border-top:1p
 <div class="ov ask" id="ask" role="alertdialog" aria-modal="true" style="align-items:center"><div class="sheet"><p id="askMsg"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn line" id="askNo">Cancel</button><button class="btn wine" id="askYes">Delete</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script>
+/* ===== Shared by index.html and tree-viewer.html: story layout, zoomable lightbox, tree PDF/print ===== */
+const KJ = (() => {
+  const esc = v => v == null ? '' : String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const plainLen = html => { const d = document.createElement('div'); d.innerHTML = html; return (d.textContent || '').trim().length; };
+  const BULLET = /^\s*(?:[-*•●▪◦➤►→✓✔☑]|\(?[a-z]\)|\(?[ivx]+\))\s+/i;
+  const NUMBER = /^\s*\d{1,3}[.)]\s+/;
+
+  /* Plain text (from the tree form) -> blocks. Lines that start with -, *, •, 1. etc. become one
+     list; a short line ending in ':' becomes a sub-heading; other lines are paragraphs. */
+  function textToBlocks(text) {
+    const lines = String(text || '').replace(/\r/g, '').split('\n');
+    const blocks = []; let list = null, para = [];
+    const flushPara = () => { if (para.length) { blocks.push({ html: `<p>${para.map(esc).join('<br>')}</p>`, kind: 'p' }); para = []; } };
+    const flushList = () => { if (list) { blocks.push({ html: `<${list.tag} class="pts">${list.items.map(i => `<li>${esc(i)}</li>`).join('')}</${list.tag}>`, kind: 'list' }); list = null; } };
+    lines.forEach(raw => {
+      const line = raw.trim();
+      if (!line) { flushPara(); flushList(); return; }
+      const isNum = NUMBER.test(line), isBul = !isNum && BULLET.test(line);
+      if (isNum || isBul) {
+        flushPara();
+        const tag = isNum ? 'ol' : 'ul';
+        if (list && list.tag !== tag) flushList();
+        if (!list) list = { tag, items: [] };
+        list.items.push(line.replace(isNum ? NUMBER : BULLET, ''));
+        return;
+      }
+      flushList();
+      if (line.length <= 70 && /:\s*$/.test(line)) { flushPara(); blocks.push({ html: `<h4 class="sh">${esc(line.replace(/:\s*$/, ''))}</h4>`, kind: 'h' }); return; }
+      // each typed line is its own paragraph, but very short consecutive lines stay together
+      if (para.length && para[para.length - 1].length < 60 && line.length < 60) para.push(line);
+      else { flushPara(); para.push(line); }
+    });
+    flushPara(); flushList();
+    return blocks.map(b => ({ ...b, len: plainLen(b.html) }));
+  }
+
+  /* Editor HTML (articles) -> blocks */
+  function htmlToBlocks(html) {
+    const d = document.createElement('div'); d.innerHTML = html || '';
+    const out = []; let loose = '';
+    const push = h => { const len = plainLen(h); if (len) out.push({ html: h, len, kind: /^<(ul|ol)/i.test(h) ? 'list' : /^<h/i.test(h) ? 'h' : 'p' }); };
+    [...d.childNodes].forEach(n => {
+      if (n.nodeType === 1 && /^(P|DIV|UL|OL|H1|H2|H3|H4|BLOCKQUOTE)$/.test(n.tagName)) { if (loose.trim()) { push('<p>' + loose + '</p>'); loose = ''; } push(n.outerHTML); }
+      else loose += n.nodeType === 1 ? n.outerHTML : esc(n.textContent);
+    });
+    if (loose.trim()) loose.split(/(?:<br\s*\/?>\s*){2,}/i).forEach(p => p.trim() && push('<p>' + p + '</p>'));
+    return out;
+  }
+
+  /* Spread photos evenly through the story. How many go inside depends on how much text there is
+     (about one per 220 characters, at least one when there are 2+ blocks), never right after a
+     heading and never inside a list. Whatever doesn't fit goes to rest(). */
+  function weave(blocks, photos, start) {
+    const avail = photos.length - start;
+    const total = blocks.reduce((a, b) => a + b.len, 0);
+    const breaks = []; let cum = 0;
+    blocks.forEach((b, i) => { cum += b.len; if (i < blocks.length - 1 && b.kind !== 'h') breaks.push({ i, cum }); });
+    const k = Math.min(avail, breaks.length, total < 120 ? 0 : Math.max(1, Math.floor(total / 220)));
+    const chosen = new Set(); let from = 0;
+    for (let j = 1; j <= k; j++) {
+      const target = total * j / (k + 1);
+      let pick = -1;
+      for (let x = from; x < breaks.length; x++) { if (breaks[x].cum >= target) { pick = x; break; } }
+      if (pick < 0) pick = Math.max(from, breaks.length - (k - j) - 1);
+      if (pick >= breaks.length || pick < from) break;
+      chosen.add(breaks[pick].i); from = pick + 1;
+    }
+    let next = start, out = '', side = 'r', count = 0;
+    blocks.forEach((b, i) => {
+      out += b.html;
+      if (chosen.has(i) && next < photos.length) {
+        const wide = count % 2 === 1 || b.kind === 'list' || (blocks[i + 1] && blocks[i + 1].kind === 'list');
+        out += wide ? `<div class="clr"></div><figure class="ph-w rv" data-g="${next}"><img src="${esc(photos[next])}" alt="" loading="lazy"></figure>`
+                    : `<figure class="ph-s ${side} rv" data-g="${next}"><img src="${esc(photos[next])}" alt="" loading="lazy"></figure>`;
+        if (!wide) side = side === 'r' ? 'l' : 'r';
+        next++; count++;
+      }
+    });
+    return { html: out + '<div class="clr"></div>', next };
+  }
+
+  /* Photos left after the story: 1 = full width, 2 = side by side, 3+ = grid */
+  function rest(photos, from, title = 'More photos', titleTag = 'h2', titleClass = 'sec') {
+    const n = photos.length - from; if (n <= 0) return '';
+    const head = title ? `<${titleTag} class="${titleClass}">${esc(title)}</${titleTag}>` : '';
+    if (n === 1) return head + `<figure class="ph-w rv" data-g="${from}"><img src="${esc(photos[from])}" alt="" loading="lazy"></figure>`;
+    return head + `<div class="gal g${Math.min(n, 3)}">${photos.slice(from).map((p, k) => `<img class="rv" src="${esc(p)}" data-g="${from + k}" alt="" loading="lazy">`).join('')}</div>`;
+  }
+
+  /* ---------- Zoomable lightbox (buttons, wheel, pinch, drag, double-click) ---------- */
+  let box, img, list = [], idx = 0, z = 1, px = 0, py = 0;
+  function build() {
+    if (box) return;
+    const st = document.createElement('style');
+    st.textContent = `.kjlb{position:fixed;inset:0;z-index:200;background:rgba(6,2,3,.96);display:none;touch-action:none;user-select:none}
+.kjlb.on{display:block;animation:kjin .3s ease}.kjlb .stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.kjlb img{max-width:94vw;max-height:84vh;object-fit:contain;transition:transform .18s ease;cursor:zoom-in;will-change:transform}
+.kjlb.zoomed img{cursor:grab;transition:none}.kjlb button{position:absolute;width:50px;height:50px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,10,12,.7);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.kjlb button:hover{border-color:#C8A464;color:#e6cf9a}.kjlb .x{top:16px;right:16px}.kjlb .p{left:14px;top:50%;transform:translateY(-50%)}.kjlb .n{right:14px;top:50%;transform:translateY(-50%)}
+.kjlb .bar{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:rgba(20,10,12,.75);border:1px solid rgba(200,164,100,.3);padding:6px 10px;border-radius:999px}
+.kjlb .bar button{position:static;width:42px;height:42px;font-size:17px}.kjlb .bar span{color:#e6cf9a;font:600 13px Manrope,sans-serif;min-width:64px;text-align:center}
+@keyframes kjin{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.kjlb,.kjlb img{animation:none;transition:none}}`;
+    document.head.appendChild(st);
+    box = document.createElement('div'); box.className = 'kjlb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Photo viewer');
+    box.innerHTML = `<div class="stage"><img alt=""></div><button class="x" aria-label="Close">&times;</button><button class="p" aria-label="Previous photo">&#8249;</button><button class="n" aria-label="Next photo">&#8250;</button>
+      <div class="bar"><button data-z="-1" aria-label="Zoom out">&minus;</button><span id="kjzl">100%</span><button data-z="1" aria-label="Zoom in">+</button><button data-z="0" aria-label="Reset zoom" style="font-size:13px">1:1</button></div>`;
+    document.body.appendChild(box); img = box.querySelector('img');
+    box.querySelector('.x').onclick = close;
+    box.querySelector('.p').onclick = () => go(-1); box.querySelector('.n').onclick = () => go(1);
+    box.querySelectorAll('[data-z]').forEach(b => b.onclick = () => { const d = +b.dataset.z; d === 0 ? setZ(1) : setZ(z * (d > 0 ? 1.4 : 1 / 1.4)); });
+    box.querySelector('.stage').addEventListener('click', e => { if (e.target === e.currentTarget && z === 1) close(); });
+    img.addEventListener('dblclick', e => { z > 1 ? setZ(1) : setZ(2.5, e); });
+    box.addEventListener('wheel', e => { e.preventDefault(); setZ(z * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e); }, { passive: false });
+    let drag = null, pinch = null, swipeX = null;
+    box.addEventListener('pointerdown', e => { if (e.target === img && z > 1) { drag = { x: e.clientX - px, y: e.clientY - py }; img.setPointerCapture(e.pointerId); } });
+    box.addEventListener('pointermove', e => { if (drag) { px = e.clientX - drag.x; py = e.clientY - drag.y; apply(); } });
+    box.addEventListener('pointerup', () => drag = null);
+    box.addEventListener('touchstart', e => {
+      if (e.touches.length === 2) pinch = { d: dist(e.touches), z };
+      else if (z === 1) swipeX = e.touches[0].clientX;
+    }, { passive: true });
+    box.addEventListener('touchmove', e => { if (pinch && e.touches.length === 2) setZ(pinch.z * dist(e.touches) / pinch.d); }, { passive: true });
+    box.addEventListener('touchend', e => {
+      if (pinch && e.touches.length < 2) pinch = null;
+      if (swipeX != null && z === 1) { const dx = e.changedTouches[0].clientX - swipeX; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1); swipeX = null; }
+    });
+    document.addEventListener('keydown', e => {
+      if (!box.classList.contains('on')) return;
+      if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1);
+      if (e.key === '+' || e.key === '=') setZ(z * 1.4); if (e.key === '-') setZ(z / 1.4); if (e.key === '0') setZ(1);
+    });
+  }
+  const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  function apply() { img.style.transform = `translate(${px}px,${py}px) scale(${z})`; box.classList.toggle('zoomed', z > 1); box.querySelector('#kjzl').textContent = Math.round(z * 100) + '%'; }
+  function setZ(nz, e) {
+    nz = Math.max(1, Math.min(5, nz));
+    if (nz === 1) { px = py = 0; } else if (e && e.clientX != null) {
+      const r = img.getBoundingClientRect(), cx = e.clientX - (r.left + r.width / 2), cy = e.clientY - (r.top + r.height / 2);
+      px -= cx * (nz / z - 1); py -= cy * (nz / z - 1);
+    }
+    z = nz; apply();
+  }
+  function show() { img.src = list[idx]; z = 1; px = py = 0; apply(); const many = list.length > 1; box.querySelector('.p').style.display = box.querySelector('.n').style.display = many ? '' : 'none'; }
+  function go(d) { if (list.length < 2) return; idx = (idx + d + list.length) % list.length; show(); }
+  function open(l, i = 0) { build(); list = l; idx = i; show(); box.classList.add('on'); document.body.style.overflow = 'hidden'; }
+  function close() { box.classList.remove('on'); if (!document.querySelector('.ov.on')) document.body.style.overflow = ''; }
+
+  /* ---------- Scroll reveal (zoom + fade). Content is visible without JS. ---------- */
+  let io;
+  function reveal(root = document) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) { root.querySelectorAll('.rv').forEach(e => e.classList.add('in')); return; }
+    document.documentElement.classList.add('rvjs');
+    io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px', threshold: .08 });
+    root.querySelectorAll('.rv:not(.in)').forEach(e => io.observe(e));
+  }
+
+  /* ---------- Tree document for PDF and print (no video) ---------- */
+  const fmt = v => { if (!v) return ''; const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + 'T00:00:00' : v); return isNaN(d) ? String(v) : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); };
+  function treeDoc(t, photos, qrUrl, pageUrl) {
+    const facts = [['Tree ID', t.tree_id], ['Scientific name', t.scientific_name], ['Height', t.tree_height ? (/[a-z]/i.test(t.tree_height) ? t.tree_height : t.tree_height + ' ft') : ''], ['Girth', t.girth_size], ['Canopy', t.canopy_size], ['Planted', fmt(t.planted_date)], ['Watering', t.watering_frequency || t.watering_schedule], ['Soil', t.soil_type], ['Last care', fmt(t.last_maintenance)], ['Next care', fmt(t.next_maintenance)], ['Cared for by', t.maintenance_by], ['Location', t.location]].filter(f => f[1]);
+    const story = textToBlocks(t.description).map(b => b.html).join('');
+    return `<div class="kjdoc">
+      <style>.kjdoc{width:760px;padding:40px 46px;background:#fff;color:#1d1215;font:15px/1.65 Manrope,Arial,sans-serif}
+      .kjdoc p,.kjdoc li,.kjdoc tr,.kjdoc h2,.kjdoc .sh,.kjdoc img,.kjdoc .kjnote{page-break-inside:avoid;break-inside:avoid}
+      .kjdoc .pts{list-style:none;padding:0;margin:0 0 12px}.kjdoc .pts li{position:relative;padding-left:24px}.kjdoc ul.pts li::before{content:'';position:absolute;left:4px;top:.65em;width:7px;height:7px;transform:rotate(45deg);background:#C8A464}
+      .kjdoc ol.pts{counter-reset:n}.kjdoc ol.pts li{counter-increment:n}.kjdoc ol.pts li::before{content:counter(n) '.';position:absolute;left:0;top:0;font-weight:700;color:#7A1E2C;background:none;width:auto;height:auto}
+      .kjdoc .kjhd{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #7A1E2C;padding-bottom:12px;margin-bottom:22px}
+      .kjdoc .kjhd b{font:600 22px Georgia,serif;color:#7A1E2C}.kjdoc .kjhd span{font-size:12px;color:#6b5c5f}
+      .kjdoc h1{font:600 38px/1.1 Georgia,serif;margin:0 0 4px;text-transform:capitalize}.kjdoc .kjsci{font-style:italic;color:#5a4b4f;margin-bottom:18px}
+      .kjdoc .kjcover{width:100%;max-height:340px;object-fit:cover;display:block;margin-bottom:20px}
+      .kjdoc table{width:100%;border-collapse:collapse;margin-bottom:22px}.kjdoc td{border:1px solid #e3d8ca;padding:8px 12px;vertical-align:top}.kjdoc td:first-child{width:34%;background:#f7f2ea;font-weight:600}
+      .kjdoc h2{font:600 22px Georgia,serif;color:#7A1E2C;margin:22px 0 8px}.kjdoc p{margin:0 0 10px}.kjdoc ul,.kjdoc ol{margin:0 0 12px 20px;padding:0}.kjdoc li{margin:0 0 5px}
+      .kjdoc .sh{font-size:15px;margin:14px 0 6px}.kjdoc .kjnote{background:#f7f2ea;border-left:3px solid #C8A464;padding:10px 14px;white-space:pre-wrap}
+      .kjdoc .kjpics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kjdoc .kjpics img{width:100%;height:230px;object-fit:cover;display:block;page-break-inside:avoid;break-inside:avoid}.kjdoc .kjpics img:last-child:nth-child(odd){grid-column:1/-1;height:330px}
+      .kjdoc .kjqr{display:flex;gap:18px;align-items:center;margin-top:26px;border-top:1px solid #e3d8ca;padding-top:16px;page-break-inside:avoid;break-inside:avoid}.kjdoc .kjqr img{width:110px}
+      .kjdoc .kjft{margin-top:20px;font-size:11px;color:#8a7b7e;text-align:center}</style>
+      <div class="kjhd"><b>KC Jain</b><span>Tree plantation initiative · Advocate, Supreme Court of India</span></div>
+      <h1>${esc((t.tree_name || 'Tree').toLowerCase())}</h1>${t.scientific_name ? `<div class="kjsci">${esc(t.scientific_name)}</div>` : ''}
+      ${photos[0] ? `<img class="kjcover" src="${esc(photos[0])}" alt="">` : ''}
+      ${facts.length ? `<table>${facts.map(f => `<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td></tr>`).join('')}</table>` : ''}
+      ${story ? `<h2>About this tree</h2>${story}` : ''}
+      ${t.special_notes ? `<h2>Special notes</h2><div class="kjnote">${esc(t.special_notes)}</div>` : ''}
+      ${photos.length > 1 ? `<h2>Photos</h2><div class="kjpics">${photos.slice(1).map(p => `<img src="${esc(p)}" alt="">`).join('')}</div>` : ''}
+      <div class="kjqr">${qrUrl ? `<img src="${esc(qrUrl)}" alt="QR code">` : ''}<div><b>Scan for photos, video and updates</b><br><span style="color:#5a4b4f;word-break:break-all">${esc(pageUrl)}</span></div></div>
+      <div class="kjft">Generated ${esc(fmt(new Date().toISOString()))} · KC Jain Tree plantation initiative</div></div>`;
+  }
+  function loadScript(src) { return new Promise((ok, bad) => { if (window.html2pdf) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
+  const waitImgs = el => Promise.all([...el.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  async function treePdf(t, photos, qrUrl, pageUrl, note) {
+    note && note('Preparing PDF…');
+    await loadScript('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js');
+    const holder = document.createElement('div'); holder.style.cssText = 'position:fixed;left:0;top:0;z-index:-1;opacity:0;pointer-events:none';
+    holder.innerHTML = treeDoc(t, photos, qrUrl, pageUrl); document.body.appendChild(holder);
+    await waitImgs(holder);
+    const name = `${(t.tree_name || 'tree').replace(/[^a-z0-9]+/gi, '_')}_${(t.tree_id || '').replace(/[^a-z0-9]+/gi, '')}.pdf`.replace(/_\.pdf$/, '.pdf');
+    try {
+      const blob = await window.html2pdf().set({ margin: [8, 0, 8, 0], filename: name, image: { type: 'jpeg', quality: .92 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' }, jsPDF: { unit: 'mm', format: 'a4' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['p', 'li', 'tr', 'h2', '.sh', 'img', '.kjnote', '.kjqr'] } }).from(holder.firstElementChild).outputPdf('blob');
+      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+      if (dl) { await dl.save({ filename: name, data: blob }); }
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+      note && note('PDF downloaded');
+    } catch (e) { note && note(e && e.code === 'declined' ? 'Download cancelled' : 'Could not create the PDF', true); }
+    finally { holder.remove(); }
+  }
+  async function treePrint(t, photos, qrUrl, pageUrl, note) {
+    let pr = document.getElementById('kjprint');
+    if (!pr) { pr = document.createElement('div'); pr.id = 'kjprint'; document.body.appendChild(pr);
+      const st = document.createElement('style'); st.textContent = '#kjprint{display:none}@media print{@page{size:A4;margin:10mm}body>*{display:none!important}body>#kjprint{display:block!important}#kjprint .kjdoc{width:auto;padding:0}}'; document.head.appendChild(st); }
+    pr.innerHTML = treeDoc(t, photos, qrUrl, pageUrl);
+    await waitImgs(pr);
+    try { window.print(); } catch (e) { note && note('Printing is blocked here — use Download PDF instead', true); }
+  }
+  return { esc, textToBlocks, htmlToBlocks, weave, rest, open, close, reveal, treeDoc, treePdf, treePrint };
+})();
+
+</script>
 <script>
 {
 /* ================= helpers ================= */
@@ -521,7 +752,7 @@ const treeImgs = t => (t.treeImages || []).map(i => cleanUrl(typeof i === 'strin
 const TYPE = { case: 'Case', post: 'Legal post', blog: 'Blog', announcement: 'Announcement' };
 function contentCard(it) {
   const img = imgsOf(it)[0];
-  return `<article class="card" tabindex="0" role="button" data-open="content" data-id="${esc(it.id)}">
+  return `<article class="card rv" tabindex="0" role="button" data-open="content" data-id="${esc(it.id)}">
     <button class="btn sm adm" data-edit="content" data-id="${esc(it.id)}"><i class="fas fa-pen"></i> Edit</button>
     <div class="ph">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : `<i class="fas ${it.type === 'case' ? 'fa-gavel' : it.type === 'announcement' ? 'fa-bullhorn' : 'fa-feather'}"></i>`}</div>
     <div class="bd"><div class="meta"><span class="tag">${esc(it.category || TYPE[it.type] || '')}</span><span>${esc(fmtDate(it.created_date))}</span></div>
@@ -530,7 +761,7 @@ function contentCard(it) {
 function treeCard(t) {
   const img = treeImgs(t)[0];
   const n = treeImgs(t).length;
-  return `<article class="card" tabindex="0" role="button" data-open="tree" data-id="${esc(t.id)}">
+  return `<article class="card rv" tabindex="0" role="button" data-open="tree" data-id="${esc(t.id)}">
     <button class="btn sm adm" data-edit="tree" data-id="${esc(t.id)}"><i class="fas fa-pen"></i> Edit tree</button>
     <div class="ph">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<i class="fas fa-tree"></i>'}</div>
     <div class="bd"><div class="meta"><span class="tag">${esc(t.tree_id || t.id)}</span><span><i class="fas fa-images"></i> ${n} photo${n === 1 ? '' : 's'}</span>${t.tree_height ? `<span>${esc(t.tree_height)} ft</span>` : ''}</div>
@@ -549,13 +780,13 @@ function renderHome() {
   const f = cases[0];
   if (f) {
     const img = imgsOf(f)[0];
-    $('homeFeat').innerHTML = `<article class="feat" tabindex="0" role="button" data-open="content" data-id="${esc(f.id)}">
+    $('homeFeat').innerHTML = `<article class="feat rv" tabindex="0" role="button" data-open="content" data-id="${esc(f.id)}">
       <div class="im">${img ? `<img src="${esc(img)}" alt="">` : ''}</div>
       <div class="tx"><div class="meta"><span class="tag">Featured · ${esc(f.category || 'Case')}</span><span>${esc(fmtDate(f.created_date))}</span></div>
       <h3>${esc(f.title)}</h3><p class="muted" style="margin:0;font-size:16.5px">${esc(plain(f.text).slice(0, 260))}</p><span class="go" style="color:var(--wine);font-weight:600">Read the case <i class="fas fa-arrow-right"></i></span></div></article>`;
   } else $('homeFeat').innerHTML = '';
   $('homeCases').innerHTML = cases.length > 1 ? cases.slice(1, 4).map(contentCard).join('') : (cases.length ? '' : emptyMsg('fa-gavel', 'Cases will appear here once published.'));
-  $('homeTrees').innerHTML = S.trees.length ? S.trees.slice(0, 8).map(treeCard).join('') : '<div class="empty" style="color:#bcae9f;border-color:var(--dline)">Trees will appear here once added.</div>';
+  $('homeTrees').innerHTML = S.trees.length ? S.trees.slice(0, 8).map(treeCard).join('') : '<div class="empty" style="color:#d6c9bb;border-color:var(--dline)">Trees will appear here once added.</div>';
   const arts = S.content.filter(c => c.type !== 'case').slice(0, 3);
   $('homeArticles').innerHTML = arts.length ? arts.map(contentCard).join('') : emptyMsg('fa-feather', 'Articles will appear here once published.');
 }
@@ -585,7 +816,7 @@ function renderArticles() {
   $('artGrid').innerHTML = list.length ? list.map(contentCard).join('') : emptyMsg('fa-feather', all.length ? 'Nothing matches your search.' : 'No articles published yet.');
 }
 function renderPress() {
-  $('pressGrid').innerHTML = S.news.length ? S.news.map((n, i) => `<article class="card" tabindex="0" role="button" data-open="news" data-i="${i}">
+  $('pressGrid').innerHTML = S.news.length ? S.news.map((n, i) => `<article class="card rv" tabindex="0" role="button" data-open="news" data-i="${i}">
     <div class="ph"><img src="${esc(cleanUrl(n.image_url))}" alt="" loading="lazy" onerror="this.onerror=null;this.remove()"></div>
     <div class="bd"><div class="meta"><span class="tag">${esc(n.name)}</span><span>${esc(fmtDate(n.date))}</span></div><h3>${esc(n.title || n.name)}</h3>${n.caption ? `<p>${esc(n.caption)}</p>` : ''}</div></article>`).join('')
     : emptyMsg('fa-newspaper', 'No press cuttings yet.');
@@ -594,7 +825,7 @@ function renderLibrary() {
   $('bookTools').innerHTML = `<input type="search" id="bookQ" placeholder="Search the library" aria-label="Search the library" value="${esc(F.bookQ)}" style="margin-left:0">`;
   const q = F.bookQ.toLowerCase();
   const list = S.books.filter(b => !q || [b.title, b.author, b.description].join(' ').toLowerCase().includes(q));
-  $('bookList').innerHTML = list.length ? list.map(b => `<div class="book"><div class="sp"><i class="fas fa-book"></i></div>
+  $('bookList').innerHTML = list.length ? list.map(b => `<div class="book rv"><div class="sp"><i class="fas fa-book"></i></div>
     <div><h3>${esc(b.title)}</h3><p>${b.author ? esc(b.author) + ' · ' : ''}${esc(b.category || '')}</p>${b.description ? `<p>${esc(b.description)}</p>` : ''}</div>
     ${/^https?:\/\//i.test(b.url || '') ? `<a class="btn line sm" href="${esc(b.url)}" target="_blank" rel="noopener">Open <i class="fas fa-arrow-up-right-from-square"></i></a>` : ''}</div>`).join('')
     : emptyMsg('fa-book', S.books.length ? 'Nothing matches your search.' : 'No books added yet.');
@@ -607,7 +838,7 @@ function renderTrees() {
 
 /* ================= reader (photos woven between text) ================= */
 let gallery = [], gIdx = 0;
-function lightbox(list, i) { gallery = list; gIdx = i; $('lbImg').src = gallery[i]; document.querySelectorAll('#lb .nv').forEach(b => b.style.display = gallery.length > 1 ? '' : 'none'); openOv('lb'); }
+function lightbox(list, i) { KJ.open(list, i); }
 function lbStep(d) { if (!gallery.length) return; gIdx = (gIdx + d + gallery.length) % gallery.length; $('lbImg').src = gallery[gIdx]; }
 document.querySelector('#lb .p').onclick = e => { e.stopPropagation(); lbStep(-1); };
 document.querySelector('#lb .n').onclick = e => { e.stopPropagation(); lbStep(1); };
@@ -644,25 +875,25 @@ function bindGallery(photos) { document.querySelectorAll('#readerBody [data-g]')
 function openContent(id) {
   const it = S.content.find(c => c.id === id); if (!it) return;
   const photos = imgsOf(it), video = videoOf(it);
-  const w = weave(htmlBlocks(sanitize(it.text)), photos, photos.length ? 1 : 0);
+  const w = KJ.weave(KJ.htmlToBlocks(sanitize(it.text)), photos, photos.length ? 1 : 0);
   let rest = '';
-  if (w.next < photos.length) rest = `<h3 style="font-size:26px;margin-top:20px">More photos</h3><div class="gal">${photos.slice(w.next).map((p, k) => `<img src="${esc(p)}" data-g="${w.next + k}" alt="">`).join('')}</div>`;
+  rest = KJ.rest(photos, w.next, 'More photos', 'h3', 'sh');
   $('readerBody').innerHTML = `
     <div class="rd-hero ${photos[0] ? 'ph' : ''}" ${photos[0] ? `style="background-image:url('${esc(photos[0])}')" data-g="0"` : ''}>
       <div class="meta"><span class="tag">${esc(TYPE[it.type] || it.type)}</span>${it.category ? `<span class="tag">${esc(it.category)}</span>` : ''}</div>
       <h2 style="margin-top:12px">${esc(it.title)}</h2><div class="meta">${esc(fmtDate(it.created_date))}${it.author ? ' · ' + esc(it.author) : ''}</div>
     </div>
     <div class="rd-body">${w.html}${video ? `<video controls playsinline preload="metadata" src="${esc(video)}"></video>` : ''}${rest}</div>`;
-  bindGallery(photos); openOv('reader'); $('reader').scrollTop = 0;
+  bindGallery(photos); openOv('reader'); $('reader').scrollTop = 0; KJ.reveal($('readerBody'));
 }
 function openTree(id) {
   const t = S.trees.find(x => x.id === id); if (!t) return;
   const photos = treeImgs(t), video = cleanUrl(t.tree_video_url);
   const facts = [['Tree ID', t.tree_id], ['Height', t.tree_height ? t.tree_height + ' ft' : ''], ['Girth', t.girth_size], ['Canopy', t.canopy_size], ['Planted', fmtDate(t.planted_date)], ['Watering', t.watering_frequency], ['Last care', fmtDate(t.last_maintenance)], ['Next care', fmtDate(t.next_maintenance)], ['Cared for by', t.maintenance_by]].filter(f => f[1]);
-  const w = weave(textBlocks(t.description), photos, photos.length ? 1 : 0);
+  const w = KJ.weave(KJ.textToBlocks(t.description), photos, photos.length ? 1 : 0);
   let next = w.next, extra = '';
   if (t.special_notes) { extra += `<div class="note"><b>Special notes</b><br>${esc(t.special_notes)}</div>`; if (next < photos.length) { extra += `<figure data-g="${next}"><img src="${esc(photos[next])}" alt=""></figure>`; next++; } }
-  if (next < photos.length) extra += `<div class="gal">${photos.slice(next).map((p, k) => `<img src="${esc(p)}" data-g="${next + k}" alt="">`).join('')}</div>`;
+  extra += KJ.rest(photos, next, 'More photos', 'h3', 'sh');
   const page = `/tree-viewer.html?id=${encodeURIComponent(t.id)}`;
   $('readerBody').innerHTML = `
     <div class="rd-hero ${photos[0] ? 'ph' : ''}" ${photos[0] ? `style="background-image:url('${esc(photos[0])}')" data-g="0"` : ''}>
@@ -670,30 +901,35 @@ function openTree(id) {
       <h2 style="margin-top:8px;text-transform:capitalize">${esc((t.tree_name || 'Tree').toLowerCase())}</h2>${t.scientific_name ? `<div class="meta"><i>${esc(t.scientific_name)}</i></div>` : ''}
     </div>
     <div class="rd-body">
+      <div class="tacts"><button class="btn wine" id="tPdf"><i class="fas fa-file-pdf"></i> Download PDF</button><button class="btn line" id="tPrint"><i class="fas fa-print"></i> Print</button></div>
       ${facts.length ? `<div class="facts">${facts.map(f => `<div class="fact">${esc(f[0])}<b>${esc(f[1])}</b></div>`).join('')}</div>` : ''}
       ${w.html}${extra}
       ${video ? `<video controls playsinline preload="metadata" src="${esc(video)}"></video>` : ''}
       <div class="qrbox">${t.qr_code_url ? `<img src="${esc(cleanUrl(t.qr_code_url))}" alt="QR code for this tree">` : ''}
-        <div style="flex:1"><b>Scan to open this tree's page</b><br><span style="color:#bcae9f">${esc(t.qr_scan_count || 0)} scans so far</span><br><a href="${page}" target="_blank" rel="noopener">Open QR page &rarr;</a></div>
+        <div style="flex:1"><b>Scan to open this tree's page</b><br><span style="color:#d6c9bb">${esc(t.qr_scan_count || 0)} scans so far</span><br><a href="${page}" target="_blank" rel="noopener">Open QR page &rarr;</a></div>
         <button class="btn adm" style="position:static" data-edit="tree" data-id="${esc(t.id)}"><i class="fas fa-pen"></i> Edit tree &amp; add photos</button></div>
     </div>`;
   bindGallery(photos); openOv('reader'); $('reader').scrollTop = 0;
+  const qr = cleanUrl(t.qr_code_url), url = location.origin + page;
+  $('tPdf').onclick = () => KJ.treePdf(t, photos, qr, url, toast);
+  $('tPrint').onclick = () => KJ.treePrint(t, photos, qr, url, toast);
+  KJ.reveal($('readerBody'));
 }
 function openNews(i) { const n = S.news[i]; if (!n) return; const u = cleanUrl(n.image_url); if (u) lightbox([u], 0); }
 
 document.addEventListener('click', e => {
   if (e.target.closest('[data-edit],[data-new],a,.acts')) return;
   const c = e.target.closest('[data-open]'); if (c) { const k = c.dataset.open; if (k === 'content') openContent(c.dataset.id); else if (k === 'tree') openTree(c.dataset.id); else openNews(+c.dataset.i); return; }
-  const cat = e.target.closest('[data-cat]'); if (cat) { F.caseCat = cat.dataset.cat; renderCases(); return; }
-  const at = e.target.closest('[data-at]'); if (at) { F.artType = at.dataset.at; renderArticles(); }
+  const cat = e.target.closest('[data-cat]'); if (cat) { F.caseCat = cat.dataset.cat; renderCases(); animate(); return; }
+  const at = e.target.closest('[data-at]'); if (at) { F.artType = at.dataset.at; renderArticles(); animate(); }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('article[data-open]')) e.target.click(); });
 document.addEventListener('input', e => {
   const id = e.target.id, keep = () => { const el = $(id); if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); } };
-  if (id === 'caseQ') { F.caseQ = e.target.value; renderCases(); keep(); }
+  if (id === 'caseQ') { F.caseQ = e.target.value; renderCases(); keep(); animate(); }
   if (id === 'artQ') { F.artQ = e.target.value; renderArticles(); keep(); }
   if (id === 'bookQ') { F.bookQ = e.target.value; renderLibrary(); keep(); }
-  if (id === 'treeSearch') renderTrees();
+  if (id === 'treeSearch') { renderTrees(); animate(); }
 });
 
 /* ================= contact forms ================= */
@@ -1019,7 +1255,11 @@ document.addEventListener('change', async e => {
 
 /* ================= router ================= */
 const VIEWS = ['home', 'cases', 'articles', 'press', 'library', 'trees', 'contact', 'dashboard'];
-function renderPublic() { renderHome(); renderCases(); renderArticles(); renderPress(); renderLibrary(); renderTrees(); }
+function renderPublic() { renderHome(); renderCases(); renderArticles(); renderPress(); renderLibrary(); renderTrees(); animate(); }
+function animate() {
+  document.querySelectorAll('.grid, #pressGrid, .books, .areas, .rail').forEach(g => [...g.children].forEach((c, i) => c.style.setProperty('--d', (i % 4) * 0.09 + 's')));
+  KJ.reveal(document);
+}
 function route() {
   document.querySelectorAll('.ov.on').forEach(o => o.classList.remove('on')); document.body.style.overflow = '';
   let h = (location.hash || '#home').slice(1);
@@ -1029,9 +1269,15 @@ function route() {
   document.querySelectorAll('#menu a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + h));
   $('menu').classList.remove('open');
   if (h === 'dashboard') { const on = !!S.token; $('loginBox').hidden = on; $('dashBox').hidden = !on; if (on) renderDash(); }
-  window.scrollTo(0, 0); solid();
+  window.scrollTo(0, 0); solid(); setTimeout(() => KJ.reveal(document), 30);
 }
 $('menuBtn').onclick = () => $('menu').classList.toggle('open');
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && matchMedia('(pointer:fine)').matches) {
+  const hero = document.querySelector('.hero'), arch = $('arch'), wall = document.querySelector('.hero-bg .wall');
+  hero.addEventListener('mousemove', e => { const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    arch.style.transform = `translate(${x * -18}px, ${y * -14}px)`; wall.style.translate = `${x * 14}px ${y * 10}px`; });
+  hero.addEventListener('mouseleave', () => { arch.style.transform = ''; wall.style.translate = ''; });
+}
 const solid = () => $('topbar').classList.toggle('solid', scrollY > 40 || $('menu').classList.contains('open') || location.hash === '#dashboard');
 addEventListener('scroll', solid, { passive: true }); $('menuBtn').addEventListener('click', solid);
 window.addEventListener('hashchange', route);
