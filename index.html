@@ -465,6 +465,32 @@ footer.foot{background:var(--night);color:#e3d8cb;padding-top:80px;border-top:1p
 <div class="ov drawer" id="drawer" role="dialog" aria-modal="true"><div class="sheet"><button class="x" data-close aria-label="Close" style="background:#e9e0d3;color:var(--ink);border-color:transparent">&times;</button><div id="drawerBody"></div></div></div>
 <div class="ov" id="lb" role="dialog" aria-modal="true"><button class="x" data-close aria-label="Close">&times;</button><button class="nv p" aria-label="Previous">&#8249;</button><img id="lbImg" alt=""><button class="nv n" aria-label="Next">&#8250;</button></div>
 <div class="ov ask" id="ask" role="alertdialog" aria-modal="true" style="align-items:center"><div class="sheet"><p id="askMsg"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button class="btn line" id="askNo">Cancel</button><button class="btn wine" id="askYes">Delete</button></div></div></div>
+<style>
+#aiov .sheet{width:min(980px,100%)}
+.ai{padding:30px clamp(20px,4vw,40px) 30px}
+.ai h2{font-size:38px;margin:0 0 4px}.ai .sub{color:var(--muted);margin:0 0 20px}
+.ai .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ai .pane{position:relative;background:#120a0c;border:2px solid transparent;cursor:pointer;display:flex;flex-direction:column;padding:0;font:inherit;color:#efe6da;text-align:left}
+.ai .pane.on{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,164,100,.2)}
+.ai .pane .im{height:min(46vh,420px);display:grid;place-items:center;overflow:hidden;background:repeating-conic-gradient(#1b1013 0 25%,#140b0d 0 50%) 0 0/22px 22px}
+.ai .pane img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.ai .pane .lb{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;font-weight:700;font-size:14.5px}
+.ai .pane .lb i{color:var(--gold)}.ai .pane .tick{width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:11px;color:transparent}
+.ai .pane.on .tick{background:var(--gold);color:#1d1215}
+.ai .verdict{display:flex;gap:14px;align-items:center;padding:16px 18px;margin:20px 0 14px;font-weight:600}
+.ai .verdict i{font-size:24px}.ai .verdict.pass{background:#e3f1e6;color:#1f5130}.ai .verdict.warn{background:#fbf0d6;color:#6b4a07}.ai .verdict.fail{background:#f8e0de;color:#8e1c1c}
+.ai .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.ai .checks li{display:flex;gap:12px;background:#fff;border:1px solid var(--line);padding:12px 14px;font-size:15px;line-height:1.5}
+.ai .checks li b{display:block}.ai .checks .s{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;margin-top:2px}
+.ai .s.pass{background:#2f7a45}.ai .s.warn{background:#c58a12}.ai .s.fail{background:#b3261e}
+.ai .yn{display:flex;gap:12px;flex-wrap:wrap;align-items:center;position:sticky;bottom:0;background:var(--ivory);padding:16px 0 4px;margin-top:-6px;border-top:1px solid var(--line);z-index:2}.ai .yn .btn{min-width:150px}
+.ai .yn .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.ai .busy{display:flex;gap:14px;align-items:center;padding:18px;background:#fff;border:1px solid var(--line);margin:20px 0}
+.ai .scan{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);top:0;animation:scan 1.6s ease-in-out infinite}
+@keyframes scan{0%{top:0}50%{top:calc(100% - 3px)}100%{top:0}}
+@media(max-width:620px){.ai .cmp{grid-template-columns:1fr 1fr}.ai .pane .im{height:34vh}.ai h2{font-size:30px}}
+</style>
+<div class="ov" id="aiov" role="dialog" aria-modal="true" aria-label="AI photo check"><div class="sheet"><div class="ai" id="aiBody"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -975,7 +1001,8 @@ $('logoutBtn').onclick = () => logout();
 $('photoBtn').onclick = () => $('photoInput').click();
 $('photoInput').onchange = async e => {
   const f = e.target.files[0]; if (!f) return; e.target.value = '';
-  const data = await readFile(f); toast('Uploading photo…');
+  const data = await aiReview('profile', f); if (!data) return toast('Photo discarded — nothing was uploaded');
+  toast('Uploading photo…');
   const r = await api('/api/profile/upload', { method: 'POST', auth: true, body: { imageData: data } });
   if (r.success) { $('profileImg').style.visibility = ''; $('profileImg').src = cleanUrl(r.profileImage) + '?v=' + Date.now(); toast('Photo updated'); } else toast(r.error || 'Upload failed', true);
 };
@@ -1061,6 +1088,11 @@ async function renderDash() {
         <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn wine" id="wallBtn"><i class="fas fa-image"></i> Upload background photo</button>${S.wall ? '<button class="btn line" id="wallRm">Remove background</button>' : ''}</div>
         <input type="file" id="wallInput" accept="image/*" hidden>
         ${S.wall ? `<img src="${esc(S.wall)}" alt="Current background" style="margin-top:16px;width:100%;max-height:200px;object-fit:cover">` : ''}</div>
+      <div class="panel" style="max-width:640px;margin-bottom:20px"><h3 style="font-size:30px;margin-bottom:10px">AI face check</h3>
+        <p class="muted" style="margin-top:0">New photos of KC Jain are compared with approved reference photos, and anything that isn't him is blocked. <b id="refCount">Checking…</b></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn wine" id="refBtn"><i class="fas fa-user-check"></i> Add reference photo</button><button class="btn line" id="refClr">Remove all references</button></div>
+        <input type="file" id="refInput" accept="image/*" hidden>
+        <p class="muted" style="font-size:14px;margin:12px 0 0">Use clear, front-facing photos of KC Jain only. Two or three photos with different lighting make the check more reliable. Only a face fingerprint is stored, on your own server.</p></div>
       <div class="panel" style="max-width:640px;margin-bottom:20px"><h3 style="font-size:30px;margin-bottom:10px">Profile photo</h3><p class="muted" style="margin-top:0">Shown in the gold arch on the home page. A portrait (taller than wide) looks best.</p><button class="btn line" onclick="document.getElementById('photoInput').click()"><i class="fas fa-camera"></i> Upload new photo</button></div>
       <form class="panel" id="pwForm" style="max-width:560px;display:grid;gap:14px"><h3 style="font-size:26px">Change password</h3>
         <p class="muted" style="margin:0">Signed in as ${esc(S.user && S.user.email || '')}. Use at least 8 characters.</p>
@@ -1068,6 +1100,14 @@ async function renderDash() {
         <div><label for="pw-new">New password</label><input id="pw-new" type="password" required minlength="8" autocomplete="new-password"></div>
         <div><label for="pw-new2">Repeat new password</label><input id="pw-new2" type="password" required minlength="8" autocomplete="new-password"></div>
         <button class="btn" type="submit">Change password</button></form>`;
+    const refInfo = async () => { const r = await api('/api/photo/references', { auth: true }); $('refCount').textContent = r.available === false ? 'The AI check is not installed on the server yet.' : `${r.count || 0} reference photo${r.count === 1 ? '' : 's'} saved.${r.count ? '' : ' The first photo you approve becomes the reference.'}`; };
+    refInfo();
+    $('refBtn').onclick = () => $('refInput').click();
+    $('refInput').onchange = async e => { const f = e.target.files[0]; if (!f) return; e.target.value = ''; toast('Reading the face…');
+      const r = await api('/api/photo/references', { method: 'POST', auth: true, body: { imageData: await readFile(f) } });
+      if (r.success) { toast('Reference photo added'); refInfo(); } else toast(r.error || 'Could not add', true); };
+    $('refClr').onclick = async () => { if (!await ask('Remove all reference photos? The next approved photo will become the new reference.', 'Remove')) return;
+      await api('/api/photo/references', { method: 'DELETE', auth: true }); toast('References removed'); refInfo(); };
     $('wallBtn').onclick = () => $('wallInput').click();
     $('wallInput').onchange = async e => {
       const f = e.target.files[0]; if (!f) return; e.target.value = '';
@@ -1089,6 +1129,37 @@ async function renderDash() {
   }
 }
 
+
+/* ================= AI photo check: draft first, then Yes / No ================= */
+const AI_TITLES = { profile: 'KC Jain\'s photo', press: 'Press cutting', content: 'Article photo' };
+function aiReview(kind, file) {
+  return new Promise(async resolve => {
+    const original = await readFile(file);
+    const B = $('aiBody'); let choice = 'draft', result = null, draft = null;
+    const finish = v => { closeOv('aiov'); resolve(v); };
+    const paneHtml = (id, label, icon, src, scanning) => `<button type="button" class="pane ${choice === id ? 'on' : ''}" data-pane="${id}"><div class="im" style="position:relative">${src ? `<img src="${esc(src)}" alt="${esc(label)}">` : ''}${scanning ? '<div class="scan"></div>' : ''}</div><div class="lb"><span><i class="fas ${icon}"></i> ${label}</span><span class="tick"><i class="fas fa-check"></i></span></div></button>`;
+    const head = `<h2>AI photo check</h2><p class="sub">${esc(AI_TITLES[kind])} · ${esc(file.name)}. Nothing is uploaded until you press Yes.</p>`;
+    B.innerHTML = head + `<div class="cmp">${paneHtml('orig', 'Original', 'fa-image', original)}${paneHtml('draft', 'AI draft', 'fa-wand-magic-sparkles', original, true)}</div>
+      <div class="busy"><i class="fas fa-spinner fa-spin" style="color:var(--gold);font-size:22px"></i><span>Checking sharpness, lighting${kind === 'profile' ? ', the face and whether it is KC Jain' : kind === 'press' ? ' and the cutting\'s edges' : ''}…</span></div>`;
+    openOv('aiov');
+    result = await api('/api/photo/check', { method: 'POST', auth: true, body: { kind, imageData: original } });
+    if (!result.success) { B.innerHTML = head + `<div class="verdict fail"><i class="fas fa-circle-xmark"></i>${esc(result.error || 'The check could not run.')}</div><div class="yn"><button class="btn line" id="aiNo">Close</button></div>`; $('aiNo').onclick = () => finish(null); return; }
+    if (!result.available) { result = { verdict: 'warn', checks: [{ name: 'AI check', status: 'warn', detail: 'The AI check is not installed on the server, so only a preview is shown.' }] }; choice = 'orig'; }
+    draft = result.draft || null; if (!draft) choice = 'orig';
+    const V = { pass: ['fa-circle-check', 'Looks good. Press Yes to upload.'], warn: ['fa-triangle-exclamation', 'Usable, but read the notes below before pressing Yes.'], fail: ['fa-circle-xmark', 'Not accepted. Choose a different photo.'] }[result.verdict];
+    const render = () => {
+      B.innerHTML = head + `<div class="cmp">${paneHtml('orig', 'Original', 'fa-image', original)}${draft ? paneHtml('draft', kind === 'profile' ? 'AI draft · cropped &amp; enhanced' : kind === 'press' ? 'AI draft · straightened &amp; enhanced' : 'AI draft · enhanced', 'fa-wand-magic-sparkles', draft) : ''}</div>
+        <div class="verdict ${result.verdict}"><i class="fas ${V[0]}"></i><span>${V[1]}</span></div>
+        <ul class="checks">${result.checks.map(c => `<li><span class="s ${c.status}"><i class="fas fa-${c.status === 'pass' ? 'check' : c.status === 'warn' ? 'exclamation' : 'xmark'}"></i></span><span><b>${esc(c.name)}</b>${esc(c.detail)}</span></li>`).join('')}</ul>
+        <div class="yn"><button class="btn wine" id="aiYes" ${result.verdict === 'fail' ? 'disabled' : ''}><i class="fas fa-check"></i> Yes, ${kind === 'profile' ? 'upload' : 'use'} ${choice === 'draft' ? 'AI draft' : 'original'}</button><button class="btn line" id="aiNo"><i class="fas fa-xmark"></i> No, discard</button>
+        ${draft ? '<span class="muted" style="font-size:14px">Tap a picture to choose which version to use.</span>' : ''}</div>`;
+      B.querySelectorAll('[data-pane]').forEach(p => p.onclick = () => { choice = p.dataset.pane; render(); });
+      $('aiYes').onclick = () => finish(choice === 'draft' && draft ? draft : original);
+      $('aiNo').onclick = () => finish(null);
+    };
+    render();
+  });
+}
 /* ---------- media picker ---------- */
 function picker(id, { multiple, video, existing = [] }) {
   return `<div class="picker" id="${id}" data-multi="${multiple ? 1 : 0}">
@@ -1108,8 +1179,11 @@ document.addEventListener('change', async e => {
   for (const f of files) {
     const limit = isVid ? 100 : 10;
     if (f.size > limit * 1048576) { toast(`${f.name} is larger than ${limit} MB`, true); continue; }
-    const data = await readFile(f); const d = document.createElement('div'); d.className = 't';
-    d.dataset.name = f.name.replace(/[^\w.\-]/g, '_'); d._data = data;
+    const aiKind = !isVid && ({ 'f-nimg': 'press', 'f-imgs': 'content' })[pk.id];
+    const data = aiKind ? await aiReview(aiKind, f) : await readFile(f);
+    if (!data) { toast(`${f.name} discarded`); continue; }
+    const d = document.createElement('div'); d.className = 't';
+    d.dataset.name = (aiKind ? f.name.replace(/\.[^.]+$/, '') + '.jpg' : f.name).replace(/[^\w.\-]/g, '_'); d._data = data;
     d.innerHTML = (isVid ? `<i class="fas fa-film"></i>&nbsp;${esc(f.name.slice(0, 24))}` : `<img src="${data}" alt="">`) + '<span class="newb">New</span><button type="button" aria-label="Remove">&times;</button>';
     box.appendChild(d);
   }
@@ -1142,7 +1216,7 @@ function contentForm(it = {}) {
       <button type="button" data-cmd="formatBlock" data-arg="h3" aria-label="Heading"><i class="fas fa-heading"></i></button><button type="button" data-cmd="insertUnorderedList" aria-label="Bullet list"><i class="fas fa-list-ul"></i></button><button type="button" data-cmd="insertOrderedList" aria-label="Numbered list"><i class="fas fa-list-ol"></i></button>
       <button type="button" data-cmd="formatBlock" data-arg="blockquote" aria-label="Quote"><i class="fas fa-quote-left"></i></button><button type="button" data-cmd="createLink" aria-label="Link"><i class="fas fa-link"></i></button><button type="button" data-cmd="removeFormat" aria-label="Clear formatting"><i class="fas fa-eraser"></i></button>
     </div><div contenteditable="true" id="f-text" aria-label="Text">${sanitize(it.text || '')}</div></div><p class="muted" style="font-size:14px;margin:6px 0 0">Press Enter between paragraphs — photos are placed between them automatically.</p></div>
-    <div><label>Photos</label>${picker('f-imgs', { multiple: true, existing: imgs })}${it.id && imgs.length ? '<p class="muted" style="font-size:14px;margin:6px 0 0">Adding new photos replaces the current ones.</p>' : ''}</div>
+    <div><label>Photos <span class="muted" style="font-weight:500">· each photo is checked by AI first</span></label>${picker('f-imgs', { multiple: true, existing: imgs })}${it.id && imgs.length ? '<p class="muted" style="font-size:14px;margin:6px 0 0">Adding new photos replaces the current ones.</p>' : ''}</div>
     <div><label>Video (optional)</label>${picker('f-vid', { video: true, existing: vid ? [vid] : [] })}</div>`,
     async () => {
       if (!v('f-title')) return toast('Please add a title', true);
@@ -1163,7 +1237,7 @@ function newsForm(n = {}) {
   const img = cleanUrl(n.image_url);
   drawer(n.id ? 'Edit press cutting' : 'New press cutting', `
     <div class="fields">${field('f-paper', 'Newspaper', n.name || '')}${field('f-date', 'Publication date', n.date || todayStr(), 'date')}${field('f-head', 'Headline', n.title || '', 'text', 'class="full"')}${area('f-cap', 'Caption', n.caption || '', 'class="full"')}</div>
-    <div><label>Cutting image</label>${picker('f-nimg', { existing: img ? [img] : [] })}</div>`,
+    <div><label>Cutting image <span class="muted" style="font-weight:500">· checked and straightened by AI first</span></label>${picker('f-nimg', { existing: img ? [img] : [] })}</div>`,
     async () => {
       if (!v('f-paper')) return toast('Please add the newspaper name', true);
       const files = pickNew('f-nimg');

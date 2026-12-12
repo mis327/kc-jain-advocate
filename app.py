@@ -23,6 +23,14 @@ import smtplib
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 
+# AI photo checks (OpenCV, runs on this server). The site still works if OpenCV is not installed.
+try:
+    import ai_photo
+    AI_PHOTO = ai_photo.models_available()
+except Exception as _e:  # pragma: no cover
+    ai_photo = None
+    AI_PHOTO = False
+
 # Load settings from a .env file next to app.py (never commit .env; it is in .gitignore)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 try:
@@ -298,6 +306,16 @@ def init_db():
             )
         ''')
         
+        # Approved reference photos of KC Jain, stored as face fingerprints (128 numbers each)
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS face_refs (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                embedding TEXT NOT NULL,
+                source TEXT,
+                created_at TIMESTAMP
+            )
+        ''')
+
         # Activity log table
         cursor.execute('''
             CREATE TABLE IF NOT EXISTS activity_log (
@@ -3807,6 +3825,77 @@ def ping():
         ]
     })
 
+# ============ AI PHOTO CHECK ============
+def _session_user(token):
+    conn = sqlite3.connect(DATABASE)
+    row = conn.execute('SELECT user_id FROM sessions WHERE token = ? AND expires_at > ?', (token, time.time())).fetchone()
+    conn.close()
+    return row[0] if row else None
+
+def _face_refs():
+    conn = sqlite3.connect(DATABASE)
+    rows = conn.execute('SELECT embedding FROM face_refs').fetchall()
+    conn.close()
+    return [json.loads(r[0]) for r in rows]
+
+def _add_face_ref(image_bytes, source):
+    emb, msg = ai_photo.face_embedding_from_bytes(image_bytes)
+    if emb is None:
+        return False, msg
+    conn = sqlite3.connect(DATABASE)
+    conn.execute('INSERT INTO face_refs (embedding, source, created_at) VALUES (?, ?, ?)',
+                 (json.dumps([round(v, 6) for v in emb]), source, datetime.now().isoformat()))
+    conn.commit()
+    conn.close()
+    return True, 'ok'
+
+def _b64_bytes(data):
+    if ',' in data:
+        data = data.split(',', 1)[1]
+    return base64.b64decode(data)
+
+@app.route('/api/photo/check', methods=['POST'])
+def photo_check():
+    """AI check + enhanced draft. Body: {kind: profile|press|content, imageData}. Nothing is saved."""
+    if not _session_user(request.headers.get('Authorization', '').replace('Bearer ', '')):
+        return jsonify({'success': False, 'error': 'Invalid or expired token'}), 401
+    if not AI_PHOTO:
+        return jsonify({'success': True, 'available': False})
+    data = request.json or {}
+    kind = data.get('kind') if data.get('kind') in ('profile', 'press', 'content') else 'content'
+    try:
+        raw = _b64_bytes(data.get('imageData', ''))
+        if len(raw) > MAX_IMAGE_SIZE:
+            return jsonify({'success': False, 'error': 'Image is larger than 10 MB'}), 400
+        result = ai_photo.analyze(kind, raw, _face_refs() if kind == 'profile' else None)
+        result.update({'success': True, 'available': True, 'references': len(_face_refs())})
+        return jsonify(result)
+    except Exception as e:
+        app.logger.error(f"Photo check error: {e}")
+        return jsonify({'success': False, 'error': 'Could not analyse this image'}), 500
+
+@app.route('/api/photo/references', methods=['GET', 'POST', 'DELETE'])
+def photo_references():
+    """GET: how many reference photos. POST {imageData}: add one. DELETE: remove all."""
+    if not _session_user(request.headers.get('Authorization', '').replace('Bearer ', '')):
+        return jsonify({'success': False, 'error': 'Invalid or expired token'}), 401
+    if request.method == 'GET':
+        return jsonify({'success': True, 'available': AI_PHOTO, 'count': len(_face_refs())})
+    if request.method == 'DELETE':
+        conn = sqlite3.connect(DATABASE)
+        conn.execute('DELETE FROM face_refs')
+        conn.commit()
+        conn.close()
+        app.logger.info("Face reference photos cleared")
+        return jsonify({'success': True, 'count': 0})
+    if not AI_PHOTO:
+        return jsonify({'success': False, 'error': 'AI photo check is not installed on the server'}), 400
+    ok, msg = _add_face_ref(_b64_bytes((request.json or {}).get('imageData', '')), 'manual')
+    if not ok:
+        return jsonify({'success': False, 'error': msg}), 400
+    app.logger.info("Face reference photo added")
+    return jsonify({'success': True, 'count': len(_face_refs())})
+
 # ============ SITE IMAGES (e.g. home page background wallpaper) ============
 SITE_IMAGE_KEYS = {'hero_background'}
 
@@ -3881,6 +3970,17 @@ def upload_profile_image():
         
         # Decode image
         image_bytes = base64.b64decode(image_data)
+
+        # AI check: refuse photos that fail (no face, blurry, or not KC Jain) even if the page is bypassed
+        first_reference = False
+        if AI_PHOTO:
+            refs = _face_refs()
+            report = ai_photo.analyze('profile', image_bytes, refs)
+            if report['verdict'] == 'fail':
+                conn.close()
+                reasons = '; '.join(c['detail'] for c in report['checks'] if c['status'] == 'fail')
+                return jsonify({'success': False, 'error': 'Photo not accepted: ' + reasons}), 422
+            first_reference = not refs
         
         # Generate unique filename
         filename = f"profile_{uuid.uuid4().hex}.jpg"
@@ -3960,6 +4060,10 @@ def upload_profile_image():
         
         conn.commit()
         conn.close()
+
+        # The first approved photo becomes the reference for future face checks
+        if AI_PHOTO and first_reference:
+            _add_face_ref(image_bytes, 'first approved profile photo')
         
         return jsonify({
             'success': True,
