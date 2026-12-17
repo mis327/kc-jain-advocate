@@ -9,6 +9,7 @@ import base64
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
 import qrcode
+import qrcode.image.svg as qrcode_svg
 from io import BytesIO
 import re
 import hashlib
@@ -365,6 +366,19 @@ def init_db():
         
         conn.commit()
         
+        # Tree page template fields (added Dec 2026). Existing rows keep NULL and the page falls back
+        # to what the description itself states, so nothing is invented.
+        try:
+            cursor.execute("PRAGMA table_info(qr_data)")
+            qr_cols = [c[1] for c in cursor.fetchall()]
+            for col in ('common_name', 'local_name', 'family', 'references_text'):
+                if col not in qr_cols:
+                    cursor.execute(f"ALTER TABLE qr_data ADD COLUMN {col} TEXT")
+                    app.logger.info(f"Added {col} column to qr_data")
+            conn.commit()
+        except Exception as e:
+            app.logger.warning(f"Error altering qr_data table: {e}")
+
         # Insert default admin user if not exists (password: admin123)
         cursor.execute("SELECT * FROM admin_users WHERE email = 'kcjain@gmail.com'")
         if not cursor.fetchone():
@@ -472,6 +486,7 @@ def init_db():
         
         conn.commit()
         repair_windows_paths(conn)
+        apply_photo_labels(conn)
         conn.close()
         app.logger.info("Database initialized successfully")
         
@@ -507,6 +522,106 @@ def repair_windows_paths(conn):
     conn.commit()
     if fixed:
         app.logger.info(f"Repaired {fixed} file path(s) that contained Windows backslashes")
+
+
+def apply_photo_labels(conn):
+    """One-time, non-destructive: add a 'category' (tree / flower / leaf / fruit / bark / other) to
+    existing tree photos from photo_labels.json, so each photo appears in the matching section of
+    the tree page. Photos that already have a category are never changed."""
+    path = os.path.join(BASE_DIR, 'photo_labels.json')
+    if not os.path.exists(path):
+        return
+    try:
+        spec = json.load(open(path, encoding='utf-8'))
+        version = spec.get('version', '1')
+        cur = conn.cursor()
+        done = cur.execute("SELECT value FROM settings WHERE key = 'photo_labels_applied'").fetchone()
+        if done and done[0] == version:
+            return
+        labels = spec.get('labels', {})
+        changed = 0
+        for row_id, raw in cur.execute("SELECT id, tree_image_urls FROM qr_data WHERE tree_image_urls IS NOT NULL AND tree_image_urls != ''").fetchall():
+            try:
+                imgs = json.loads(raw)
+            except Exception:
+                continue
+            touched = False
+            for im in imgs if isinstance(imgs, list) else []:
+                if isinstance(im, dict) and not im.get('category') and labels.get(im.get('url')):
+                    im['category'] = labels[im['url']]
+                    touched = True
+            if touched:
+                cur.execute("UPDATE qr_data SET tree_image_urls = ? WHERE id = ?", (json.dumps(imgs, ensure_ascii=False), row_id))
+                changed += 1
+        now = datetime.now().isoformat()
+        if done:
+            cur.execute("UPDATE settings SET value = ?, updated_at = ? WHERE key = 'photo_labels_applied'", (version, now))
+        else:
+            cur.execute("INSERT INTO settings (key, value, updated_at, description, type, group_name) VALUES ('photo_labels_applied', ?, ?, 'Photo category labels applied', 'string', 'system')", (version, now))
+        conn.commit()
+        app.logger.info(f"Photo categories added to {changed} tree(s)")
+    except Exception as e:
+        app.logger.error(f"Photo label migration failed: {e}")
+
+
+PHOTO_CATEGORIES = {'tree', 'flower', 'leaf', 'fruit', 'bark', 'other'}
+
+def _photo_meta(src):
+    """Category, caption and photo credit sent by the admin form for one photo."""
+    meta = {}
+    if not isinstance(src, dict):
+        return meta
+    if src.get('category') in PHOTO_CATEGORIES:
+        meta['category'] = src['category']
+    for key in ('caption', 'credit'):
+        if isinstance(src.get(key), str):
+            meta[key] = src[key].strip()[:300]
+    return meta
+
+def _save_tree_files(files):
+    """Save uploaded tree photos/video. Returns (images aligned with files, video_url, failed names)."""
+    saved_images, video_url, failed = [], None, []
+    for file_data in files:
+        filename = file_data.get('name', f"tree_{uuid.uuid4().hex}")
+        saved = save_base64_file(file_data.get('data', ''), filename)
+        if not saved:
+            failed.append(filename)
+            saved_images.append(None)
+            continue
+        if saved.get('type') == 'image':
+            img = {'url': saved['url'], 'thumbnail': saved.get('thumbnail', saved['url']),
+                   'size': saved.get('size', 0), 'dimensions': saved.get('dimensions', None)}
+            img.update(_photo_meta(file_data))
+            saved_images.append(img)
+        else:
+            saved_images.append(None)
+            if saved.get('type') == 'video':
+                video_url = saved['url']
+    return saved_images, video_url, failed
+
+def _order_tree_images(spec, existing_images, saved_images):
+    """Build the final photo list from the form's 'images' list: each entry is {url} for a photo
+    that is already saved or {file: n} for the n-th uploaded file, plus category/caption/credit."""
+    by_url = {im.get('url'): dict(im) for im in existing_images if isinstance(im, dict)}
+    out = []
+    for entry in spec:
+        if not isinstance(entry, dict):
+            continue
+        if entry.get('url') in by_url:
+            im = by_url[entry['url']]
+        elif isinstance(entry.get('file'), int) and 0 <= entry['file'] < len(saved_images) and saved_images[entry['file']]:
+            im = saved_images[entry['file']]
+        else:
+            continue
+        im.update(_photo_meta(entry))
+        out.append(im)
+    return out
+
+def _tree_id_taken(cursor, tree_id, own_id=None):
+    if not tree_id:
+        return None
+    row = cursor.execute("SELECT id FROM qr_data WHERE tree_id = ? AND status = 'Active' AND id != ?", (tree_id, own_id or '')).fetchone()
+    return row[0] if row else None
 
 
 def _make_placeholder(path, size, lines):
@@ -2929,30 +3044,19 @@ def generate_qr():
         
         qr_id = f"TREE-{uuid.uuid4().hex[:8].upper()}"
         now = datetime.now().isoformat()
+
+        conn = sqlite3.connect(DATABASE)
+        taken = _tree_id_taken(conn.cursor(), (qr_data.get('treeId') or '').strip())
+        conn.close()
+        if taken:
+            return jsonify({'success': False, 'error': f"Tree ID {qr_data.get('treeId')} is already used by another tree"}), 409
         
-        tree_images = []
-        tree_video_url = ''
-        failed_files = []
-        
-        # Process uploaded files
-        for file_data in files:
-            filename = file_data.get('name', f"tree_{uuid.uuid4().hex}")
-            file_type = file_data.get('type', '')
-            base64_data = file_data.get('data', '')
-            
-            saved_file = save_base64_file(base64_data, filename)
-            if not saved_file:
-                failed_files.append(filename)
-            if saved_file:
-                if saved_file.get('type') == 'image':
-                    tree_images.append({
-                        'url': saved_file['url'],
-                        'thumbnail': saved_file.get('thumbnail', saved_file['url']),
-                        'size': saved_file.get('size', 0),
-                        'dimensions': saved_file.get('dimensions', None)
-                    })
-                elif saved_file.get('type') == 'video':
-                    tree_video_url = saved_file['url']
+        saved_images, new_video, failed_files = _save_tree_files(files)
+        tree_video_url = new_video or ''
+        if isinstance(qr_data.get('images'), list):
+            tree_images = _order_tree_images(qr_data['images'], [], saved_images)
+        else:
+            tree_images = [im for im in saved_images if im]
         
         # ========== FIXED: Store URL in QR code that points to tree viewer page ==========
         # This makes QR code smaller and allows displaying images/videos properly
@@ -3001,7 +3105,7 @@ def generate_qr():
             qr_code_url = f'/uploads/qrcodes/{qr_filename}'
         
         # Save to database
-        tree_images_json = json.dumps(tree_images) if tree_images else ''
+        tree_images_json = json.dumps(tree_images, ensure_ascii=False) if tree_images else ''
         
         conn = sqlite3.connect(DATABASE)
         cursor = conn.cursor()
@@ -3014,8 +3118,8 @@ def generate_qr():
              watering_schedule, qr_code_url, tree_image_urls, tree_video_url,
              created_date, updated_date, status, qr_style, tree_age_years,
              tree_age_months, girth_size, canopy_size, soil_type,
-             watering_frequency, special_notes)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             watering_frequency, special_notes, common_name, local_name, family, references_text)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ''', (
             qr_id,
             qr_data.get('treeId', ''),
@@ -3045,7 +3149,11 @@ def generate_qr():
             qr_data.get('canopySize', ''),
             qr_data.get('soilType', ''),
             qr_data.get('wateringFrequency', ''),
-            qr_data.get('specialNotes', '')
+            qr_data.get('specialNotes', ''),
+            qr_data.get('commonName', ''),
+            qr_data.get('localName', ''),
+            qr_data.get('family', ''),
+            qr_data.get('referencesText', '')
         ))
         
         conn.commit()
@@ -3119,25 +3227,16 @@ def update_qr(qr_id):
         if not existing:
             return jsonify({'success': False, 'error': 'QR data not found'}), 404
         
-        tree_images = []
+        new_tree_id = (qr_data.get('treeId') or '').strip()
+        if new_tree_id and new_tree_id != existing['tree_id'] and _tree_id_taken(cursor, new_tree_id, qr_id):
+            conn.close()
+            return jsonify({'success': False, 'error': f"Tree ID {new_tree_id} is already used by another tree"}), 409
+
         tree_video_url = existing['tree_video_url'] if existing else ''
-        
-        # Process new uploaded files
-        for file_data in files:
-            filename = file_data.get('name', f"tree_{uuid.uuid4().hex}")
-            file_type = file_data.get('type', '')
-            base64_data = file_data.get('data', '')
-            
-            saved_file = save_base64_file(base64_data, filename)
-            if saved_file:
-                if saved_file.get('type') == 'image':
-                    tree_images.append({
-                        'url': saved_file['url'],
-                        'thumbnail': saved_file.get('thumbnail', saved_file['url']),
-                        'size': saved_file.get('size', 0)
-                    })
-                elif saved_file.get('type') == 'video':
-                    tree_video_url = saved_file['url']
+        saved_images, new_video, failed_files = _save_tree_files(files)
+        if new_video:
+            tree_video_url = new_video
+        tree_images = [im for im in saved_images if im]
         
         # Existing photos: if the admin form sends 'keepImages' (list of URLs still shown in the
         # edit preview) keep exactly those, in that order, before the new uploads. Otherwise
@@ -3151,7 +3250,9 @@ def update_qr(qr_id):
             except Exception:
                 pass
         keep = qr_data.get('keepImages')
-        if isinstance(keep, list):
+        if isinstance(qr_data.get('images'), list):
+            tree_images = _order_tree_images(qr_data['images'], existing_images, saved_images)
+        elif isinstance(keep, list):
             by_url = {img.get('url'): img for img in existing_images if isinstance(img, dict)}
             tree_images = [by_url[u] for u in keep if u in by_url] + tree_images
         elif not tree_images:
@@ -3160,10 +3261,15 @@ def update_qr(qr_id):
             tree_video_url = ''
         
         # Convert tree images to JSON
-        tree_images_json = json.dumps(tree_images) if tree_images else ''
+        tree_images_json = json.dumps(tree_images, ensure_ascii=False) if tree_images else ''
+        ex_keys = existing.keys()
         
         cursor.execute('''
             UPDATE qr_data SET
+                common_name = ?,
+                local_name = ?,
+                family = ?,
+                references_text = ?,
                 tree_id = ?,
                 tree_name = ?,
                 scientific_name = ?,
@@ -3190,6 +3296,10 @@ def update_qr(qr_id):
                 special_notes = ?
             WHERE id = ?
         ''', (
+            qr_data.get('commonName', existing['common_name'] if 'common_name' in ex_keys else ''),
+            qr_data.get('localName', existing['local_name'] if 'local_name' in ex_keys else ''),
+            qr_data.get('family', existing['family'] if 'family' in ex_keys else ''),
+            qr_data.get('referencesText', existing['references_text'] if 'references_text' in ex_keys else ''),
             qr_data.get('treeId') or existing['tree_id'],
             qr_data.get('treeName', existing['tree_name']),
             qr_data.get('scientificName', existing['scientific_name']),
@@ -3236,6 +3346,7 @@ def update_qr(qr_id):
             'success': True,
             'message': 'QR data updated successfully',
             'qrId': qr_id,
+            'failedFiles': failed_files,
             'timestamp': now
         })
         
@@ -3295,6 +3406,31 @@ def delete_qr(qr_id):
         app.logger.error(f"Error deleting QR {qr_id}: {e}")
         app.logger.error(traceback.format_exc())
         return jsonify({'success': False, 'error': str(e)}), 500
+
+@app.route('/api/qr/<qr_id>/code.svg', methods=['GET'])
+@app.route('/api/qr/<qr_id>/code.png', methods=['GET'])
+def qr_code_image(qr_id):
+    """Plain black-on-white QR code for a tree, encoding exactly the address printed on the
+    existing tags: {PUBLIC_BASE_URL}/tree-viewer.html?id=<id>. Used by the QR identification card."""
+    conn = sqlite3.connect(DATABASE)
+    row = conn.execute("SELECT id FROM qr_data WHERE id = ? AND status = 'Active'", (qr_id,)).fetchone()
+    conn.close()
+    if not row:
+        return jsonify({'error': 'Tree not found'}), 404
+    url = f"{PUBLIC_BASE_URL}/tree-viewer.html?id={qr_id}"
+    qr = qrcode.QRCode(version=None, error_correction=qrcode.constants.ERROR_CORRECT_M, box_size=20, border=4)
+    qr.add_data(url)
+    qr.make(fit=True)
+    if request.path.endswith('.svg'):
+        img = qr.make_image(image_factory=qrcode_svg.SvgPathFillImage)
+        buf = BytesIO()
+        img.save(buf)
+        svg = buf.getvalue().decode('utf-8')
+        return app.response_class(svg, mimetype='image/svg+xml')
+    img = qr.make_image(fill_color='black', back_color='white')
+    buf = BytesIO()
+    img.save(buf, 'PNG')
+    return app.response_class(buf.getvalue(), mimetype='image/png')
 
 @app.route('/api/qr/scan/<qr_id>', methods=['POST'])
 def increment_qr_scan(qr_id):

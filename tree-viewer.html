@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,55 +7,23 @@
 <title>Tree - KC Jain Tree Plantation</title>
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Manrope:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@600&family=Noto+Serif:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
-:root{--night:#0e0809;--wine:#7A1E2C;--gold:#C8A464;--gold2:#e6cf9a;--ivory:#F7F2EA;--ink:#1d1215;--muted:#55474b;--line:#e5dacb;--dline:rgba(200,164,100,.25)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--night);color:var(--ink);font:17.5px/1.8 Manrope,system-ui,sans-serif}
-h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.08;margin:0}
-.page{max-width:900px;margin:0 auto;background:var(--ivory);min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.5)}
-.hero{position:relative;min-height:300px;background:linear-gradient(150deg,#2a0d14,#0e0809);color:#fff;display:flex;align-items:flex-end;overflow:hidden}
-.hero.ph{min-height:min(78vh,600px);cursor:zoom-in}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 18s ease-out both}
-@keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,8,9,.15) 25%,rgba(14,8,9,.92));pointer-events:none}
-.hero .tx{position:relative;z-index:1;padding:30px clamp(20px,5vw,48px) 34px;width:100%;animation:up 1s .2s ease both}
-@keyframes up{from{opacity:0;transform:translateY(24px)}}
-.kick{display:inline-flex;gap:10px;align-items:center;color:var(--gold2);font-weight:600;font-size:14px}.kick::before{content:'';width:28px;height:1px;background:currentColor}
-.hero h1{font-size:clamp(46px,9vw,84px);font-weight:500;margin:10px 0 4px;text-transform:capitalize}
-.hero .sci{font:italic 500 24px 'Cormorant Garamond',serif;color:#eadbc6}
-.body{padding:26px clamp(20px,5vw,48px) 50px}
-.actions{display:flex;gap:10px;margin:0 0 26px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 14px;border:1px solid transparent;font:700 15px Manrope,sans-serif;cursor:pointer;background:var(--wine);color:#fff;flex:1 1 0;white-space:nowrap;text-decoration:none;transition:.25s}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}.btn.line{background:#fff;color:var(--ink);border-color:var(--line)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 30px}
-.fact{background:#fff;padding:14px 16px;font-size:13.5px;color:var(--muted)}.fact b{display:block;font:600 24px 'Cormorant Garamond',serif;color:var(--ink);margin-top:2px;word-break:break-word}
-h2.sec{font-size:36px;color:var(--ink);margin:34px 0 14px;display:flex;align-items:center;gap:16px}h2.sec::after{content:'';flex:1;height:1px;background:var(--line)}
-.story{color:#2b2023}.story p{margin:0 0 18px}
-.story .sh{font-size:26px;color:var(--wine);margin:24px 0 10px}
-.pts{margin:0 0 20px;padding:0;list-style:none}.pts li{position:relative;padding:0 0 0 30px;margin:0 0 10px}
-ul.pts li::before{content:'';position:absolute;left:4px;top:.72em;width:9px;height:9px;transform:rotate(45deg);background:var(--gold)}
-ol.pts{counter-reset:n}ol.pts li{counter-increment:n}ol.pts li::before{content:counter(n);position:absolute;left:0;top:.15em;width:22px;height:22px;border-radius:50%;background:var(--wine);color:#fff;font:700 12px/22px Manrope;text-align:center}
-figure{margin:28px 0;cursor:zoom-in;overflow:hidden}figure img{width:100%;display:block;transition:transform .8s}figure:hover img{transform:scale(1.04)}
-.ph-w img{max-height:520px;object-fit:cover}
-@media(min-width:680px){.ph-s{width:44%;margin:6px 0 16px}.ph-s.r{float:right;margin-left:28px}.ph-s.l{float:left;margin-right:28px}.ph-s img{aspect-ratio:4/5;object-fit:cover}}
-.clr{clear:both}
-.care{background:#fff;border:1px solid var(--line)}.care div{display:flex;justify-content:space-between;gap:16px;padding:13px 18px;border-bottom:1px solid var(--line)}.care div:last-child{border:0}.care span:first-child{color:var(--muted)}.care span:last-child{font-weight:700;text-align:right}
-.note{background:#fff;border-left:3px solid var(--gold);padding:18px 22px;margin:26px 0;white-space:pre-wrap}.note b{display:block;color:var(--wine);margin-bottom:4px}
-.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;transition:transform .5s}.gal img:hover{transform:scale(1.03)}.gal.g2 img{aspect-ratio:4/5}.gal img:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/9}
-video{width:100%;background:#000;display:block}
-.qr{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--night);color:#efe6da;padding:22px;margin-top:34px}.qr img{width:110px;background:#fff;padding:6px}
-footer{text-align:center;padding:30px 20px 44px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}footer b{color:var(--ink)}
-.state{text-align:center;padding:120px 24px;color:#efe6da}.state h3{font-size:40px;margin-bottom:8px}
-.spin{width:46px;height:46px;margin:0 auto 18px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--gold);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
-.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--night);color:#fff;border:1px solid var(--dline);padding:13px 20px;z-index:300;display:none}.toast.on{display:block}
-.rvjs .rv{opacity:0;transform:scale(.94) translateY(22px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.rvjs .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{margin:0;background:#0e0809;color:#1d1215;font:17px/1.8 'Noto Sans Devanagari',Manrope,system-ui,sans-serif}
+.page{max-width:920px;margin:0 auto;background:#F7F2EA;min-height:100vh;box-shadow:0 0 80px rgba(0,0,0,.5)}
+footer{text-align:center;padding:28px 20px 44px;color:#6a5a5e;font:15px Manrope,sans-serif;border-top:1px solid #e5dacb}footer b{color:#1d1215}
+.state{text-align:center;padding:120px 24px;color:#efe6da;font-family:Manrope,sans-serif}.state h3{font:600 38px 'Cormorant Garamond',serif;margin:0 0 8px}
+.spin{width:46px;height:46px;margin:0 auto 18px;border:3px solid rgba(255,255,255,.15);border-top-color:#C8A464;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#0e0809;color:#fff;border:1px solid rgba(200,164,100,.3);padding:13px 20px;z-index:300;display:none;font-family:Manrope,sans-serif}.toast.on{display:block}
+.rvjs .rv{opacity:0;transform:scale(.95) translateY(20px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}.rvjs .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rvjs .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="page" id="page"><div class="state"><div class="spin"></div>Loading tree information…</div></div>
+<div class="page"><div id="tree"><div class="state"><div class="spin"></div>Loading tree information…</div></div>
+<footer><b>KC Jain</b> · Advocate, Supreme Court of India<br>Tree plantation initiative · <a href="/#trees" style="color:#7A1E2C">All trees</a></footer></div>
 <div class="toast" id="toast" role="status"></div>
 <script>
 /* ===== Shared by index.html and tree-viewer.html: story layout, zoomable lightbox, tree PDF/print ===== */
@@ -245,7 +213,8 @@ const KJ = (() => {
       <div class="kjft">Generated ${esc(fmt(new Date().toISOString()))} · KC Jain Tree plantation initiative</div></div>`;
   }
   function loadScript(src) { return new Promise((ok, bad) => { if (window.html2pdf) return ok(); const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = bad; document.head.appendChild(s); }); }
-  const waitImgs = el => Promise.all([...el.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+  const waitImgs = el => { el.querySelectorAll('img[loading]').forEach(i => i.removeAttribute('loading'));
+    return Promise.race([Promise.all([...el.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; }))), new Promise(r => setTimeout(r, 20000))]); };
   async function treePdf(t, photos, qrUrl, pageUrl, note) {
     note && note('Preparing PDF…');
     await loadScript('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js');
@@ -270,61 +239,488 @@ const KJ = (() => {
     await waitImgs(pr);
     try { window.print(); } catch (e) { note && note('Printing is blocked here — use Download PDF instead', true); }
   }
-  return { esc, textToBlocks, htmlToBlocks, weave, rest, open, close, reveal, treeDoc, treePdf, treePrint };
+  /* Generic PDF / print of an already-built document (used by the tree page template) */
+  async function pdfHtml(html, name, note) {
+    note && note('Preparing PDF…');
+    await loadScript('https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.1/dist/html2pdf.bundle.min.js');
+    const holder = document.createElement('div'); holder.style.cssText = 'position:absolute;left:-10000px;top:0;width:794px;pointer-events:none';
+    holder.innerHTML = html.replace(/\sloading="lazy"/g, ''); document.body.appendChild(holder);
+    try { await document.fonts.ready; } catch (e) {}
+    await waitImgs(holder);
+    try {
+      const blob = await window.html2pdf().set({ margin: [6, 0, 8, 0], filename: name, image: { type: 'jpeg', quality: .9 }, html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollX: 0, scrollY: 0, windowWidth: 820 }, jsPDF: { unit: 'mm', format: 'a4' }, pagebreak: { mode: ['css', 'legacy'], avoid: ['p', 'li', 'tr', 'h2', 'h3', 'h4', 'figure', '.tp-note', '.qrfoot'] } }).from(holder.firstElementChild).outputPdf('blob');
+      const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+      if (dl) await dl.save({ filename: name, data: blob });
+      else { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000); }
+      note && note('PDF downloaded');
+    } catch (e) { note && note(e && e.code === 'declined' ? 'Download cancelled' : 'Could not create the PDF', true); }
+    finally { holder.remove(); }
+  }
+  async function printHtml(html, note) {
+    let pr = document.getElementById('kjprint');
+    if (!pr) { pr = document.createElement('div'); pr.id = 'kjprint'; document.body.appendChild(pr);
+      const st = document.createElement('style'); st.textContent = '#kjprint{display:none}@media print{@page{size:A4;margin:8mm}body>*{display:none!important}body>#kjprint{display:block!important}#kjprint .tpdoc{width:auto}}'; document.head.appendChild(st); }
+    pr.innerHTML = html.replace(/\sloading="lazy"/g, '');
+    await waitImgs(pr);
+    try { window.print(); } catch (e) { note && note('Printing is blocked here — use Download PDF instead', true); }
+  }
+  return { esc, textToBlocks, htmlToBlocks, weave, rest, pdfHtml, printHtml, open, close, reveal, treeDoc, treePdf, treePrint };
+})();
+
+</script>
+<script>
+/* ===== TreePage: one template for every tree (QR page, website, PDF, admin preview, QR card) =====
+   Needs KJ (story.js) for the lightbox, reveal animation and PDF/print helpers. */
+const TP = (() => {
+  const esc = v => v == null ? '' : String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clean = u => { if (!u || typeof u !== 'string') return ''; u = u.replace(/\\/g, '/').trim(); return (u.startsWith('/uploads/') || /^(https?:|data:image\/|data:video\/|blob:)/i.test(u)) ? u : ''; };
+  const DEV = /[\u0900-\u097F]/;
+  const EMO = /^(?:[\u2190-\u21FF\u2300-\u23FF\u2460-\u24FF\u25A0-\u27BF\u2900-\u297F\u2B00-\u2BFF\u3030\u303D\u3297\u3299\u00A9\u00AE\u203C\u2049\u2122\u2139]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|\uD83E[\uDD00-\uDFFF]|[\uFE0F\u200D\u20E3]|\uDB40[\uDC20-\uDC7F])+/;
+
+  /* ---------- photo categories ---------- */
+  const CATS = {
+    tree:   { en: 'Full tree', hi: 'पूरा वृक्ष', icon: 'fa-tree' },
+    flower: { en: 'Flowers', hi: 'फूल', icon: 'fa-fan' },
+    leaf:   { en: 'Leaves', hi: 'पत्तियाँ', icon: 'fa-leaf' },
+    fruit:  { en: 'Fruits & seeds', hi: 'फल और बीज', icon: 'fa-apple-whole' },
+    bark:   { en: 'Trunk & bark', hi: 'तना और छाल', icon: 'fa-grip-lines-vertical' },
+    other:  { en: 'Other', hi: 'अन्य', icon: 'fa-image' }
+  };
+  const ORDER = ['tree', 'flower', 'leaf', 'fruit', 'bark', 'other'];
+  const nb = '(?<![\\u0900-\\u097F])';           // "not inside another Devanagari word"
+  const KEY = {
+    facts:  new RegExp('quick facts|at a glance|' + nb + 'एक नज़र|' + nb + 'एक नजर|' + nb + 'संक्षिप्त परिचय', 'i'),
+    flower: new RegExp('flower|bloom|blossom|inflorescence|' + nb + 'फूल|' + nb + 'पुष्प|' + nb + 'बहार|' + nb + 'मंजरी', 'i'),
+    leaf:   new RegExp('\\bleaf|\\bleaves|foliage|' + nb + 'पत्ती|' + nb + 'पत्तियाँ|' + nb + 'पत्तियां|' + nb + 'पत्ते|' + nb + 'पर्ण', 'i'),
+    fruit:  new RegExp('fruit|seed|\\bpods?\\b|\\bcones?\\b|' + nb + 'फल|' + nb + 'बीज|' + nb + 'फली|' + nb + 'फलियाँ|' + nb + 'फलियां|' + nb + 'शंकु', 'i'),
+    bark:   new RegExp('\\bbark|trunk|\\bwood|timber|' + nb + 'तना|' + nb + 'तने|' + nb + 'छाल|' + nb + 'लकड़ी|' + nb + 'काष्ठ', 'i'),
+    tree:   new RegExp('characteristic|identification|appearance|structure|\\bshape\\b|' + nb + 'बनावट|' + nb + 'पहचान|' + nb + 'स्वरूप', 'i'),
+    refs:   new RegExp('reference|sources?\\b|credits?\\b|' + nb + 'संदर्भ|' + nb + 'स्रोत', 'i')
+  };
+  const catsOf = h => ['flower', 'leaf', 'fruit', 'bark', 'tree'].filter(c => KEY[c].test(h));
+
+  /* ---------- names ---------- */
+  function names(t) {
+    const raw = String(t.tree_name || '').replace(EMO, '').trim();
+    let hindi = raw, sci = '', tag = '';
+    const m = raw.match(/^(.*?)\s*\(([^()]+)\)\s*(.*)$/s);
+    if (m) { hindi = m[1].trim(); if (!DEV.test(m[2])) sci = m[2].trim(); tag = m[3].trim(); }
+    let s = String(t.scientific_name || '').replace(EMO, '').trim();
+    if (s && !DEV.test(s)) sci = s.replace(/^\(|\)$/g, '').trim(); else if (!sci && s) { const p = s.match(/\(([^()]+)\)/); if (p && !DEV.test(p[1])) sci = p[1].trim(); }
+    hindi = hindi.replace(/\s{2,}/g, ' ').trim() || raw || 'Tree';
+    return { display: hindi, common: (t.common_name || '').trim(), local: (t.local_name || '').trim(), sci, family: (t.family || '').trim(), tagline: tag, id: t.tree_id || t.id };
+  }
+
+  /* ---------- inline formatting (input is escaped first) ---------- */
+  function inline(s) {
+    let h = esc(s);
+    h = h.replace(/`([^`]+)`/g, '<code>$1</code>');
+    h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, a, u) => `<a href="${u}" target="_blank" rel="noopener">${a}</a>`);
+    h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/__(.+?)__/g, '<strong>$1</strong>');
+    h = h.replace(/(^|[^\w*])\*(?!\s)([^*]+?)\*(?!\w)/g, '$1<em>$2</em>').replace(/(^|[^\w])_(?!\s)([^_]+?)_(?!\w)/g, '$1<em>$2</em>');
+    return h;
+  }
+  // "🔴 Label: text" -> emoji marker + bold label
+  function labelled(s) {
+    const em = (s.match(EMO) || [''])[0]; let rest = s.slice(em.length).trim();
+    const m = rest.match(/^(\*\*)?([^:：*]{1,70}?)(\*\*)?\s*[:：]\s*(\*\*)?\s*(.*)$/s);
+    let body;
+    if (m && !/^https?$/i.test(m[2])) body = `<strong>${inline(m[2].replace(/\*\*/g, ''))}:</strong> ${inline(m[5])}`;
+    else body = inline(rest);
+    return { em, body };
+  }
+  const plain = s => String(s).replace(/\*\*|__|`/g, '').replace(/(^|\s)[*_]([^*_]+)[*_]/g, '$1$2').trim();
+
+  /* ---------- parse description (Markdown, or pasted text with emoji headings and tab tables) ---------- */
+  function parse(text) {
+    const lines = String(text || '').replace(/\r\n?/g, '\n').replace(/\u00A0/g, ' ').split('\n');
+    const out = []; let i = 0;
+    const isBlank = l => !l.trim();
+    const isPipe = l => /^\s*\|.*\|\s*$/.test(l);
+    const isSep = l => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(l);
+    const isTab = l => l.includes('\t') && l.split('\t').filter(x => x.trim()).length >= 2;
+    const isUl = l => /^\s*[-*•]\s+/.test(l);
+    const isOl = l => /^\s*\d{1,3}[.)]\s+/.test(l);
+    const isMdH = l => /^\s*#{1,6}\s+\S/.test(l);
+    const isHr = l => /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l);
+    const emoLabel = l => EMO.test(l.trim()) && /^[^:：]{1,80}[:：]/.test(l.trim().replace(/\*\*/g, '')) && l.trim().replace(/\*\*/g, '').replace(/[:：]\s*$/, '').length > 0;
+    const isBoldHead = l => /^\s*\*\*[^*]{2,90}\*\*\s*[:：]?\s*$/.test(l);
+    const isEmoBold = l => { const s = l.trim(); const em = (s.match(EMO) || [''])[0]; return !!em && /^\*\*[^*]{2,100}\*\*\s*[:：]?\s*$/.test(s.slice(em.length).trim()); };
+    const emoHeadLike = l => { const s = l.trim(); return EMO.test(s) && !/[:：]/.test(s) && s.length <= 100 && !/[।.!?]$/.test(s); };
+    const isEmoHead = (l, next) => { const s = l.trim(); return EMO.test(s) && !/[:：]/.test(s) && s.length <= 100 && !/[।.!?]$/.test(s) && next !== undefined; };
+    while (i < lines.length) {
+      const l = lines[i];
+      if (isBlank(l)) { i++; continue; }
+      if (isHr(l)) { out.push({ t: 'hr' }); i++; continue; }
+      if (isMdH(l)) { const m = l.trim().match(/^(#{1,6})\s+(.*)$/); out.push({ t: 'h', lv: m[1].length, text: m[2].replace(/\s*#+\s*$/, '') }); i++; continue; }
+      if (isPipe(l)) {
+        const rows = []; while (i < lines.length && (isPipe(lines[i]) || isSep(lines[i]))) { if (!isSep(lines[i])) rows.push(lines[i].trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim())); i++; }
+        out.push({ t: 'table', rows, head: rows.length > 1 }); continue;
+      }
+      if (isTab(l)) {
+        const rows = []; while (i < lines.length && (isTab(lines[i]) || (isBlank(lines[i]) && i + 1 < lines.length && isTab(lines[i + 1])))) { if (!isBlank(lines[i])) rows.push(lines[i].split('\t').map(c => c.trim()).filter(Boolean)); i++; }
+        out.push({ t: 'table', rows, head: false }); continue;
+      }
+      if (isUl(l) || isOl(l)) {
+        const ol = isOl(l), items = [];
+        while (i < lines.length && ((ol ? isOl(lines[i]) : isUl(lines[i])) || (isBlank(lines[i]) && i + 1 < lines.length && (ol ? isOl(lines[i + 1]) : isUl(lines[i + 1]))))) {
+          if (!isBlank(lines[i])) items.push(lines[i].replace(ol ? /^\s*\d{1,3}[.)]\s+/ : /^\s*[-*•]\s+/, ''));
+          i++;
+        }
+        out.push({ t: ol ? 'ol' : 'ul', items }); continue;
+      }
+      if (/^\s*>/.test(l)) { const q = []; while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, '')); out.push({ t: 'quote', text: q.join('\n') }); continue; }
+      const nextNon = (() => { let k = i + 1; while (k < lines.length && isBlank(lines[k])) k++; return lines[k]; })();
+      if (isBoldHead(l)) { out.push({ t: 'h', lv: 5, text: l.trim().replace(/[:：]\s*$/, '') }); i++; continue; }
+      if (isEmoBold(l)) { out.push({ t: 'h', lv: 5, text: l.trim() }); i++; continue; }
+      if (emoLabel(l) && /^[^:：]*[:：]\s*(\*\*)?\s*$/.test(l.trim().replace(/\*\*/g, ''))) { out.push({ t: 'h', lv: 5, text: l.trim() }); i++; continue; }
+      if (emoLabel(l)) {
+        // a run of "🔴 Label: text" lines (blank lines between allowed) becomes one colourful list
+        const itemLine = x => emoLabel(x) && !isEmoBold(x) && !/^[^:：]*[:：]\s*$/.test(x.trim().replace(/\*\*/g, ''));
+        const items = []; while (i < lines.length && (itemLine(lines[i]) || (isBlank(lines[i]) && i + 1 < lines.length && itemLine(lines[i + 1])))) { if (!isBlank(lines[i])) items.push(lines[i].trim()); i++; }
+        out.push({ t: 'elist', items }); continue;
+      }
+      if (isEmoHead(l, nextNon)) { out.push({ t: 'h', lv: 3, text: l.trim(), emo: true }); i++; continue; }
+      const p = []; while (i < lines.length && !isBlank(lines[i]) && !isMdH(lines[i]) && !isPipe(lines[i]) && !isTab(lines[i]) && !isUl(lines[i]) && !isOl(lines[i]) && !isHr(lines[i]) && !(p.length && (emoLabel(lines[i]) || isBoldHead(lines[i]) || isEmoBold(lines[i]) || emoHeadLike(lines[i])))) p.push(lines[i++].trim());
+      out.push({ t: 'p', text: p.join('\n') });
+    }
+    return out;
+  }
+
+  /* ---------- blocks -> HTML ---------- */
+  function liHtml(s) {
+    const em = (s.match(EMO) || [''])[0];
+    if (em) { const r = labelled(s); return `<li class="e"><span class="mk">${r.em}</span><span>${r.body}</span></li>`; }
+    const lb = s.match(/^\*\*([^*]+?)\*\*\s*[:：]?\s*(.*)$/s);
+    return `<li>${lb ? `<strong>${inline(lb[1].replace(/[:：]$/, ''))}${/[:：]/.test(s.slice(0, lb[0].length - lb[2].length)) ? ':' : ''}</strong> ${inline(lb[2])}` : inline(s)}</li>`;
+  }
+  function blockHtml(b) {
+    switch (b.t) {
+      case 'hr': return '<hr class="tp-hr">';
+      case 'p': { const s = b.text; if (EMO.test(s) && /[:：]/.test(s.slice(0, 90))) { const r = labelled(s); return `<p class="ep"><span class="mk">${r.em}</span><span>${r.body.replace(/\n/g, '<br>')}</span></p>`; } return `<p>${inline(s).replace(/\n/g, '<br>')}</p>`; }
+      case 'quote': return `<blockquote>${inline(b.text).replace(/\n/g, '<br>')}</blockquote>`;
+      case 'ul': return `<ul class="tp-ul">${b.items.map(liHtml).join('')}</ul>`;
+      case 'ol': return `<ol class="tp-ol">${b.items.map(liHtml).join('')}</ol>`;
+      case 'elist': return `<ul class="tp-ul">${b.items.map(liHtml).join('')}</ul>`;
+      case 'table': {
+        const rows = b.rows.filter(r => r.length);
+        const two = rows.every(r => r.length <= 2);
+        const head = b.head ? rows.shift() : null;
+        return `<div class="tp-tw"><table class="tp-table ${two ? 'kv' : ''}">${head ? `<thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map(r => `<tr>${r.map((c, k) => `<td>${k === 0 && two ? labelled(c).em ? `<span class="mk">${labelled(c).em}</span>${inline(c.replace(EMO, '').trim())}` : inline(c) : inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }
+      case 'h': { const tag = b.lv <= 2 ? 'h2' : b.lv === 3 ? 'h3' : 'h4'; return `<${tag} class="tp-h">${inline(b.text.replace(/\*\*/g, ''))}</${tag}>`; }
+    }
+    return '';
+  }
+
+  /* ---------- structure: title, tagline, sections ---------- */
+  function structure(t) {
+    const blocks = parse(t.description);
+    const n = names(t);
+    // drop the article's own title lines (already shown in the page header)
+    // a title line is only dropped when every word in it is already shown in the page header
+    const squash = x => (plain(x).toLowerCase().match(/[a-z\u0900-\u097F]+/g) || []).join('');
+    const headerText = [t.tree_name, t.scientific_name, n.display, n.sci, n.tagline].map(squash).join('|');
+    const same = s => { const q = squash(s); if (!q) return false; const parts = plain(s).replace(EMO, '').split(/[()\/,]/).map(squash).filter(Boolean); return parts.every(p => headerText.includes(p)); };
+    let tagline = n.tagline;
+    while (blocks.length && blocks[0].t !== 'hr') {
+      const b = blocks[0];
+      if ((b.t === 'h' || b.t === 'p') && same(b.text) && plain(b.text).length < 160) { blocks.shift(); continue; }
+      if (b.t === 'h' && b.lv >= 2 && !KEY.facts.test(b.text) && !tagline) { tagline = plain(b.text).replace(EMO, '').trim(); blocks.shift(); continue; }
+      if (b.t === 'p' && !tagline && plain(b.text).length < 140 && !b.text.includes('\n')) { tagline = plain(b.text).replace(EMO, '').trim(); blocks.shift(); continue; }
+      const bare = x => plain(x).replace(EMO, '').replace(/[\s'"‘’“”]/g, '');
+      if ((b.t === 'h' || b.t === 'p') && tagline && bare(b.text) === bare(tagline)) { blocks.shift(); continue; }
+      break;
+    }
+    // section level = the shallowest heading level used after the title
+    const hs = blocks.filter(b => b.t === 'h' && b.lv <= 3);
+    const top = hs.length ? Math.min(...hs.map(b => b.lv)) : 99;
+    const sections = []; let cur = { head: null, blocks: [], cats: [] };
+    blocks.forEach(b => {
+      if (b.t === 'h' && b.lv === top) { if (cur.head || cur.blocks.length) sections.push(cur); cur = { head: b, blocks: [], cats: catsOf(b.text), facts: KEY.facts.test(b.text), refs: KEY.refs.test(b.text) }; }
+      else if (b.t !== 'hr') cur.blocks.push(b);
+    });
+    if (cur.head || cur.blocks.length) sections.push(cur);
+    // facts that the article itself states (never invented)
+    const facts = {};
+    blocks.filter(b => b.t === 'table').forEach(b => b.rows.forEach(r => {
+      if (r.length < 2) return; const k = plain(r[0]).replace(EMO, '').trim(), v = plain(r[1]).trim();
+      if (/family|फैमिली|(?<![\u0900-\u097F])कुल(?![\u0900-\u097F])|परिवार/i.test(k) && !facts.family) facts.family = v;
+      if (/स्थानीय नाम|हिंदी नाम|सामान्य हिंदी नाम|local name|hindi name/i.test(k) && !facts.local) facts.local = v;
+      if (/अंग्रेजी नाम|अंग्रेज़ी नाम|english name|common name/i.test(k) && !facts.english) facts.english = v;
+    }));
+    return { n, tagline, sections, facts };
+  }
+
+  /* ---------- photos ---------- */
+  function photosOf(t) {
+    const list = Array.isArray(t.treeImages) ? t.treeImages : (() => { try { return JSON.parse(t.tree_image_urls || '[]'); } catch (e) { return []; } })();
+    return list.map((i, k) => typeof i === 'string' ? { url: clean(i), category: '', caption: '', credit: '', k } : { url: clean(i.url), thumb: clean(i.thumbnail || ''), category: CATS[i.category] ? i.category : '', caption: i.caption || '', credit: i.credit || '', k }).filter(p => p.url);
+  }
+  const capOf = p => { const c = CATS[p.category]; const base = p.caption || (c ? `${c.hi} · ${c.en}` : ''); return base + (p.credit ? ` <span class="cr">Photo: ${esc(p.credit)}</span>` : ''); };
+  function figure(p, cls = '') {
+    const cap = p.caption ? esc(p.caption) : (CATS[p.category] ? `${CATS[p.category].hi} · ${CATS[p.category].en}` : '');
+    return `<figure class="tp-fig ${cls} rv" data-g="${p.k}"><img src="${esc(p.url)}" alt="${esc(cap || 'Tree photo')}" loading="lazy">${cap || p.credit ? `<figcaption>${cap}${p.credit ? ` <span class="cr">Photo: ${esc(p.credit)}</span>` : ''}</figcaption>` : ''}</figure>`;
+  }
+  function figGroup(ps) { if (!ps.length) return ''; if (ps.length === 1) return figure(ps[0], 'one'); return `<div class="tp-figs n${Math.min(ps.length, 3)}">${ps.map(p => figure(p)).join('')}</div>`; }
+
+  /* ---------- the page ---------- */
+  function render(t, opts = {}) {
+    const S = structure(t), n = S.n, photos = photosOf(t);
+    const family = n.family || S.facts.family || '';
+    const local = n.local || S.facts.local || '';
+    const english = n.common || S.facts.english || '';
+    const used = new Set();
+    const hero = photos.find(p => p.category === 'tree') || photos[0];
+    if (hero) used.add(hero.k);
+    const take = cat => { const r = photos.filter(p => p.category === cat && !used.has(p.k)); r.forEach(p => used.add(p.k)); return r; };
+
+    let h = `<header class="tp-hero ${hero ? 'ph' : ''}" ${hero ? `data-g="${hero.k}"` : ''}>${hero ? `<img src="${esc(hero.url)}" alt="${esc(n.display)}">` : ''}
+      <div class="tp-ht"><div class="tp-kick">KC Jain · Tree plantation initiative · <span class="tid">${esc(n.id)}</span></div>
+      <h1>${esc(n.display)}</h1>${english ? `<div class="tp-en">${esc(english)}</div>` : ''}
+      <div class="tp-sci">${n.sci ? `<i>${esc(n.sci)}</i>` : ''}${family ? `<span class="tp-fam">${esc(family)}</span>` : ''}</div>
+      ${S.tagline ? `<p class="tp-tag">${esc(S.tagline)}</p>` : ''}</div></header>`;
+    h += `<div class="tp-body">`;
+    h += `<div class="tp-actions"><button class="tp-btn main" data-act="qr"><i class="fas fa-qrcode"></i> Download QR Code</button><button class="tp-btn" data-act="pdf"><i class="fas fa-file-pdf"></i> PDF</button><button class="tp-btn" data-act="print"><i class="fas fa-print"></i> Print</button></div>`;
+    const idRows = [['Tree ID', n.id], ['Botanical name', n.sci], ['Family', family], ['Local / Hindi names', local], ['Height', t.tree_height ? (/[a-z\u0900-\u097F]/i.test(t.tree_height) ? t.tree_height : t.tree_height + ' ft') : ''], ['Girth', t.girth_size], ['Canopy', t.canopy_size]].filter(r => r[1]);
+    h += `<div class="tp-id rv">${idRows.map(r => `<div><span>${esc(r[0])}</span><b class="${r[0] === 'Botanical name' ? 'it' : ''}">${esc(r[1])}</b></div>`).join('')}</div>`;
+    // standard photo overview: one tile per category that has a photo
+    const tiles = ORDER.filter(c => c !== 'other').map(c => photos.find(p => p.category === c)).filter(Boolean);
+    if (tiles.length >= 2) h += `<div class="tp-strip rv">${tiles.map(p => `<button class="tp-tile" data-g="${p.k}"><img src="${esc(p.thumb || p.url)}" alt="" loading="lazy"><span><i class="fas ${CATS[p.category].icon}"></i> ${CATS[p.category].hi}<small>${CATS[p.category].en}</small></span></button>`).join('')}</div>`;
+    // the article, section by section, with matching photos straight after each section's opening text
+    S.sections.forEach((s, si) => {
+      if (!s.head && !s.blocks.length) return;
+      const body = s.blocks.map(blockHtml).join('');
+      if (!s.head && !body) return;
+      const cats = s.cats.length ? s.cats : [];
+      let figs = '';
+      cats.forEach(c => { figs += figGroup(take(c)); });
+      const first = s.blocks.length ? blockHtml(s.blocks[0]) : '';
+      const rest = s.blocks.slice(1).map(blockHtml).join('');
+      h += `<section class="tp-sec ${s.facts ? 'tp-facts' : ''} rv">${s.head ? blockHtml({ ...s.head, lv: 2 }) : ''}${first}${figs}${rest}</section>`;
+    });
+    // photos the article had no section for
+    const left = ORDER.map(c => [c, photos.filter(p => !used.has(p.k) && (p.category || 'other') === c)]).filter(x => x[1].length);
+    if (left.length) {
+      h += `<section class="tp-sec rv"><h2 class="tp-h">📷 फोटो गैलरी (Photo gallery)</h2>${left.map(([c, ps]) => `<h4 class="tp-h">${CATS[c].hi} · ${CATS[c].en}</h4>${figGroup(ps)}`).join('')}</section>`;
+      left.forEach(([, ps]) => ps.forEach(p => used.add(p.k)));
+    }
+    const video = clean(t.tree_video_url);
+    if (video) h += `<section class="tp-sec"><h2 class="tp-h">🎬 वीडियो (Video)</h2><video controls playsinline preload="metadata" src="${esc(video)}"></video></section>`;
+    const care = [['Watering', t.watering_frequency || t.watering_schedule], ['Last care', fmt(t.last_maintenance)], ['Next care', fmt(t.next_maintenance)], ['Cared for by', t.maintenance_by]].filter(r => r[1]);
+    if (care.length) h += `<section class="tp-sec rv"><h2 class="tp-h">🧑‍🌾 देखभाल (Care)</h2><div class="tp-tw"><table class="tp-table kv"><tbody>${care.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table></div></section>`;
+    if (t.special_notes) h += `<section class="tp-sec rv"><div class="tp-note"><b>Special notes</b>${esc(t.special_notes)}</div></section>`;
+    const credits = photos.filter(p => p.credit).map(p => `${CATS[p.category] ? CATS[p.category].en : 'Photo'}: ${p.credit}`);
+    if (t.references_text || credits.length) h += `<section class="tp-sec rv"><h2 class="tp-h">📚 संदर्भ और फोटो श्रेय (References & photo credits)</h2>${t.references_text ? S_refs(t.references_text) : ''}${credits.length ? `<ul class="tp-ul">${[...new Set(credits)].map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : ''}</section>`;
+    h += `</div>`;
+    return { html: h, photos, names: n, family, english };
+  }
+  const S_refs = txt => parse(txt).map(blockHtml).join('');
+  const fmt = v => { if (!v) return ''; const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + 'T00:00:00' : v); return isNaN(d) ? String(v) : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+  /* ---------- styles (shared) ---------- */
+  const CSS = `
+.tp-hero{position:relative;min-height:300px;background:linear-gradient(150deg,#2a0d14,#0e0809);color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.tp-hero.ph{min-height:min(74vh,580px);cursor:zoom-in}
+.tp-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:tpkb 18s ease-out both}
+@keyframes tpkb{from{transform:scale(1.15)}to{transform:scale(1)}}
+.tp-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,8,9,.1) 20%,rgba(14,8,9,.93));pointer-events:none}
+.tp-ht{position:relative;z-index:1;padding:28px clamp(18px,5vw,48px) 30px;width:100%}
+.tp-kick{color:#e6cf9a;font:700 13.5px Manrope,sans-serif;letter-spacing:.02em}.tp-kick .tid{background:#C8A464;color:#1d1215;padding:2px 8px;border-radius:3px;margin-left:2px}
+.tp-hero h1{font:600 clamp(40px,8vw,74px)/1.08 'Noto Serif Devanagari','Cormorant Garamond',Georgia,serif;margin:12px 0 4px;color:#fff}
+.tp-en{font:600 16px Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#efe2cf}
+.tp-sci{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px;font:italic 500 24px 'Cormorant Garamond',Georgia,serif;color:#f1e6d6}
+.tp-fam{font:600 13px Manrope,sans-serif;font-style:normal;border:1px solid rgba(230,207,154,.55);color:#e6cf9a;padding:3px 10px;border-radius:999px}
+.tp-tag{font:500 18px/1.55 'Noto Sans Devanagari',Manrope,sans-serif;color:#eadfce;margin:12px 0 0;max-width:62ch}
+.tp-body{padding:22px clamp(18px,5vw,48px) 46px;font:17.5px/1.85 'Noto Sans Devanagari',Manrope,system-ui,sans-serif;color:#2b2023}
+.tp-actions{display:flex;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.tp-btn{flex:1 1 0;min-width:0;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #e5dacb;background:#fff;color:#1d1215;font:700 14.5px Manrope,sans-serif;cursor:pointer;padding:0 10px;white-space:nowrap;transition:.2s}
+.tp-btn.main{flex:1.6 1 0;background:#7A1E2C;border-color:#7A1E2C;color:#fff}
+@media(max-width:480px){.tp-actions .tp-btn.main{flex:1 1 100%}}.tp-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.tp-id{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:#e5dacb;border:1px solid #e5dacb;margin:0 0 22px}
+.tp-id div{background:#fff;padding:12px 14px;font:13px Manrope,sans-serif;color:#6a5a5e}.tp-id b{display:block;font:600 17px/1.4 'Noto Sans Devanagari',Manrope,sans-serif;color:#1d1215;margin-top:3px;word-break:break-word}.tp-id b.it{font-style:italic}
+.tp-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:0 0 26px}
+.tp-tile{position:relative;padding:0;border:0;cursor:zoom-in;aspect-ratio:1;overflow:hidden;background:#eee}
+.tp-tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.tp-tile:hover img{transform:scale(1.06)}
+.tp-tile span{position:absolute;inset:auto 0 0 0;background:linear-gradient(transparent,rgba(14,8,9,.88));color:#fff;font:600 14px 'Noto Sans Devanagari',Manrope,sans-serif;padding:18px 8px 7px;text-align:left;line-height:1.25}
+.tp-tile span i{color:#e6cf9a;margin-right:4px}.tp-tile small{display:block;font:500 11.5px Manrope,sans-serif;color:#e4d6c4}
+.tp-sec{margin:0 0 8px}.tp-sec::after{content:'';display:block;clear:both}
+.tp-body h2.tp-h{font:700 clamp(25px,3.4vw,32px)/1.3 'Noto Sans Devanagari','Cormorant Garamond',serif;color:#5b1520;margin:34px 0 14px;padding-bottom:10px;border-bottom:2px solid #ecdcc0}
+.tp-body h3.tp-h{font:700 22px/1.4 'Noto Sans Devanagari',Manrope,sans-serif;color:#7A1E2C;margin:24px 0 10px}
+.tp-body h4.tp-h{font:700 18.5px/1.45 'Noto Sans Devanagari',Manrope,sans-serif;color:#3a1a20;margin:20px 0 8px}
+.tp-body p{margin:0 0 14px}.tp-body strong{color:#1d1215;font-weight:700}.tp-body em{font-style:italic}
+.tp-body p.ep{display:flex;gap:10px}.tp-body .mk{flex:none;font-size:1.05em;line-height:1.85}
+.tp-ul,.tp-ol{list-style:none;padding:0;margin:0 0 16px}.tp-ul li,.tp-ol li{position:relative;padding-left:30px;margin:0 0 10px}
+.tp-ul li:not(.e)::before{content:'';position:absolute;left:5px;top:.72em;width:9px;height:9px;transform:rotate(45deg);background:#C8A464}
+.tp-ul li.e,.tp-ol li.e{display:flex;gap:10px;padding-left:0}.tp-ul li.e .mk{min-width:24px;text-align:center;white-space:nowrap}
+.tp-ol{counter-reset:n}.tp-ol li:not(.e){counter-increment:n}.tp-ol li:not(.e)::before{content:counter(n);position:absolute;left:0;top:.2em;width:22px;height:22px;border-radius:50%;background:#7A1E2C;color:#fff;font:700 12px/22px Manrope;text-align:center}
+.tp-tw{overflow-x:auto;margin:0 0 18px}.tp-table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+.tp-table th{background:#5b1520;color:#fff;text-align:left;padding:10px 12px;font-weight:700}.tp-table td{border:1px solid #eadfce;padding:10px 12px;vertical-align:top}
+.tp-table.kv td:first-child{width:36%;background:#faf4ea;font-weight:700;color:#3a1a20}.tp-table .mk{margin-right:6px}
+.tp-table tbody tr:nth-child(even) td{background:#fcf8f2}.tp-table.kv tbody tr:nth-child(even) td:first-child{background:#f6eddf}
+@media(max-width:560px){.tp-table.kv td{display:block;width:auto!important;border-top:0}.tp-table.kv tr td:first-child{border-top:1px solid #eadfce;padding-bottom:4px}.tp-table.kv tr td:last-child{padding-top:2px}}
+.tp-body blockquote{margin:18px 0;padding:14px 18px;border-left:3px solid #C8A464;background:#fbf6ee;font-style:italic}
+.tp-hr{border:0;height:1px;background:#eadfce;margin:26px 0}
+.tp-body code{background:#f3ece1;padding:1px 6px;border-radius:4px;font-size:.92em}
+.tp-fig{margin:18px 0 22px;cursor:zoom-in;background:#fff;border:1px solid #eadfce;padding:6px}
+.tp-fig img{width:100%;display:block;max-height:520px;object-fit:cover;transition:transform .6s}.tp-fig:hover img{transform:scale(1.02)}
+.tp-fig figcaption{font:600 14px 'Noto Sans Devanagari',Manrope,sans-serif;color:#5a4b4f;padding:8px 4px 2px}.tp-fig .cr{font:500 12.5px Manrope,sans-serif;color:#8a7b7e}
+@media(min-width:720px){.tp-fig.one{float:right;width:46%;margin:6px 0 16px 26px}.tp-fig.one img{aspect-ratio:4/5;max-height:none}}
+.tp-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 22px}.tp-figs .tp-fig{margin:0}.tp-figs .tp-fig img{aspect-ratio:1;max-height:none}
+.tp-figs .tp-fig:last-child:nth-child(odd){grid-column:1/-1}.tp-figs .tp-fig:last-child:nth-child(odd) img{aspect-ratio:16/9}
+@media(min-width:720px){.tp-figs.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.tp-figs.n3 .tp-fig:last-child:nth-child(odd){grid-column:auto}.tp-figs.n3 .tp-fig:last-child:nth-child(odd) img{aspect-ratio:1}}
+.tp-note{background:#fff;border-left:3px solid #C8A464;padding:16px 20px;margin:22px 0;white-space:pre-wrap}.tp-note b{display:block;color:#7A1E2C}
+.tp-body video{width:100%;background:#000;display:block}
+`;
+  let cssDone = false;
+  function ensureCss() { if (cssDone) return; cssDone = true; const s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); }
+
+  /* ---------- QR identification card (PNG + SVG), drawn in the browser so Hindi renders correctly ---------- */
+  const FONT_HI = "'Noto Sans Devanagari','Nirmala UI','Mangal',sans-serif";
+  async function qrSvg(t) { const r = await fetch(`/api/qr/${encodeURIComponent(t.id)}/code.svg`); if (!r.ok) throw new Error('QR code unavailable'); return r.text(); }
+  async function fontsReady() { try { await Promise.all([document.fonts.load(`700 60px 'Noto Sans Devanagari'`), document.fonts.load(`italic 500 40px 'Noto Serif'`), document.fonts.load(`500 30px 'Noto Sans Devanagari'`)]); } catch (e) {} }
+  function fit(ctx, text, maxW, size, min, font) { let s = size; ctx.font = font(s); while (ctx.measureText(text).width > maxW && s > min) { s -= 2; ctx.font = font(s); } return s; }
+  function wrap(ctx, text, maxW) { const words = String(text).split(/\s+/); const lines = []; let cur = ''; words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }); if (cur) lines.push(cur); return lines; }
+  function cardLayout(t) {
+    const S = structure(t), n = S.n;
+    const en = (n.common || S.facts.english || '').split(/[,;/]/)[0].trim();
+    return { common: n.display, english: en, sci: n.sci, id: n.id };
+  }
+  async function cardPng(t, scale = 1) {
+    await fontsReady();
+    const L = cardLayout(t), W = 1200 * scale, H = 1700 * scale, pad = 90 * scale, maxW = W - 2 * pad;
+    const svg = await qrSvg(t);
+    const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); });
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0, 0, W, H);
+    x.strokeStyle = '#7A1E2C'; x.lineWidth = 6 * scale; x.strokeRect(30 * scale, 30 * scale, W - 60 * scale, H - 60 * scale);
+    x.strokeStyle = '#C8A464'; x.lineWidth = 2 * scale; x.strokeRect(46 * scale, 46 * scale, W - 92 * scale, H - 92 * scale);
+    x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = '#1d1215';
+    let y = 150 * scale;
+    // common name: largest size that fits, wrapping to two lines if needed
+    let fs = 96 * scale; const f1 = s => `700 ${s}px ${FONT_HI}`;
+    x.font = f1(fs); let lines = [L.common];
+    if (x.measureText(L.common).width > maxW) { fs = fit(x, L.common, maxW, fs, 64 * scale, f1); if (x.measureText(L.common).width > maxW) { fs = 64 * scale; x.font = f1(fs); lines = wrap(x, L.common, maxW).slice(0, 3); } }
+    lines.forEach(l => { const s = fit(x, l, maxW, fs, 34 * scale, f1); x.font = f1(s); x.fillText(l, W / 2, y + s * 0.35); y += s * 1.2; });
+    if (L.english) { x.fillStyle = '#5b1520'; const s = fit(x, L.english.toUpperCase(), maxW, 40 * scale, 24 * scale, s => `700 ${s}px Manrope,Arial,sans-serif`); x.fillText(L.english.toUpperCase(), W / 2, y + 10 * scale); y += s * 1.4; }
+    if (L.sci) { x.fillStyle = '#3a2a2e'; const f2 = s => `italic 500 ${s}px 'Noto Serif',Georgia,serif`; const s = fit(x, L.sci, maxW, 52 * scale, 28 * scale, f2); x.font = f2(s); x.fillText(L.sci, W / 2, y + 24 * scale); y += s * 1.5; }
+    // Tree ID pill
+    x.font = `700 ${40 * scale}px Manrope,Arial,sans-serif`; const idTxt = `Tree ID: ${L.id}`; const iw = x.measureText(idTxt).width + 60 * scale;
+    x.fillStyle = '#7A1E2C'; roundRect(x, W / 2 - iw / 2, y + 6 * scale, iw, 68 * scale, 34 * scale); x.fill();
+    x.fillStyle = '#fff'; x.fillText(idTxt, W / 2, y + 54 * scale); y += 110 * scale;
+    // QR with a generous quiet zone (the SVG already includes a 4-module white border)
+    const bottomText = 200 * scale, qs = Math.min(maxW - 40 * scale, H - y - bottomText - 60 * scale);
+    x.imageSmoothingEnabled = false; x.drawImage(img, W / 2 - qs / 2, y, qs, qs); y += qs + 70 * scale;
+    x.fillStyle = '#1d1215'; const f3 = s => `700 ${s}px Manrope,Arial,sans-serif`; let s3 = fit(x, 'Scan to know more about this tree.', maxW, 46 * scale, 26 * scale, f3); x.font = f3(s3); x.fillText('Scan to know more about this tree.', W / 2, y); y += s3 * 1.55;
+    const hi = 'इस वृक्ष की विस्तृत जानकारी के लिए स्कैन करें।'; const f4 = s => `600 ${s}px ${FONT_HI}`; const s4 = fit(x, hi, maxW, 44 * scale, 24 * scale, f4); x.font = f4(s4); x.fillStyle = '#5b1520'; x.fillText(hi, W / 2, y);
+    x.font = `600 ${22 * scale}px Manrope,Arial,sans-serif`; x.fillStyle = '#8a7b7e'; x.fillText('KC Jain · Tree Plantation Initiative', W / 2, H - 70 * scale);
+    return c;
+  }
+  function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  async function cardSvg(t) {
+    await fontsReady();
+    const L = cardLayout(t), W = 1200, H = 1700, maxW = 1020;
+    const q = await qrSvg(t);
+    const vb = (q.match(/viewBox="([^"]+)"/) || [])[1] || '0 0 100 100';
+    const inner = q.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+    const c = document.createElement('canvas').getContext('2d');
+    const size = (text, start, min, font) => fit(c, text, maxW, start, min, font);
+    const s1 = size(L.common, 96, 40, s => `700 ${s}px ${FONT_HI}`);
+    let y = 150; let out = `<text x="600" y="${y + s1 * .35}" font-family="${FONT_HI.replace(/'/g, '')}" font-weight="700" font-size="${s1}" fill="#1d1215" text-anchor="middle">${esc(L.common)}</text>`; y += s1 * 1.2;
+    if (L.english) { const s = size(L.english.toUpperCase(), 40, 24, s => `700 ${s}px Arial`); out += `<text x="600" y="${y + 10}" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="${s}" fill="#5b1520" text-anchor="middle">${esc(L.english.toUpperCase())}</text>`; y += s * 1.4; }
+    if (L.sci) { const s = size(L.sci, 52, 28, s => `italic 500 ${s}px Georgia`); out += `<text x="600" y="${y + 24}" font-family="Noto Serif,Georgia,serif" font-style="italic" font-size="${s}" fill="#3a2a2e" text-anchor="middle">${esc(L.sci)}</text>`; y += s * 1.5; }
+    c.font = '700 40px Arial'; const iw = c.measureText(`Tree ID: ${L.id}`).width + 60;
+    out += `<rect x="${600 - iw / 2}" y="${y + 6}" width="${iw}" height="68" rx="34" fill="#7A1E2C"/><text x="600" y="${y + 54}" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="40" fill="#fff" text-anchor="middle">Tree ID: ${esc(L.id)}</text>`; y += 110;
+    const qs = Math.min(maxW - 40, H - y - 260);
+    out += `<svg x="${600 - qs / 2}" y="${y}" width="${qs}" height="${qs}" viewBox="${vb}" shape-rendering="crispEdges">${inner}</svg>`; y += qs + 70;
+    out += `<text x="600" y="${y}" font-family="Manrope,Arial,sans-serif" font-weight="700" font-size="46" fill="#1d1215" text-anchor="middle">Scan to know more about this tree.</text>`; y += 71;
+    const s4 = size('इस वृक्ष की विस्तृत जानकारी के लिए स्कैन करें।', 44, 24, s => `600 ${s}px ${FONT_HI}`);
+    out += `<text x="600" y="${y}" font-family="${FONT_HI.replace(/'/g, '')}" font-weight="600" font-size="${s4}" fill="#5b1520" text-anchor="middle">इस वृक्ष की विस्तृत जानकारी के लिए स्कैन करें।</text>`;
+    out += `<text x="600" y="${H - 70}" font-family="Manrope,Arial,sans-serif" font-weight="600" font-size="22" fill="#8a7b7e" text-anchor="middle">KC Jain · Tree Plantation Initiative</text>`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff"/><rect x="30" y="30" width="${W - 60}" height="${H - 60}" fill="none" stroke="#7A1E2C" stroke-width="6"/><rect x="46" y="46" width="${W - 92}" height="${H - 92}" fill="none" stroke="#C8A464" stroke-width="2"/>${out}</svg>`;
+  }
+  function fileBase(t) {
+    const L = cardLayout(t);
+    const nm = (L.english || L.sci || 'Tree').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    return `${String(L.id).replace(/[^A-Za-z0-9-]+/g, '')}_${nm}_QR`;
+  }
+  async function save(blob, filename) {
+    const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null;
+    if (dl) return dl.save({ filename, data: blob });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+  }
+  async function downloadCard(t, kind = 'png', note) {
+    try {
+      note && note('Preparing the QR card…');
+      if (kind === 'svg') await save(new Blob([await cardSvg(t)], { type: 'image/svg+xml' }), fileBase(t) + '.svg');
+      else { const c = await cardPng(t, 1); const blob = await new Promise(r => c.toBlob(r, 'image/png')); await save(blob, fileBase(t) + '.png'); }
+      note && note('QR card downloaded');
+    } catch (e) { note && note(e && e.code === 'declined' ? 'Download cancelled' : 'Could not create the QR card', true); }
+  }
+  /* QR card preview window (used on the tree page and in the admin dashboard) */
+  async function showCard(t, note) {
+    ensureCss();
+    let ov = document.getElementById('tpcard');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'tpcard';
+      ov.innerHTML = `<style>#tpcard{position:fixed;inset:0;z-index:250;background:rgba(10,4,6,.82);display:flex;align-items:center;justify-content:center;padding:16px}#tpcard .bx{background:#F7F2EA;max-width:min(520px,100%);width:100%;max-height:96vh;overflow:auto;padding:18px;text-align:center}#tpcard img{width:100%;max-width:420px;border:1px solid #e5dacb;background:#fff}#tpcard .r{display:flex;gap:8px;margin-top:14px}#tpcard h3{font:700 22px Manrope,sans-serif;margin:0 0 12px}</style><div class="bx"><h3>QR identification card</h3><div class="pv">Preparing…</div><div class="r"><button class="tp-btn main" data-k="png"><i class="fas fa-download"></i> PNG (print)</button><button class="tp-btn" data-k="svg"><i class="fas fa-bezier-curve"></i> SVG</button><button class="tp-btn" data-k="x">Close</button></div></div>`;
+      document.body.appendChild(ov);
+      ov.addEventListener('click', e => { if (e.target === ov || e.target.closest('[data-k="x"]')) ov.remove(); });
+    }
+    ov.querySelector('[data-k="png"]').onclick = () => downloadCard(t, 'png', note);
+    ov.querySelector('[data-k="svg"]').onclick = () => downloadCard(t, 'svg', note);
+    try { const c = await cardPng(t, .5); ov.querySelector('.pv').innerHTML = `<img alt="QR card preview" src="${c.toDataURL('image/png')}">`; }
+    catch (e) { ov.querySelector('.pv').textContent = 'Could not create the QR card.'; }
+  }
+
+  /* ---------- printable document (PDF / print) uses the same template ---------- */
+  function docHtml(t, pageUrl, qrSrc) {
+    const r = render(t);
+    const body = r.html.replace(/<div class="tp-actions">[\s\S]*?<\/div>/, '').replace(/<div class="tp-strip[\s\S]*?<\/div>(?=<section|<div class="tp-sec|$)/, '').replace(/<video[\s\S]*?<\/video>/g, '<p><i>Video available on the tree page.</i></p>').replace(/ rv"/g, '"').replace(/ rv /g, ' ');
+    return `<div class="kjdoc tpdoc"><style>${CSS}.tpdoc{width:794px;background:#fff}.tpdoc .tp-hero.ph{min-height:380px}.tpdoc .tp-hero>img{animation:none}.tpdoc .tp-fig,.tpdoc tr,.tpdoc li,.tpdoc p,.tpdoc h2,.tpdoc h3,.tpdoc h4{break-inside:avoid;page-break-inside:avoid}.tpdoc .tp-fig.one{float:right;width:46%;margin:6px 0 14px 22px}.tpdoc .tp-sec{display:flow-root}.tpdoc .tp-h+.tp-fig.one,.tpdoc h4+.tp-fig.one{float:none;width:60%;margin:8px auto 14px}.tpdoc .tp-figs.n3{grid-template-columns:repeat(3,1fr)}.tpdoc .qrfoot{display:flex;gap:18px;align-items:center;border-top:1px solid #eadfce;margin:10px 48px 30px;padding-top:16px;break-inside:avoid}.tpdoc .qrfoot img{width:120px;height:120px;flex:0 0 120px}.tpdoc .qrfoot .qt{flex:1;min-width:0}.tpdoc .qrfoot .qt div{font:14px/1.7 'Noto Sans Devanagari',Manrope,sans-serif;color:#1d1215}.tpdoc .tp-id b{line-height:1.65;font-size:15.5px}.tpdoc .tp-fig img{max-height:440px;object-fit:cover}</style>${body}<div class="qrfoot">${qrSrc ? `<img src="${qrSrc}" alt="QR">` : ''}<div class="qt"><div><b>Scan to know more about this tree.</b></div><div>इस वृक्ष की विस्तृत जानकारी के लिए स्कैन करें।</div><div style="color:#6a5a5e;font-size:12.5px;word-break:break-all">${esc(pageUrl)}</div></div></div></div>`;
+  }
+
+  /* ---------- mount into a container and wire buttons ---------- */
+  function mount(el, t, note) {
+    ensureCss();
+    const r = render(t);
+    el.innerHTML = r.html;
+    const list = r.photos.map(p => p.url);
+    el.querySelectorAll('[data-g]').forEach(g => g.addEventListener('click', e => { e.stopPropagation(); const k = +g.dataset.g; const idx = r.photos.findIndex(p => p.k === k); (typeof KJ !== 'undefined') && KJ.open(list, Math.max(0, idx)); }));
+    const pageUrl = location.origin + '/tree-viewer.html?id=' + encodeURIComponent(t.id);
+    const fname = cardLayout(t);
+    el.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', async () => {
+      const a = b.dataset.act;
+      let qrSrc = '';
+      if (a === 'pdf' || a === 'print') { try { qrSrc = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(await qrSvg(t)); } catch (e) { qrSrc = ''; } }
+      if (a === 'qr') showCard(t, note);
+      if (a === 'pdf' && (typeof KJ !== 'undefined')) KJ.pdfHtml(docHtml(t, pageUrl, qrSrc), `${String(fname.id).replace(/[^A-Za-z0-9-]+/g, '')}_${(fname.english || fname.sci || 'Tree').replace(/[^A-Za-z0-9]+/g, '_')}.pdf`, note);
+      if (a === 'print' && (typeof KJ !== 'undefined')) KJ.printHtml(docHtml(t, pageUrl, qrSrc), note);
+    }));
+    (typeof KJ !== 'undefined') && KJ.reveal(el);
+    return r;
+  }
+
+  return { names, parse, render, mount, structure, photosOf, CATS, ORDER, cardPng, cardSvg, downloadCard, showCard, fileBase, ensureCss, inline };
 })();
 
 </script>
 <script>
 {
-  const page = document.getElementById('page');
+  const el = document.getElementById('tree');
   const q = new URLSearchParams(location.search);
   const treeId = q.get('id'), preview = q.get('preview') === '1';
-  const esc = KJ.esc;
-  const clean = u => { if (!u || typeof u !== 'string') return ''; u = u.replace(/\\/g, '/').trim(); return (u.startsWith('/uploads/') || /^(https?:|data:image\/|data:video\/)/i.test(u)) ? u : ''; };
-  const fmt = v => { if (!v) return ''; const d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(v) ? v + 'T00:00:00' : v); return isNaN(d) ? v : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); };
   let tt; const toast = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 3500); };
-  const state = (h, p) => page.innerHTML = `<div class="state"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
-
-  function render(t) {
-    const photos = (Array.isArray(t.treeImages) ? t.treeImages : (() => { try { return JSON.parse(t.tree_image_urls || '[]'); } catch (e) { return []; } })())
-      .map(i => clean(typeof i === 'string' ? i : i.url)).filter(Boolean);
-    const name = t.tree_name || 'Tree';
-    document.title = `${name} - KC Jain Tree Plantation`;
-    const facts = [['Tree ID', t.tree_id], ['Height', t.tree_height ? (/[a-z]/i.test(t.tree_height) ? t.tree_height : t.tree_height + ' ft') : ''], ['Girth', t.girth_size], ['Canopy', t.canopy_size], ['Age', t.tree_age], ['Planted', fmt(t.planted_date)]].filter(f => f[1]);
-    const care = [['Watering', t.watering_frequency || t.watering_schedule], ['Soil', t.soil_type], ['Last care', fmt(t.last_maintenance)], ['Next care', fmt(t.next_maintenance)], ['Cared for by', t.maintenance_by], ['Location', t.location]].filter(f => f[1]);
-    const w = KJ.weave(KJ.textToBlocks(t.description), photos, photos.length ? 1 : 0);
-    let next = w.next;
-    const pageUrl = location.origin + location.pathname + '?id=' + encodeURIComponent(t.id);
-    let h = `<header class="hero ${photos[0] ? 'ph' : ''}" ${photos[0] ? 'data-g="0"' : ''}>${photos[0] ? `<img src="${esc(photos[0])}" alt="${esc(name)}">` : ''}
-      <div class="tx"><span class="kick">KC Jain · Tree plantation initiative</span><h1>${esc(name.toLowerCase())}</h1>${t.scientific_name ? `<div class="sci">${esc(t.scientific_name)}</div>` : ''}</div></header>
-      <main class="body">
-      <div class="actions"><button class="btn" id="pdfBtn"><i class="fas fa-file-pdf"></i> Download PDF</button><button class="btn line" id="printBtn"><i class="fas fa-print"></i> Print</button></div>
-      ${facts.length ? `<div class="facts rv">${facts.map(f => `<div class="fact">${esc(f[0])}<b>${esc(f[1])}</b></div>`).join('')}</div>` : ''}
-      ${w.html.length > 30 ? `<h2 class="sec">About this tree</h2><div class="story">${w.html}</div>` : ''}`;
-    if (next < photos.length && care.length) h += `<figure class="ph-w rv" data-g="${next}"><img src="${esc(photos[next++])}" alt="" loading="lazy"></figure>`;
-    if (care.length) h += `<h2 class="sec">Care</h2><div class="care rv">${care.map(c => `<div><span>${esc(c[0])}</span><span>${esc(c[1])}</span></div>`).join('')}</div>`;
-    if (t.special_notes) h += `<div class="note rv"><b>Special notes</b>${esc(t.special_notes)}</div>`;
-    h += KJ.rest(photos, next);
-    const video = clean(t.tree_video_url);
-    if (video) h += `<h2 class="sec">Video</h2><video controls playsinline preload="metadata" src="${esc(video)}"></video>`;
-    if (t.qr_code_url) h += `<div class="qr rv"><img src="${esc(clean(t.qr_code_url))}" alt="QR code"><div><b>Share this tree</b><br><span style="color:#d2c4b5">Scan the QR code on the tree tag, or download the PDF above.</span></div></div>`;
-    h += `</main><footer><b>KC Jain</b> · Advocate, Supreme Court of India<br>Planting a greener tomorrow${t.qr_scan_count ? `<br><small>Viewed ${esc(t.qr_scan_count)} times</small>` : ''}</footer>`;
-    page.innerHTML = h;
-    page.querySelectorAll('[data-g]').forEach(el => el.addEventListener('click', () => KJ.open(photos, +el.dataset.g)));
-    const qr = clean(t.qr_code_url);
-    document.getElementById('pdfBtn').onclick = () => KJ.treePdf(t, photos, qr, pageUrl, toast);
-    document.getElementById('printBtn').onclick = () => KJ.treePrint(t, photos, qr, pageUrl, toast);
-    KJ.reveal(page);
-  }
-
+  const state = (h, p) => el.innerHTML = `<div class="state"><h3>${TP.inline(h)}</h3><p>${TP.inline(p)}</p></div>`;
   (async () => {
     if (!treeId) return state('No tree ID found', 'This QR code appears to be invalid.');
     try {
       const r = await fetch(`/api/qr/${encodeURIComponent(treeId)}${preview ? '?count=0' : ''}`);
       const d = await r.json();
       if (!r.ok || d.error) return state('Tree not found', 'This tree could not be found. It may have been removed.');
-      render(d);
-    } catch (e) { state('Could not load', 'Please check your internet connection and try again.'); }
+      const out = TP.mount(el, d, toast);
+      document.title = `${out.names.display}${out.names.sci ? ' (' + out.names.sci + ')' : ''} - KC Jain Tree Plantation`;
+    } catch (e) { console.error(e); state('Could not load', 'Please check your internet connection and try again.'); }
   })();
 }
 </script>
